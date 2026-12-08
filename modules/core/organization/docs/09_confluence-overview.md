@@ -86,21 +86,21 @@ Organization spezialisiert `core/agent` und verwendet Personen aus `core/person`
 | Ontologie-IRI | `https://w3id.org/constructx/organization` |
 | Präfix | `conx-org` |
 
-- [Ontologie](../ontology/conx-org.ttl)
-- [Core Shapes](../shapes/conx-org-core.shacl.ttl)
-- [HTML-Dokumentation](organization.html)
-- [Vollständiges Beispiel einer rechtlichen Einheit](../tests/valid/complete-legal-entity.ttl)
-- [Änderungsprotokoll](../CHANGELOG.md)
+- [Ontologie](https://w3id.org/constructx/organization/0.2.1)
+- [Core Shapes](https://w3id.org/constructx/shapes/organization/core/0.5.0)
+- [HTML-Dokumentation](https://project-construct-x.github.io/constructx-ontologies/modules/core/organization/docs/organization.html)
+- [Vollständiges Beispiel einer rechtlichen Einheit](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/organization/tests/valid/complete-legal-entity.ttl)
+- [Änderungsprotokoll](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/organization/CHANGELOG.md)
 
 <a id="9-further-documentation"></a>
 
 ## 9. Weiterführende Dokumentation
 
-- [Umfang und Kompetenzfragen](02_scope-and-competency-questions.md)
-- [Quellenanalyse](01_source-analysis.md)
-- [Konzeptmodell](03_concept-model.md)
-- [Modulabgrenzung](04_module-boundaries.md)
-- [Begriffskatalog](05_term-catalog.md)
-- [SHACL-Anforderungen](06_shacl-requirements.md)
-- [Core Shapes](07_core-shapes.md)
-- [Konzeptdiagramm](08_concept-diagram.md)
+- [Umfang und Kompetenzfragen](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/organization/docs/02_scope-and-competency-questions.md)
+- [Quellenanalyse](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/organization/docs/01_source-analysis.md)
+- [Konzeptmodell](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/organization/docs/03_concept-model.md)
+- [Modulabgrenzung](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/organization/docs/04_module-boundaries.md)
+- [Begriffskatalog](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/organization/docs/05_term-catalog.md)
+- [SHACL-Anforderungen](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/organization/docs/06_shacl-requirements.md)
+- [Core Shapes](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/organization/docs/07_core-shapes.md)
+- [Konzeptdiagramm](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/organization/docs/08_concept-diagram.md)

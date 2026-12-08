@@ -85,21 +85,21 @@ Postalische Kontaktmethoden verweisen auf `core/address`. Kanal, Nutzung, Zweck 
 | Ontologie-IRI | `https://w3id.org/constructx/contact` |
 | Präfix | `conx-contact` |
 
-- [Ontologie](../ontology/conx-contact.ttl)
-- [Core Shapes](../shapes/conx-contact-core.shacl.ttl)
-- [HTML-Dokumentation](contact.html)
-- [Gültiges Kontaktbeispiel](../tests/valid/business-delivery-contact.ttl)
-- [Änderungsprotokoll](../CHANGELOG.md)
+- [Ontologie](https://w3id.org/constructx/contact/0.3.1)
+- [Core Shapes](https://w3id.org/constructx/shapes/contact/core/0.5.0)
+- [HTML-Dokumentation](https://project-construct-x.github.io/constructx-ontologies/modules/core/contact/docs/contact.html)
+- [Gültiges Kontaktbeispiel](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/contact/tests/valid/business-delivery-contact.ttl)
+- [Änderungsprotokoll](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/contact/CHANGELOG.md)
 
 <a id="9-further-documentation"></a>
 
 ## 9. Weiterführende Dokumentation
 
-- [Umfang und Kompetenzfragen](02_scope-and-competency-questions.md)
-- [Quellenanalyse](01_source-analysis.md)
-- [Konzeptmodell](03_concept-model.md)
-- [Modulabgrenzung](04_module-boundaries.md)
-- [Begriffskatalog](05_term-catalog.md)
-- [SHACL-Anforderungen](06_shacl-requirements.md)
-- [Core Shapes](07_core-shapes.md)
-- [Konzeptdiagramm](08_concept-diagram.md)
+- [Umfang und Kompetenzfragen](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/contact/docs/02_scope-and-competency-questions.md)
+- [Quellenanalyse](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/contact/docs/01_source-analysis.md)
+- [Konzeptmodell](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/contact/docs/03_concept-model.md)
+- [Modulabgrenzung](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/contact/docs/04_module-boundaries.md)
+- [Begriffskatalog](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/contact/docs/05_term-catalog.md)
+- [SHACL-Anforderungen](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/contact/docs/06_shacl-requirements.md)
+- [Core Shapes](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/contact/docs/07_core-shapes.md)
+- [Konzeptdiagramm](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/contact/docs/08_concept-diagram.md)

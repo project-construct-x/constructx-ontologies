@@ -84,19 +84,19 @@ ISOProps-Regeln ergänzen, ohne den offenen VSO Core zu verändern.
 | Ontologie-IRI | `https://w3id.org/constructx/vso` |
 | Präfix | `conx-vso` |
 
-- [Ontologie](../ontology/conx-vso.ttl)
-- [Core Shapes](../shapes/conx-vso-core.shacl.ttl)
-- [HTML-Dokumentation](vso.html)
-- [Beispiel einer Messgröße](../examples/measured-property.ttl)
-- [Änderungsprotokoll](../CHANGELOG.md)
+- [Ontologie](https://w3id.org/constructx/vso/0.1.1)
+- [Core Shapes](https://w3id.org/constructx/shapes/vso/core/0.1.1)
+- [HTML-Dokumentation](https://project-construct-x.github.io/constructx-ontologies/modules/core/vso/docs/vso.html)
+- [Beispiel einer Messgröße](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/vso/examples/measured-property.ttl)
+- [Änderungsprotokoll](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/vso/CHANGELOG.md)
 
 ## 9. Weiterführende Dokumentation
 
-- [Umfang und Kompetenzfragen](02_scope-and-competency-questions.md)
-- [Quellenanalyse](01_source-analysis.md)
-- [Konzeptmodell](03_concept-model.md)
-- [Modulabgrenzung](04_module-boundaries.md)
-- [Begriffskatalog](05_term-catalog.md)
-- [SHACL-Anforderungen](06_shacl-requirements.md)
-- [Core Shapes](07_core-shapes.md)
-- [Konzeptdiagramm](08_concept-diagram.md)
+- [Umfang und Kompetenzfragen](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/vso/docs/02_scope-and-competency-questions.md)
+- [Quellenanalyse](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/vso/docs/01_source-analysis.md)
+- [Konzeptmodell](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/vso/docs/03_concept-model.md)
+- [Modulabgrenzung](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/vso/docs/04_module-boundaries.md)
+- [Begriffskatalog](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/vso/docs/05_term-catalog.md)
+- [SHACL-Anforderungen](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/vso/docs/06_shacl-requirements.md)
+- [Core Shapes](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/vso/docs/07_core-shapes.md)
+- [Konzeptdiagramm](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/vso/docs/08_concept-diagram.md)

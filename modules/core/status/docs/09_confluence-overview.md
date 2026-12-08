@@ -29,7 +29,7 @@ Das Modul umfasst Statusangaben, wiederverwendbare Statusarten, Statuswerte und
 Statusgründe, optionale Verweise innerhalb der Statushistorie sowie die Anbindung
 von Messwerten über VSO/ISOProps. Korrekturen, numerische Intervalle, Regeln für
 Workflow-Übergänge und die Umstellung des bestehenden Document-Status gehören
-nicht zum Umfang der Version 0.1.1.
+nicht zum Umfang der Version 0.1.2.
 
 ## 4. Modellübersicht
 
@@ -105,27 +105,27 @@ bereitgestellt. Eine Domänenontologie wird nicht benötigt.
 
 Wird eine Person oder Organisation als meldender Akteur verwendet, liefert die
 jeweilige Core-Ontologie Person beziehungsweise Organization die benötigten
-Klassendefinitionen. Die [Beispiele für meldende Akteure](../examples/reporting-actors/README.md)
+Klassendefinitionen. Die [Beispiele für meldende Akteure](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/status/examples/reporting-actors/README.md)
 zeigen beide Fälle mit ausführbaren Anleitungen zur Validierung.
 
 ## 8. Version, Status und Artefakte
 
-Die Status-Ontologie liegt in Version 0.1.1 vor, die zugehörigen Prüfregeln in Version 0.2.0. Die technischen Grundlagen sind die
-[Ontologie](../ontology/conx-status.ttl), die [Core Shapes](07_core-shapes.md),
-der [HTML-Katalog](status.html) und das [Änderungsprotokoll](../CHANGELOG.md).
+Die Status-Ontologie liegt in Version 0.1.2 vor, die zugehörigen Prüfregeln in Version 0.3.0. Die technischen Grundlagen sind die
+[Ontologie](https://w3id.org/constructx/status/0.1.2), die [Core Shapes](https://w3id.org/constructx/shapes/status/core/0.3.0),
+der [HTML-Katalog](https://project-construct-x.github.io/constructx-ontologies/modules/core/status/docs/status.html) und das [Änderungsprotokoll](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/status/CHANGELOG.md).
 Die Anwendung muss historische Messwerte aufbewahren. Eine Prüfung des
 vorliegenden Datenstands kann nicht sicherstellen, dass gespeicherte Werte
 über die Zeit unverändert bleiben.
 
-Die [Anleitung zu den Core Shapes](07_core-shapes.md) erklärt außerdem, wie
+Die [Anleitung zu den Core Shapes](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/status/docs/07_core-shapes.md) erklärt außerdem, wie
 das vollständige Validierungspaket exportiert und außerhalb des Repositorys
 verwendet werden kann.
 
 ## 9. Weiterführende Dokumentation
 
-- [Modulindex](00_index.md)
-- [Konzeptmodell](03_concept-model.md)
-- [Begriffskatalog](05_term-catalog.md)
-- [Validierungsanforderungen](06_shacl-requirements.md)
-- [Vollständiges Diagramm](08_concept-diagram.md)
-- [Ausgearbeitetes Messwertbeispiel](../examples/status-with-condition.ttl)
+- [Modulindex](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/status/docs/00_index.md)
+- [Konzeptmodell](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/status/docs/03_concept-model.md)
+- [Begriffskatalog](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/status/docs/05_term-catalog.md)
+- [Validierungsanforderungen](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/status/docs/06_shacl-requirements.md)
+- [Vollständiges Diagramm](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/status/docs/08_concept-diagram.md)
+- [Ausgearbeitetes Messwertbeispiel](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/status/examples/status-with-condition.ttl)

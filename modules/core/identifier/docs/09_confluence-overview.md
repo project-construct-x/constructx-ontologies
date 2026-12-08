@@ -80,21 +80,21 @@ Die gemeinsamen Regeln verwenden ADMS und SKOS direkt. Person, Organization und 
 | Ontologie-IRI | `https://w3id.org/constructx/identifier` |
 | Shape-Präfix | `conx-id-sh` |
 
-- [Ontologie-Metadaten](../ontology/conx-id.ttl)
-- [Core Shapes](../shapes/conx-id-core.shacl.ttl)
-- [HTML-Dokumentation](identifier.html)
-- [Minimales Kennungsbeispiel](../tests/valid/minimal-identifier.ttl)
-- [Änderungsprotokoll](../CHANGELOG.md)
+- [Ontologie-Metadaten](https://w3id.org/constructx/identifier/0.1.1)
+- [Core Shapes](https://w3id.org/constructx/shapes/identifier/core/0.1.1)
+- [HTML-Dokumentation](https://project-construct-x.github.io/constructx-ontologies/modules/core/identifier/docs/identifier.html)
+- [Minimales Kennungsbeispiel](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/identifier/tests/valid/minimal-identifier.ttl)
+- [Änderungsprotokoll](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/identifier/CHANGELOG.md)
 
 <a id="9-further-documentation"></a>
 
 ## 9. Weiterführende Dokumentation
 
-- [Umfang und Kompetenzfragen](02_scope-and-competency-questions.md)
-- [Quellenanalyse](01_source-analysis.md)
-- [Konzeptmodell](03_concept-model.md)
-- [Modulabgrenzung](04_module-boundaries.md)
-- [Begriffskatalog](05_term-catalog.md)
-- [SHACL-Anforderungen](06_shacl-requirements.md)
-- [Core Shapes](07_core-shapes.md)
-- [Konzeptdiagramm](08_concept-diagram.md)
+- [Umfang und Kompetenzfragen](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/identifier/docs/02_scope-and-competency-questions.md)
+- [Quellenanalyse](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/identifier/docs/01_source-analysis.md)
+- [Konzeptmodell](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/identifier/docs/03_concept-model.md)
+- [Modulabgrenzung](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/identifier/docs/04_module-boundaries.md)
+- [Begriffskatalog](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/identifier/docs/05_term-catalog.md)
+- [SHACL-Anforderungen](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/identifier/docs/06_shacl-requirements.md)
+- [Core Shapes](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/identifier/docs/07_core-shapes.md)
+- [Konzeptdiagramm](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/identifier/docs/08_concept-diagram.md)

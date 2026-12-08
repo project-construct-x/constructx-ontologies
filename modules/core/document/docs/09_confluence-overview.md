@@ -80,26 +80,26 @@ Das Core Shape importiert die versionierten Prüfregeln aus `core/identifier`. D
 | Eigenschaft | Wert |
 | --- | --- |
 | Repository-Status | Entwurf; fachlich geprüft und umgesetzt |
-| Version der Ontologie | [0.2.1](../versions/0.2.1/ontology.ttl) |
-| Version der Core Shapes | [0.3.0](../versions/0.3.0/shapes/core.ttl) |
+| Version der Ontologie | [0.2.1](https://w3id.org/constructx/document/0.2.1) |
+| Version der Core Shapes | [0.3.0](https://w3id.org/constructx/shapes/document/core/0.3.0) |
 | Ontologie-IRI | `https://w3id.org/constructx/document` |
 | Präfix | `conx-doc` |
 
-- [Ontologie](../ontology/conx-doc.ttl)
-- [Core Shapes](../shapes/conx-doc-core.shacl.ttl)
-- [HTML-Dokumentation](document.html)
-- [Vollständiges Dokumentbeispiel](../tests/valid/complete-document.ttl)
-- [Änderungsprotokoll](../CHANGELOG.md)
+- [Ontologie](https://w3id.org/constructx/document/0.2.1)
+- [Core Shapes](https://w3id.org/constructx/shapes/document/core/0.3.0)
+- [HTML-Dokumentation](https://project-construct-x.github.io/constructx-ontologies/modules/core/document/docs/document.html)
+- [Vollständiges Dokumentbeispiel](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/document/tests/valid/complete-document.ttl)
+- [Änderungsprotokoll](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/document/CHANGELOG.md)
 
 <a id="9-further-documentation"></a>
 
 ## 9. Weiterführende Dokumentation
 
-- [Umfang und Kompetenzfragen](02_scope-and-competency-questions.md)
-- [Quellenanalyse](01_source-analysis.md)
-- [Konzeptmodell](03_concept-model.md)
-- [Modulabgrenzung](04_module-boundaries.md)
-- [Begriffskatalog](05_term-catalog.md)
-- [SHACL-Anforderungen](06_shacl-requirements.md)
-- [Core Shapes](07_core-shapes.md)
-- [Konzeptdiagramm](08_concept-diagram.md)
+- [Umfang und Kompetenzfragen](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/document/docs/02_scope-and-competency-questions.md)
+- [Quellenanalyse](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/document/docs/01_source-analysis.md)
+- [Konzeptmodell](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/document/docs/03_concept-model.md)
+- [Modulabgrenzung](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/document/docs/04_module-boundaries.md)
+- [Begriffskatalog](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/document/docs/05_term-catalog.md)
+- [SHACL-Anforderungen](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/document/docs/06_shacl-requirements.md)
+- [Core Shapes](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/document/docs/07_core-shapes.md)
+- [Konzeptdiagramm](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/document/docs/08_concept-diagram.md)

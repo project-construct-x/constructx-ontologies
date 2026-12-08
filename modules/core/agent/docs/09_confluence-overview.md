@@ -83,20 +83,20 @@ Das Modul Agent besitzt bewusst kein eigenes Core Shape. Für die reine Oberklas
 | Präfix | `conx-agent` |
 | Core Shape | Nicht erforderlich |
 
-- [Ontologie](../ontology/conx-agent.ttl)
-- [HTML-Dokumentation](agent.html)
-- [Änderungsprotokoll](../CHANGELOG.md)
+- [Ontologie](https://w3id.org/constructx/agent/0.1.1)
+- [HTML-Dokumentation](https://project-construct-x.github.io/constructx-ontologies/modules/core/agent/docs/agent.html)
+- [Änderungsprotokoll](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/agent/CHANGELOG.md)
 
 <a id="9-further-documentation"></a>
 
 ## 9. Weiterführende Dokumentation
 
-- [Umfang und Kompetenzfragen](02_scope-and-competency-questions.md)
-- [Quellenanalyse](01_source-analysis.md)
-- [Konzeptmodell](03_concept-model.md)
-- [Modulabgrenzung](04_module-boundaries.md)
-- [Begriffskatalog](05_term-catalog.md)
-- [SHACL-Anforderungen](06_shacl-requirements.md)
-- [Erläuterung zu den Core Shapes](07_core-shapes.md)
-- [Konzeptdiagramm](08_concept-diagram.md)
-- [Agent-Spezifikation](10_agent-specification.md)
+- [Umfang und Kompetenzfragen](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/agent/docs/02_scope-and-competency-questions.md)
+- [Quellenanalyse](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/agent/docs/01_source-analysis.md)
+- [Konzeptmodell](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/agent/docs/03_concept-model.md)
+- [Modulabgrenzung](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/agent/docs/04_module-boundaries.md)
+- [Begriffskatalog](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/agent/docs/05_term-catalog.md)
+- [SHACL-Anforderungen](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/agent/docs/06_shacl-requirements.md)
+- [Erläuterung zu den Core Shapes](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/agent/docs/07_core-shapes.md)
+- [Konzeptdiagramm](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/agent/docs/08_concept-diagram.md)
+- [Agent-Spezifikation](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/agent/docs/10_agent-specification.md)

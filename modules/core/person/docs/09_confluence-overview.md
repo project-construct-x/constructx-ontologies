@@ -87,21 +87,21 @@ Jede Person benötigt mindestens einen vollständigen Namen und einen Vornamen. 
 | Ontologie-IRI | `https://w3id.org/constructx/person` |
 | Präfix | `conx-person` |
 
-- [Ontologie](../ontology/conx-person.ttl)
-- [Core Shapes](../shapes/conx-person-core.shacl.ttl)
-- [HTML-Dokumentation](person.html)
-- [Vollständiges Personenbeispiel](../tests/valid/complete-person.ttl)
-- [Änderungsprotokoll](../CHANGELOG.md)
+- [Ontologie](https://w3id.org/constructx/person/0.2.1)
+- [Core Shapes](https://w3id.org/constructx/shapes/person/core/0.3.0)
+- [HTML-Dokumentation](https://project-construct-x.github.io/constructx-ontologies/modules/core/person/docs/person.html)
+- [Vollständiges Personenbeispiel](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/person/tests/valid/complete-person.ttl)
+- [Änderungsprotokoll](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/person/CHANGELOG.md)
 
 <a id="9-further-documentation"></a>
 
 ## 9. Weiterführende Dokumentation
 
-- [Umfang und Kompetenzfragen](02_scope-and-competency-questions.md)
-- [Quellenanalyse](01_source-analysis.md)
-- [Konzeptmodell](03_concept-model.md)
-- [Modulabgrenzung](04_module-boundaries.md)
-- [Begriffskatalog](05_term-catalog.md)
-- [SHACL-Anforderungen](06_shacl-requirements.md)
-- [Core Shapes](07_core-shapes.md)
-- [Konzeptdiagramm](08_concept-diagram.md)
+- [Umfang und Kompetenzfragen](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/person/docs/02_scope-and-competency-questions.md)
+- [Quellenanalyse](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/person/docs/01_source-analysis.md)
+- [Konzeptmodell](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/person/docs/03_concept-model.md)
+- [Modulabgrenzung](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/person/docs/04_module-boundaries.md)
+- [Begriffskatalog](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/person/docs/05_term-catalog.md)
+- [SHACL-Anforderungen](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/person/docs/06_shacl-requirements.md)
+- [Core Shapes](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/person/docs/07_core-shapes.md)
+- [Konzeptdiagramm](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/person/docs/08_concept-diagram.md)

@@ -83,21 +83,21 @@ Jede Participation benötigt genau einen Agenten, eine Rolle und einen Kontext. 
 | Ontologie-IRI | `https://w3id.org/constructx/participation` |
 | Präfix | `conx-part` |
 
-- [Ontologie](../ontology/conx-part.ttl)
-- [Core Shapes](../shapes/conx-part-core.shacl.ttl)
-- [HTML-Dokumentation](participation.html)
-- [Beteiligungsbeispiel mit Gültigkeitsdaten](../tests/valid/dated-participation.ttl)
-- [Änderungsprotokoll](../CHANGELOG.md)
+- [Ontologie](https://w3id.org/constructx/participation/0.3.1)
+- [Core Shapes](https://w3id.org/constructx/shapes/participation/core/0.3.1)
+- [HTML-Dokumentation](https://project-construct-x.github.io/constructx-ontologies/modules/core/participation/docs/participation.html)
+- [Beteiligungsbeispiel mit Gültigkeitsdaten](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/participation/tests/valid/dated-participation.ttl)
+- [Änderungsprotokoll](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/participation/CHANGELOG.md)
 
 <a id="9-further-documentation"></a>
 
 ## 9. Weiterführende Dokumentation
 
-- [Umfang und Kompetenzfragen](02_scope-and-competency-questions.md)
-- [Quellenanalyse](01_source-analysis.md)
-- [Konzeptmodell](03_concept-model.md)
-- [Modulabgrenzung](04_module-boundaries.md)
-- [Begriffskatalog](05_term-catalog.md)
-- [SHACL-Anforderungen](06_shacl-requirements.md)
-- [Core Shapes](07_core-shapes.md)
-- [Konzeptdiagramm](08_concept-diagram.md)
+- [Umfang und Kompetenzfragen](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/participation/docs/02_scope-and-competency-questions.md)
+- [Quellenanalyse](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/participation/docs/01_source-analysis.md)
+- [Konzeptmodell](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/participation/docs/03_concept-model.md)
+- [Modulabgrenzung](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/participation/docs/04_module-boundaries.md)
+- [Begriffskatalog](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/participation/docs/05_term-catalog.md)
+- [SHACL-Anforderungen](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/participation/docs/06_shacl-requirements.md)
+- [Core Shapes](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/participation/docs/07_core-shapes.md)
+- [Konzeptdiagramm](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/participation/docs/08_concept-diagram.md)

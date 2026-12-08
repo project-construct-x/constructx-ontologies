@@ -19,7 +19,7 @@ Address verknüpft die Baustellenzufahrt mit ihrem vermessenen Punkt. Georeferen
 
 ## 4. Modellübersicht
 
-`hasGeoReferencing` führt zur Georeferenzierung. Von dort führen zwei Beziehungen zum Bezugssystem und zu den Modellkoordinatensystemen. [Strukturdiagramm](08_concept-diagram.md)
+`hasGeoReferencing` führt zur Georeferenzierung. Von dort führen zwei Beziehungen zum Bezugssystem und zu den Modellkoordinatensystemen. [Strukturdiagramm](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/georeferencing/docs/08_concept-diagram.md)
 
 ## 5. Zentrale Klassen und Beziehungen
 
@@ -35,8 +35,8 @@ Die Struktur folgt der LOIN-Ontologie. Die Begriffe haben eigene Construct-X-Ken
 
 ## 8. Version, Status und Artefakte
 
-Entwurfsstand 0.1.0. [Ontologie](../ontology/ontology.ttl) und [Prüfregeln](../shapes/core.ttl) liegen als Turtle-Dateien vor.
+Entwurfsstand 0.1.0. [Ontologie](https://w3id.org/constructx/georeferencing/0.1.0) und [Prüfregeln](https://w3id.org/constructx/shapes/georeferencing/core/0.1.0) liegen als Turtle-Dateien vor.
 
 ## 9. Weiterführende Dokumentation
 
-[Modulübersicht](00_index.md) · [Nordtor-Beispiel](../examples/north-gate.ttl) · [HTML-Referenz](georeferencing.html)
+[Modulübersicht](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/georeferencing/docs/00_index.md) · [Nordtor-Beispiel](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/georeferencing/examples/north-gate.ttl) · [HTML-Referenz](https://project-construct-x.github.io/constructx-ontologies/modules/core/georeferencing/docs/georeferencing.html)

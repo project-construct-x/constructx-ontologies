@@ -54,15 +54,15 @@ Jeder Vertrag braucht genau einen Auftraggeber und genau einen davon verschieden
 
 ## 7. Abhängigkeiten
 
-Contract importiert die Ontologie Participation in Version 0.3.0. So verwendet eine Vertragsbeteiligung direkt deren Beziehungen `hasParticipant` für den Akteur und `hasRole` für seine Rolle. Die Contract-Prüfregeln importieren separat die Participation-Prüfregeln in Version 0.3.0. Der Akteursbegriff stammt aus Agent 0.1.0, die Werte für Auftraggeber und Auftragnehmer aus dem Rollenvokabular 0.2.0. Für den Auftraggeber gilt `CommissioningPartyRole`. Das [Vertragsarten-Vokabular](../../../../datasets/reference/vocabularies/contract-type/README.md) 0.1.0 enthält sieben zweisprachige Werte.
+Contract importiert die Ontologie Participation in Version 0.3.1. So verwendet eine Vertragsbeteiligung direkt deren Beziehungen `hasParticipant` für den Akteur und `hasRole` für seine Rolle. Die Contract-Prüfregeln importieren separat die Participation-Prüfregeln in Version 0.3.1. Der Akteursbegriff stammt aus Agent 0.1.1, die Werte für Auftraggeber und Auftragnehmer aus dem Rollenvokabular 0.3.0. Für den Auftraggeber gilt `CommissioningPartyRole`. Das [Vertragsarten-Vokabular](https://github.com/project-construct-x/constructx-ontologies/blob/main/datasets/reference/vocabularies/contract-type/README.md) 0.2.0 enthält sieben zweisprachige Werte.
 
 ## 8. Version, Status und Artefakte
 
-Version 0.2.1 ist als Entwurf im Stammrepo umgesetzt. Die [Ontologie](../ontology/conx-contract.ttl), die [Prüfregeln](../shapes/conx-contract-core.shacl.ttl) und die [HTML-Referenz](contract.html) gehören zu dieser Version.
+Die [Ontologie](https://w3id.org/constructx/contract/0.2.1) liegt als Entwurf in Version 0.2.1 vor. Die [Prüfregeln](https://w3id.org/constructx/shapes/contract/core/0.3.0) haben die Version 0.3.0. Die [HTML-Referenz](https://project-construct-x.github.io/constructx-ontologies/modules/core/contract/docs/contract.html) erläutert die Ontologie.
 
 ## 9. Weiterführende Dokumentation
 
-- [Schulbau-Beispiel mit Bauvertrag und Elektroplanung](../examples/school-subcontracts.ttl)
-- [Fachliches Modell](03_concept-model.md)
-- [Prüfanforderungen mit Fehlerbeispielen](06_shacl-requirements.md)
-- [Dokumentationsverzeichnis](00_index.md)
+- [Schulbau-Beispiel mit Bauvertrag und Elektroplanung](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/contract/examples/school-subcontracts.ttl)
+- [Fachliches Modell](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/contract/docs/03_concept-model.md)
+- [Prüfanforderungen mit Fehlerbeispielen](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/contract/docs/06_shacl-requirements.md)
+- [Dokumentationsverzeichnis](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/contract/docs/00_index.md)

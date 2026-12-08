@@ -135,6 +135,12 @@ the concise Confluence page of a Core module. It summarizes the detailed
 repository documents without introducing additional rules. The ontology and
 Shape Graphs remain the normative machine-readable artifacts.
 
+Use absolute HTTPS links so readers can open the same targets from Confluence.
+For the ontology and each published Shape Graph, use the artifact's own
+`version_iri` from `module.yaml`. Link the HTML reference on GitHub Pages and
+link public guides, examples, and changelogs to their files on GitHub's `main`
+branch.
+
 Each Confluence summary uses exactly these German chapter headings:
 
 1. Zweck
