@@ -25,7 +25,7 @@ Das Modul Address beschreibt strukturierte Adressen und ihre Zuordnung zu Person
 
 So werden widersprüchliche Kopien derselben Straße, Hausnummer und Postleitzahl vermieden.
 
-**Baustellenzufahrt ohne Postadresse:** Im [Nordtor-Beispiel](../../georeferencing/examples/north-gate.ttl) verweist die Standortzuordnung mit `hasGeoReference` auf die vermessene Torschwelle. Das beantwortet die Frage: „Wo ist die Zufahrt?“ Die Modellrevision verweist dagegen mit `hasGeoReferencing` auf ihren Koordinatenbezug: „Wie ist das Modell auf der Baustelle eingemessen?“ Beide verwenden dasselbe Baustellen-Koordinatensystem. Die Schwelle liegt 1,25 m über dem lokalen Höhenfestpunkt, der Modellursprung nur 0,50 m. Eine Postadresse kann später ergänzt werden; GPS-Koordinaten werden daraus nicht abgeleitet.
+**Baustellenzufahrt ohne Postadresse:** Im [Nordtor-Beispiel](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/georeferencing/examples/north-gate.ttl) verweist die Standortzuordnung mit `hasGeoReference` auf die vermessene Torschwelle. Das beantwortet die Frage: „Wo ist die Zufahrt?“ Die Modellrevision verweist dagegen mit `hasGeoReferencing` auf ihren Koordinatenbezug: „Wie ist das Modell auf der Baustelle eingemessen?“ Beide verwenden dasselbe Baustellen-Koordinatensystem. Die Schwelle liegt 1,25 m über dem lokalen Höhenfestpunkt, der Modellursprung nur 0,50 m. Eine Postadresse kann später ergänzt werden; GPS-Koordinaten werden daraus nicht abgeleitet.
 
 <a id="3-scope-and-boundaries"></a>
 
@@ -92,21 +92,21 @@ Das Modul besitzt keine verpflichtende Abhängigkeit von einem anderen Construct
 | Ontologie-IRI | `https://w3id.org/constructx/address` |
 | Präfix | `conx-addr` |
 
-- [Ontologie](../ontology/conx-addr.ttl)
-- [Core Shapes](../shapes/conx-addr-core.shacl.ttl)
-- [HTML-Dokumentation](address.html)
-- [Vollständiges Datenbeispiel](../examples/rub-address.ttl)
-- [Änderungsprotokoll](../CHANGELOG.md)
+- [Ontologie](https://w3id.org/constructx/address/0.3.1)
+- [Core Shapes](https://w3id.org/constructx/shapes/address/core/0.3.1)
+- [HTML-Dokumentation](https://project-construct-x.github.io/constructx-ontologies/modules/core/address/docs/address.html)
+- [Vollständiges Datenbeispiel](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/address/examples/rub-address.ttl)
+- [Änderungsprotokoll](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/address/CHANGELOG.md)
 
 <a id="9-further-documentation"></a>
 
 ## 9. Weiterführende Dokumentation
 
-- [Umfang und Kompetenzfragen](02_scope-and-competency-questions.md)
-- [Quellenanalyse](01_source-analysis.md)
-- [Konzeptmodell](03_concept-model.md)
-- [Modulabgrenzung](04_module-boundaries.md)
-- [Begriffskatalog](05_term-catalog.md)
-- [SHACL-Anforderungen](06_shacl-requirements.md)
-- [Core Shapes](07_core-shapes.md)
-- [Konzeptdiagramm](08_concept-diagram.md)
+- [Umfang und Kompetenzfragen](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/address/docs/02_scope-and-competency-questions.md)
+- [Quellenanalyse](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/address/docs/01_source-analysis.md)
+- [Konzeptmodell](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/address/docs/03_concept-model.md)
+- [Modulabgrenzung](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/address/docs/04_module-boundaries.md)
+- [Begriffskatalog](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/address/docs/05_term-catalog.md)
+- [SHACL-Anforderungen](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/address/docs/06_shacl-requirements.md)
+- [Core Shapes](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/address/docs/07_core-shapes.md)
+- [Konzeptdiagramm](https://github.com/project-construct-x/constructx-ontologies/blob/main/modules/core/address/docs/08_concept-diagram.md)
