@@ -25,6 +25,8 @@ Das Modul Address beschreibt strukturierte Adressen und ihre Zuordnung zu Person
 
 So werden widersprüchliche Kopien derselben Straße, Hausnummer und Postleitzahl vermieden.
 
+**Baustellenzufahrt ohne Postadresse:** Im [Nordtor-Beispiel](../../georeferencing/examples/north-gate.ttl) verweist die Standortzuordnung mit `hasGeoReference` auf die vermessene Torschwelle. Das beantwortet die Frage: „Wo ist die Zufahrt?“ Die Modellrevision verweist dagegen mit `hasGeoReferencing` auf ihren Koordinatenbezug: „Wie ist das Modell auf der Baustelle eingemessen?“ Beide verwenden dasselbe Baustellen-Koordinatensystem. Die Schwelle liegt 1,25 m über dem lokalen Höhenfestpunkt, der Modellursprung nur 0,50 m. Eine Postadresse kann später ergänzt werden; GPS-Koordinaten werden daraus nicht abgeleitet.
+
 <a id="3-scope-and-boundaries"></a>
 
 ## 3. Umfang und Abgrenzung
@@ -40,7 +42,7 @@ Das Modul umfasst strukturierte Adressbestandteile, Standortzuordnungen, Zuordnu
 ```text
 Ressource -> LocationAssignment -> Address
                  |
-                 +-> geografische Referenz (externes Modell)
+                 +-> geografische Referenz (z. B. die vermessene Torschwelle)
                  +-> LocationRole
 
 Address -> Country

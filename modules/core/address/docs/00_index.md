@@ -63,7 +63,9 @@ also applies to the classes used by the country and administrative-area datasets
 | Assignment with an address and two roles | [Valid example](../tests/valid/complete-address.ttl) |
 | Assignments missing a role or both location values | [Invalid example](../tests/invalid/assignment-missing-required-values.ttl) |
 
-The module and shape graphs retain draft version `0.3.0` from the pilot.
+For a gate without a postal address, see the [North Gate example](../../georeferencing/examples/north-gate.ttl) and the [explanation in the concept model](03_concept-model.md#north-gate-site-access-before-a-postal-address-exists).
+
+The current module and shape graphs are draft version `0.3.1`.
 To refresh this page's HTML class reference, configure
 [OntoLens](../../../../docs/development/documentation-generation.md) and run
 `uv run python -m scripts.prepare_address_pilot` from the repository root.

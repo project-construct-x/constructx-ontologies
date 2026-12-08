@@ -17,7 +17,8 @@ This document explains which statements fall within the responsibility of the Ad
 | Email, telephone, and postal contact channel | `core/contact` |
 | Person and organization | `core/person`, `core/organization` |
 | Department, attention line and c/o for a particular delivery | Delivery Instructions (not included in the Core distribution) (optional) |
-| Coordinates and spatial reference systems | External geospatial/location model |
+| Surveyed point or other geometry | Geographic model chosen by the application, e.g. GeoSPARQL |
+| Model origin, coordinate reference system and datums | [Georeferencing](../../georeferencing/docs/04_module-boundaries.md), independently of Address |
 | Domain-specific identifier structure | `core/identifier` |
 
 ## 3. Dependencies
@@ -25,7 +26,7 @@ This document explains which statements fall within the responsibility of the Ad
 The Address module references SKOS, ADMS, and external address sources, but does not adopt their models in full. Address roles and territory lists are maintained as separate reference data.
 ## 4. Deliberate Exclusions
 
-The module defines neither a contact point nor an organization nor its own coordinate system. `hasGeoReference` serves solely as a link to a model responsible for geographic positions.
+The module defines neither a contact point nor an organization nor its own coordinate system. In the [North Gate example](../../georeferencing/examples/north-gate.ttl), `hasGeoReference` points to the threshold, not to the model origin or the coordinate reference system.
 ## 5. Illustrative Example
 
 > A postal contact method references a location assignment. This keeps email and telephone in the Contact module, while street and locality are maintained in the Address module.

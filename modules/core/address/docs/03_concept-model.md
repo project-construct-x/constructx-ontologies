@@ -29,7 +29,7 @@ The examples use the prefix `conx-addr:` for this namespace.
 | Reference data           | Roles, 249 current ISO 3166-1 entries, 16 German federal states according to ISO 3166-2, and 271 Gaia-X-compatible NUTS 2 values are provided in separate A-Box reference vocabularies. |
 | Address roles            | Roles are modeled through a `LocationAssignment`. New roles therefore require no changes to the core T-Box.                                                                             |
 | Delivery instructions    | Recipient instructions are defined by the optional Delivery Instructions (not included in the Core distribution) module, not by Address Core. |
-| Georeferencing           | The core includes the extension point `hasGeoReference`. It links a location assignment to a resource in the chosen geographic model. Geometry and coordinate systems are deferred.                                   |
+| Georeferencing           | `hasGeoReference` links an assignment to a geographic resource of open type. [Georeferencing](../../georeferencing/docs/00_index.md) separately describes how a model uses a coordinate reference system. |
 | Territory identifiers    | The Address Ontology does not define its own identifier model. Territory A-Boxes use the network-wide ADMS profile with `adms:Identifier` and `skos:notation`.                          |
 | Minimum requirements     | Mandatory fields for specific use cases will be defined later in SHACL profiles.                                                                                                        |
 | Core validation          | General cardinalities are expressed as OWL restrictions in the T-Box and mirrored by Core SHACL Shapes as concrete data validation checks.                                              |
@@ -221,16 +221,28 @@ ex:company-17-invoice-address
 
 The general assignment may have multiple roles because no other details need to differ between them. A separate assignment is used for the invoice role because `departmentName` applies only to that role. The address itself is not classified as `PostalAddress`, `RegistrationAddress`, or `InvoiceAddress`.
 
-### Site access before a postal address exists
+<a id="site-access-before-a-postal-address-exists"></a>
+
+### North Gate: site access before a postal address exists
+
+In the [North Gate example](../../georeferencing/examples/north-gate.ttl), the site access assignment identifies the surveyed threshold, while the model revision has a separate spatial reference:
 
 ```turtle
-ex:site conx-addr:hasLocationAssignment ex:north-gate-access .
-ex:north-gate-access a conx-addr:LocationAssignment ;
+@prefix ex: <https://example.org/north-gate/> .
+@prefix conx-addr: <https://w3id.org/constructx/address#> .
+@prefix conx-georef: <https://w3id.org/constructx/georeferencing#> .
+@prefix roles: <https://w3id.org/constructx/vocab/address-role#> .
+
+ex:site conx-addr:hasLocationAssignment ex:northGateAccess .
+ex:northGateAccess a conx-addr:LocationAssignment ;
     conx-addr:hasLocationRole roles:ConstructionSiteAccessRole ;
-    conx-addr:hasGeoReference ex:north-gate-position .
+    conx-addr:hasGeoReference ex:threshold .
+
+ex:modelRevisionA conx-georef:hasGeoReferencing ex:siteReference .
+ex:siteReference conx-georef:hasCoordinateReferenceSystem ex:siteCRS .
 ```
 
-A later `hasAssignedAddress` can be added to the same assignment. A second gate sharing that address can use its own assignment and position.
+The threshold is a GeoSPARQL point whose WKT names the same site coordinate reference system (CRS). The threshold is 1.25 m above the site benchmark; the model origin is 0.50 m above it. The origin is not the gate, and neither value is a GPS altitude. Address requires neither GeoSPARQL nor Georeferencing. A postal address can be added later to the same assignment.
 
 ### Referenceable Territories as an A-Box
 

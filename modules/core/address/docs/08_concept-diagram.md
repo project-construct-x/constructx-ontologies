@@ -26,4 +26,4 @@ flowchart LR
 
 ## 3. Further Details
 
-The complete domain model is provided in the conceptual model.
+In the [North Gate example](../../georeferencing/examples/north-gate.ttl), the assignment points to the surveyed threshold. A separate `hasGeoReferencing` on the model revision describes the model origin and coordinate system. See the [concept model](03_concept-model.md#north-gate-site-access-before-a-postal-address-exists).
