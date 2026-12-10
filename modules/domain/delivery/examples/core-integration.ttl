@@ -1,0 +1,121 @@
+# Delivery 0.9: shared Core integrations with a separate source document.
+@prefix del: <https://w3id.org/constructx/delivery#> .
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix conx-addr: <https://w3id.org/constructx/address#> .
+@prefix conx-contact: <https://w3id.org/constructx/contact#> .
+@prefix conx-doc: <https://w3id.org/constructx/document#> .
+@prefix conx-org: <https://w3id.org/constructx/organization#> .
+@prefix conx-part: <https://w3id.org/constructx/participation#> .
+@prefix contact-channel: <https://w3id.org/constructx/vocab/contact-channel#> .
+@prefix contact-purpose: <https://w3id.org/constructx/vocab/contact-purpose#> .
+@prefix contact-usage: <https://w3id.org/constructx/vocab/contact-usage#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix del-role: <https://www.construct-x.org/vocab/delivery-role#> .
+@prefix document-type: <https://w3id.org/constructx/vocab/document-type#> .
+@prefix ex: <https://example.org/delivery-note/> .
+@prefix roles: <https://w3id.org/constructx/vocab/address-role#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:delivery a del:Delivery ;
+  del:hasItem ex:item ;
+  del:hasSellerParticipation ex:seller ; del:hasShipperParticipation ex:shipper ;
+  conx-doc:hasDocumentReference ex:delivery-document-reference .
+ex:item a del:Item .
+ex:delivery-document-reference a conx-doc:DocumentReference ;
+  conx-doc:referencesDocument ex:ls-4711 .
+
+ex:ls-4711
+  a conx-doc:Document ;
+  conx-doc:hasDocumentType document-type:deliveryNote ;
+  conx-doc:title "Lieferschein LS-4711"@de ;
+  conx-doc:issued "2026-10-06"^^xsd:date ;
+  adms:identifier ex:note-id ;
+  conx-doc:hasDocumentReference ex:report-reference .
+
+ex:note-id
+  a adms:Identifier ;
+  skos:notation "LS-4711" ;
+  adms:schemaAgency "Betonwerk West" .
+
+ex:betonwerk-west
+  a conx-org:Organization ;
+  conx-org:name "Betonwerk West" .
+
+ex:seller
+  a conx-part:Participation ;
+  conx-part:hasParticipant ex:betonwerk-west ;
+  conx-part:hasRole del-role:SellerRole ;
+  conx-part:hasContext ex:delivery ;
+  conx-addr:hasLocationAssignment ex:seller-address ;
+  conx-contact:hasContactPoint ex:sales .
+
+ex:shipper
+  a conx-part:Participation ;
+  conx-part:hasParticipant ex:betonwerk-west ;
+  conx-part:hasRole del-role:ShipperRole ;
+  conx-part:hasContext ex:delivery ;
+  conx-addr:hasLocationAssignment ex:shipper-address ;
+  conx-contact:hasContactPoint ex:dispatch .
+
+ex:seller-address
+  a conx-addr:LocationAssignment ;
+  conx-addr:hasAssignedAddress ex:works-address ;
+  conx-addr:hasLocationRole roles:PostalAddressRole .
+
+ex:shipper-address
+  a conx-addr:LocationAssignment ;
+  conx-addr:hasAssignedAddress ex:works-address ;
+  conx-addr:hasLocationRole roles:PostalAddressRole .
+
+ex:works-address
+  a conx-addr:Address ;
+  conx-addr:streetName "Werkstrasse" ;
+  conx-addr:houseNumber "1" ;
+  conx-addr:postalCode "44787" ;
+  conx-addr:localityName "Bochum" .
+
+ex:sales
+  a conx-contact:ContactPoint ;
+  conx-contact:contactName "Vertrieb"@de ;
+  conx-contact:hasContactUsage contact-usage:business ;
+  conx-contact:hasContactPurpose contact-purpose:sales ;
+  conx-contact:hasContactMethod ex:sales-email .
+
+ex:sales-email
+  a conx-contact:ContactMethod ;
+  conx-contact:usesContactChannel contact-channel:email ;
+  conx-contact:contactValue "sales@example.org" .
+
+ex:dispatch
+  a conx-contact:ContactPoint ;
+  conx-contact:contactName "Disposition"@de ;
+  conx-contact:hasContactUsage contact-usage:business ;
+  conx-contact:hasContactPurpose contact-purpose:delivery ;
+  conx-contact:hasContactMethod ex:dispatch-email, ex:dispatch-post .
+
+ex:dispatch-email
+  a conx-contact:ContactMethod ;
+  conx-contact:usesContactChannel contact-channel:email ;
+  conx-contact:contactValue "dispatch@example.org" .
+
+ex:dispatch-post
+  a conx-contact:ContactMethod ;
+  conx-contact:usesContactChannel contact-channel:postalAddress ;
+  conx-contact:usesLocationAssignment ex:shipper-address .
+
+ex:report-reference
+  a conx-doc:DocumentReference ;
+  conx-doc:referencesDocument ex:report .
+
+ex:report
+  a conx-doc:Document ;
+  conx-doc:hasDocumentType document-type:report ;
+  conx-doc:title "Prüfbericht zur Lieferung"@de ;
+  conx-doc:hasDistribution ex:report-pdf .
+
+ex:report-pdf
+  a conx-doc:DocumentDistribution ;
+  conx-doc:fileName "pruefbericht.pdf" ;
+  dcat:downloadURL <https://example.org/files/pruefbericht.pdf> ;
+  dcat:mediaType <https://www.iana.org/assignments/media-types/application/pdf> .

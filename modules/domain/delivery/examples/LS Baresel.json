@@ -1,0 +1,77 @@
+{
+  "lieferauftrag": {
+    "dokumentart": "Lieferschein",
+    "lieferscheinnummer": "1630516",
+    "lieferdatum": "2026-06-10",
+    "lieferzeit": "15:51"
+  },
+  "lieferant": {
+    "name": "Baresel GmbH & Co. KG",
+    "geschaeftsbereich": "Kies- und Steinwerke",
+    "werk": "Steinwerk Ehningen",
+    "adresse": {
+      "strasse": "Steinwerkstraße 7",
+      "plz": "71139",
+      "ort": "Ehningen"
+    },
+    "kontakt": {
+      "telefon": "07034 / 9385-0",
+      "fax": "07034 / 9385-40"
+    }
+  },
+  "kunde": {
+    "kundennummer": "100064",
+    "name": "Eurovia Bau GmbH",
+    "niederlassung": "NL Stuttgart",
+    "adresse": {
+      "strasse": "Benzstraße 4",
+      "plz": "71272",
+      "ort": "Renningen"
+    }
+  },
+  "lieferort": {
+    "empfaengernummer": "144",
+    "empfangsort": "Sindelfingen",
+    "baumassnahme": "K 197.2022 A81 Baulos 4.1",
+    "adresse": {
+      "strasse": "Leibnizstraße",
+      "plz": "71063",
+      "ort": "Sindelfingen"
+    }
+  },
+  "transport": {
+    "lieferart": "Zug",
+    "speditionsnummer": "502020",
+    "spedition": "Horst Baisch GmbH & Co. KG",
+    "fahrzeugkennzeichen": "HN XF 1543",
+    "anhaengerkennzeichen": null
+  },
+  "material": {
+    "materialnummer": "76027",
+    "bezeichnung": "Sand-Splitt-RC-KG STS FSS RC1 0-45",
+    "materialgruppe": "RC-Material"
+  },
+  "verwiegung": {
+    "brutto": {"gewicht": 41.58, "einheit": "t"},
+    "tara": {"gewicht": 13.50, "einheit": "t"},
+    "netto": {"gewicht": 28.08, "einheit": "t"}
+  },
+  "mengenfluss": {
+    "liefermenge": 28.08,
+    "einheit": "t",
+    "stoffstromrichtung": "Steinwerk → Baustelle"
+  },
+  "lieferhinweise": {
+    "abladehinweis": "0172 7269571 anrufen, wo kippen",
+    "standzeit": null,
+    "genehmigung_kunde": null
+  },
+  "bestaetigung": {
+    "waeger": "U. Rathke",
+    "unterschrift_waeger": true,
+    "unterschrift_abholer_fahrer": true,
+    "unterschrift_empfaenger": true,
+    "name_abholer_fahrer_lesbar": false,
+    "name_empfaenger_lesbar": false
+  }
+}

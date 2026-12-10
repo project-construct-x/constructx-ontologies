@@ -192,6 +192,7 @@ def generate_ontology_page(module_file: Path) -> Path | None:
             output_path,
             rdf_format="turtle",
             language="en",
+            quality_report=metadata.get("ontolens", {}).get("quality_report", False),
             include_custom_annotations=True,
             theme="light",
             show_missing_endpoints=True,

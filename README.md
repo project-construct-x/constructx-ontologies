@@ -1,7 +1,8 @@
-# Construct-X Core Ontologies
+# Construct-X Ontologies
 
-This repository provides the reusable Core ontologies of Construct-X, their
-documentation, examples, SHACL validation rules and reference data.
+This repository provides the reusable Core ontologies and the Delivery domain
+ontology of Construct-X, with documentation, examples, SHACL validation rules
+and reference data.
 
 **Status:** Draft. Each module is versioned independently.
 
@@ -45,7 +46,23 @@ exact graph versions, reference data and revision-specific object descriptions i
 | [Status](modules/core/status/README.md) | 0.1.2 | Timestamped status assignments, history and optional conditions |
 | [VSO](modules/core/vso/README.md) | 0.1.1 | Property assignments, values and units |
 
-Domain ontologies and optional alignments are outside this distribution.
+## Delivery Domain Module
+
+| Module | Version | Purpose |
+| --- | --- | --- |
+| [Delivery](modules/domain/delivery/README.md) | 0.9.0 | Deliveries, delivery-specific items, quantities, participants and transport contexts |
+
+Read the [HTML reference](modules/domain/delivery/docs/delivery.html),
+[PDF reference](modules/domain/delivery/docs/delivery.pdf),
+[Turtle ontology](modules/domain/delivery/ontology/conx-del.ttl),
+[SHACL rules](modules/domain/delivery/shapes/conx-del-core.shacl.ttl),
+or the [examples](modules/domain/delivery/docs/00_index.md#5-examples-and-tests).
+The namespace is `https://w3id.org/constructx/delivery#`. Delivery remains a draft;
+its files are published here independently of the pending Domain w3id redirects.
+The delivery-role and delivery-feature reference vocabularies are included as
+dependencies. Other Domain ontologies and optional alignments remain outside
+this distribution.
+
 The VSO/ISOProps validation profile is included because the Status validation
 contract uses its rules for property-based conditions. It is a supporting
 validation dependency, not an additional ontology module.
@@ -58,12 +75,13 @@ measured VSO property whose datatype and unit are checked against ISOProps.
 
 ```text
 modules/core/       Core ontologies, shapes, documentation, examples and fixtures
+modules/domain/delivery/  Delivery ontology, validation rules, mappings and examples
 datasets/reference/ Controlled vocabularies and administrative reference data
 profiles/construct-x/vso-isoprops/  Supporting validation profile
 docs/               Architecture, development guides and module navigation
 network/            External references and validation dependencies
 scripts/            Manual validation, build, import and documentation tools
-tests/              Core and supporting-dependency checks
+tests/              Core, Delivery and supporting-dependency checks
 ```
 
 ## Getting Started

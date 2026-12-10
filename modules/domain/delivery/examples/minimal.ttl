@@ -1,0 +1,6 @@
+@prefix ex: <https://example.org/delivery-minimal/> .
+@prefix del: <https://w3id.org/constructx/delivery#> .
+
+ex:delivery a del:Delivery ; del:hasItem ex:item .
+ex:item a del:Item .
+

@@ -1,0 +1,172 @@
+id: delivery
+title: Lieferung / Delivery Ontology
+type: domain
+status: draft
+version: 0.9.0
+
+ontology_iri: https://w3id.org/constructx/delivery
+version_iri: https://w3id.org/constructx/delivery/0.9.0
+namespace: https://w3id.org/constructx/delivery#
+preferred_namespace_prefix: conx-del
+created: 2026-07-04
+modified: 2026-12-10
+license: https://creativecommons.org/licenses/by/4.0/
+publisher: Construct-X Konsortium
+source: Catalogue 1LS PRO 1.0, Information Fields v1.02
+
+dependencies:
+  - id: agent
+    relation: imported
+    ontology_iri: https://w3id.org/constructx/agent
+    version_iri: https://w3id.org/constructx/agent/0.1.1
+    namespace: https://w3id.org/constructx/agent#
+    tested_version: 0.1.1
+  - id: person
+    relation: imported
+    ontology_iri: https://w3id.org/constructx/person
+    version_iri: https://w3id.org/constructx/person/0.2.1
+    namespace: https://w3id.org/constructx/person#
+    tested_version: 0.2.1
+  - id: organization
+    relation: imported
+    ontology_iri: https://w3id.org/constructx/organization
+    version_iri: https://w3id.org/constructx/organization/0.2.1
+    namespace: https://w3id.org/constructx/organization#
+    tested_version: 0.2.1
+  - id: participation
+    relation: imported
+    ontology_iri: https://w3id.org/constructx/participation
+    version_iri: https://w3id.org/constructx/participation/0.3.1
+    namespace: https://w3id.org/constructx/participation#
+    tested_version: 0.3.1
+  - id: contact
+    relation: imported
+    ontology_iri: https://w3id.org/constructx/contact
+    version_iri: https://w3id.org/constructx/contact/0.3.1
+    namespace: https://w3id.org/constructx/contact#
+    tested_version: 0.3.1
+  - id: address
+    relation: imported
+    ontology_iri: https://w3id.org/constructx/address
+    version_iri: https://w3id.org/constructx/address/0.3.1
+    namespace: https://w3id.org/constructx/address#
+    tested_version: 0.3.1
+  - id: document
+    relation: imported
+    ontology_iri: https://w3id.org/constructx/document
+    version_iri: https://w3id.org/constructx/document/0.2.1
+    namespace: https://w3id.org/constructx/document#
+    tested_version: 0.2.1
+  - id: identifier
+    relation: imported
+    ontology_iri: https://w3id.org/constructx/identifier
+    version_iri: https://w3id.org/constructx/identifier/0.1.1
+    namespace: https://w3id.org/constructx/identifier#
+    tested_version: 0.1.1
+  - id: vso
+    relation: imported
+    ontology_iri: https://w3id.org/constructx/vso
+    version_iri: https://w3id.org/constructx/vso/0.1.1
+    namespace: https://w3id.org/constructx/vso#
+    tested_version: 0.1.1
+  - id: qudt
+    relation: referenced-not-imported
+    namespace: http://qudt.org/schema/qudt/
+  - id: schema_org
+    relation: referenced-not-imported
+    namespace: https://schema.org/
+  - id: adms
+    relation: referenced-not-imported
+    namespace: http://www.w3.org/ns/adms#
+  - id: skos
+    relation: referenced-not-imported
+    namespace: http://www.w3.org/2004/02/skos/core#
+  - id: participation-role
+    relation: referenced-not-imported
+    version_iri: https://w3id.org/constructx/vocab/participation-role/0.3.0
+    namespace: https://w3id.org/constructx/vocab/participation-role#
+  - id: delivery-role
+    relation: referenced-not-imported
+    version_iri: https://www.construct-x.org/vocab/delivery-role/0.1.0
+    namespace: https://www.construct-x.org/vocab/delivery-role#
+  - id: delivery-feature
+    relation: referenced-not-imported
+    version_iri: https://www.construct-x.org/vocab/delivery-feature/0.1.0
+    namespace: https://www.construct-x.org/vocab/delivery-feature#
+
+  - id: address-roles
+    relation: referenced-not-imported
+    version_iri: https://w3id.org/constructx/vocab/address-role/0.4.0
+    namespace: https://w3id.org/constructx/vocab/address-role#
+  - id: contact-channel
+    relation: referenced-not-imported
+    version_iri: https://w3id.org/constructx/vocab/contact-channel/0.2.0
+    namespace: https://w3id.org/constructx/vocab/contact-channel#
+  - id: contact-purpose
+    relation: referenced-not-imported
+    version_iri: https://w3id.org/constructx/vocab/contact-purpose/0.2.0
+    namespace: https://w3id.org/constructx/vocab/contact-purpose#
+  - id: contact-usage
+    relation: referenced-not-imported
+    version_iri: https://w3id.org/constructx/vocab/contact-usage/0.2.0
+    namespace: https://w3id.org/constructx/vocab/contact-usage#
+  - id: document-type
+    relation: referenced-not-imported
+    version_iri: https://w3id.org/constructx/vocab/document-type/0.2.0
+    namespace: https://w3id.org/constructx/vocab/document-type#
+
+maintainers:
+  - AP 3.4
+
+ontolens:
+  quality_report: true
+
+artifacts:
+  readme: README.md
+  changelog: CHANGELOG.md
+  ontology: ontology/conx-del.ttl
+  core_shapes: shapes/conx-del-core.shacl.ttl
+  strict_shapes: null
+  documentation: docs/00_index.md
+  confluence_overview: docs/09_confluence-overview.md
+  source_analysis: docs/01_source-analysis.md
+  scope_and_competency_questions: docs/02_scope-and-competency-questions.md
+  concept_model: docs/03_concept-model.md
+  module_boundaries: docs/04_module-boundaries.md
+  term_catalog: docs/05_term-catalog.md
+  shacl_requirements: docs/06_shacl-requirements.md
+  core_shapes_documentation: docs/07_core-shapes.md
+  concept_model_diagram: docs/08_concept-diagram.md
+  detailed_concept_diagram: docs/diagrams/delivery-concept-model.md
+  delivery_roles: docs/10_delivery-roles.md
+  domain_decisions: docs/11_domain-decisions.md
+  decision_source_extract: docs/decision-source-extract.json
+  core_integration_example: examples/core-integration.ttl
+  review_report: docs/15_review-report.md
+  html_documentation: docs/delivery.html
+  pdf_documentation: docs/delivery.pdf
+  integration_analysis: docs/16_integration-analysis.md
+  mvp_example: examples/delivery-mvp.ttl
+  minimal_example: examples/minimal.ttl
+  header_example: examples/delivery-header.ttl
+  role_participations_example: examples/all-role-participations.ttl
+  example_1630516: examples/LS Baresel.ttl
+  example_1630516_source: examples/LS Baresel.json
+  example_1630516_mapping: mappings/lieferschein-1630516.json
+  example_1630516_report: docs/13_example-1630516.md
+  example_ls_mws: examples/LS MWS.ttl
+  example_ls_mws_source: examples/LS MWS.json
+  migration: docs/14_migration-0.9.md
+  migration_0_5_history: docs/17_migration-0.5.md
+  field_mapping_documentation: docs/12_field-mapping.md
+  mapping_artifacts:
+    - mappings/one-delivery-note-fields.json
+    - mappings/one-delivery-note-fields.ttl
+
+shape_sets:
+  core:
+    graph_iri: https://w3id.org/constructx/shapes/delivery/core
+    version_iri: https://w3id.org/constructx/shapes/delivery/core/0.9.0
+    namespace: https://w3id.org/constructx/shapes/delivery/core#
+    version: 0.9.0
+    artifact: shapes/conx-del-core.shacl.ttl

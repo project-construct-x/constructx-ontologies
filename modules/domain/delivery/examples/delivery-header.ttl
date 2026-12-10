@@ -1,0 +1,34 @@
+# Synthetic delivery with all header fields; not extracted from a source document.
+@prefix ex: <https://example.org/delivery-demo/> .
+@prefix del: <https://w3id.org/constructx/delivery#> .
+@prefix part: <https://w3id.org/constructx/participation#> .
+@prefix org: <https://w3id.org/constructx/organization#> .
+@prefix role: <https://www.construct-x.org/vocab/delivery-role#> .
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <https://schema.org/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:delivery a del:Delivery ;
+    del:hasDeliveryId ex:id ; del:hasDeliveryNumber ex:number ;
+    del:deliveryType "Anlieferung" ; del:deliveryStatus "erfolgt" ;
+    del:deliveryDate "2026-10-27"^^xsd:date ;
+    del:deliveryWindowStart "2026-10-27T10:00:00+01:00"^^xsd:dateTime ;
+    del:deliveryWindowEnd "2026-10-27T12:00:00+01:00"^^xsd:dateTime ;
+    del:hasItem ex:item ; del:hasShipment ex:shipment ;
+    del:hasBuyerParticipation ex:buyer .
+ex:id a adms:Identifier ; skos:notation "delivery-000001" .
+ex:number a adms:Identifier ; skos:notation "L-000123" .
+ex:item a del:Item ; del:itemName "RC-Material" ;
+    del:hasDeliveredQuantity ex:quantity .
+ex:quantity a schema:QuantitativeValue ;
+    schema:value "28.08"^^xsd:decimal ; qudt:hasUnit unit:TONNE .
+unit:TONNE a qudt:Unit .
+ex:shipment a del:Shipment ; del:transportsItem ex:item .
+ex:buyer a part:Participation ;
+    part:hasContext ex:delivery ; part:hasRole role:BuyerRole ;
+    part:hasParticipant ex:customer .
+ex:customer a org:Organization ; org:name "Beispielbau GmbH" .
+role:BuyerRole a part:Role, skos:Concept .

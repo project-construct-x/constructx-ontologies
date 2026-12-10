@@ -1,0 +1,17 @@
+id: delivery-feature
+title: Construct-X Additional Delivery Properties from 1Lieferschein
+type: reference-vocabulary
+status: draft
+version: 0.1.0
+vocabulary_iri: https://www.construct-x.org/vocab/delivery-feature
+version_iri: https://www.construct-x.org/vocab/delivery-feature/0.1.0
+namespace: https://www.construct-x.org/vocab/delivery-feature#
+preferred_namespace_prefix: del-feature
+created: 2026-10-06
+license: https://creativecommons.org/licenses/by/4.0/
+publisher: https://www.construct-x.org/id/organization/ecbe8336-94ab-5c11-8220-94f260963eb2/revision/1
+dependencies: []
+artifacts:
+  data: delivery-feature.ttl
+  documentation: README.md
+  changelog: CHANGELOG.md

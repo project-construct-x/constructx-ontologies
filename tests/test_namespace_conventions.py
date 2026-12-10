@@ -47,6 +47,16 @@ MODULES = [
         "known_object_property_deviations": set(),
         "known_data_property_deviations": set(),
     },
+    {
+        "path": ROOT / "modules/domain/delivery/ontology/conx-del.ttl",
+        "ontology_iri": URIRef("https://w3id.org/constructx/delivery"),
+        "version_iri": URIRef("https://w3id.org/constructx/delivery/0.9.0"),
+        "namespace": "https://w3id.org/constructx/delivery#",
+        "prefix": "conx-del",
+        "object_property_pattern": re.compile(r"^(has|references|transports)[A-Z][A-Za-z0-9]*$"),
+        "known_object_property_deviations": set(),
+        "known_data_property_deviations": set(),
+    },
 ]
 
 
@@ -109,8 +119,9 @@ def test_construct_x_class_and_property_local_names_follow_or_document_conventio
         ]
 
         bad_classes = {local_name(uri) for uri in classes if not CLASS_RE.match(local_name(uri))}
+        relationship_pattern = module.get("object_property_pattern", OBJECT_PROPERTY_RE)
         bad_object_properties = {
-            local_name(uri) for uri in object_properties if not OBJECT_PROPERTY_RE.match(local_name(uri))
+            local_name(uri) for uri in object_properties if not relationship_pattern.match(local_name(uri))
         }
         bad_data_properties = {
             local_name(uri) for uri in data_properties if not DATA_PROPERTY_RE.match(local_name(uri))
@@ -123,3 +134,9 @@ def test_construct_x_class_and_property_local_names_follow_or_document_conventio
         assert bad_data_properties == module["known_data_property_deviations"]
 
 
+def test_delivery_known_data_property_deviation_is_documented() -> None:
+    analysis = (ROOT / "modules/domain/delivery/docs/16_integration-analysis.md").read_text(
+        encoding="utf-8"
+    )
+    assert "conx-dn:Street" in analysis
+    assert "DataProperty" in analysis

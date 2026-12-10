@@ -1,0 +1,409 @@
+@prefix conx-del: <https://w3id.org/constructx/delivery#> .
+@prefix conx-agent: <https://w3id.org/constructx/agent#> .
+@prefix conx-person: <https://w3id.org/constructx/person#> .
+@prefix conx-org: <https://w3id.org/constructx/organization#> .
+@prefix conx-part: <https://w3id.org/constructx/participation#> .
+@prefix conx-contact: <https://w3id.org/constructx/contact#> .
+@prefix conx-addr: <https://w3id.org/constructx/address#> .
+@prefix conx-doc: <https://w3id.org/constructx/document#> .
+@prefix conx-vso: <https://w3id.org/constructx/vso#> .
+@prefix del-role: <https://www.construct-x.org/vocab/delivery-role#> .
+@prefix del-feature: <https://www.construct-x.org/vocab/delivery-feature#> .
+@prefix src: <https://www.construct-x.org/source/delivery-note/1ls-1.02#> .
+@prefix schema: <https://schema.org/> .
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix del-sh: <https://w3id.org/constructx/shapes/delivery/core#> .
+
+<https://www.construct-x.org/vocab/delivery-feature> a owl:Ontology, skos:ConceptScheme ;
+ dcterms:title "Zusätzliche 1Lieferschein-Merkmale"@de, "Additional 1Lieferschein properties"@en ;
+ dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+ dcterms:created "2026-10-06"^^xsd:date ;
+ owl:versionIRI <https://www.construct-x.org/vocab/delivery-feature/0.1.0> ; owl:versionInfo "0.1.0" ;
+ skos:hasTopConcept del-feature:UnitPrice, del-feature:Compartment, del-feature:CompressiveStrength, del-feature:ConsistencyClass, del-feature:ExposureClass, del-feature:MoistureClass, del-feature:IntendedUse, del-feature:StrengthDevelopment, del-feature:CertificationBody, del-feature:AgeAtTesting, del-feature:ChlorideContent, del-feature:MaximumAggregateSize, del-feature:DensityClass, del-feature:AdmixtureDescription, del-feature:AdmixtureManufacturer, del-feature:CementBatchDesignation, del-feature:BinderBatchDescription, del-feature:ContaminantClass, del-feature:HazardClass, del-feature:ProductionStart, del-feature:ProductionEnd, del-feature:NumberOfBatches, del-feature:TypeOfConcrete, del-feature:MaxWaterCementRatioWCEq, del-feature:SteelFiberAddition, del-feature:EnergyAbsorptionCapacity, del-feature:AirTemperature, del-feature:ConcreteTemperature, del-feature:MixAdditions, del-feature:Notes, del-feature:MixDesign, del-feature:ExternallyMonitored, del-feature:StrengthClass, del-feature:MonitoringClass, del-feature:ExtendedWorkabilityTime, del-feature:MaxSuperplasticizerQuantity, del-feature:RetardationTime, del-feature:OnSiteProductAddition, del-feature:WaterAdditionAtCustomerRequest, del-feature:AdditionalService, del-feature:SuperplasticizerAdditionAtCustomerRequest, del-feature:RetarderAdditionAtCustomerRequest, del-feature:AdditionLocation, del-feature:QuantityOfAdditive, del-feature:AdditiveName, del-feature:TimeOfAddition, del-feature:EstimatedConcreteQuantityBeforeAddition, del-feature:ConsistencyRangeBeforeAddition, del-feature:ConsistencyRangeAfterAddition, del-feature:RemainingQuantityInVehicle, del-feature:Condition, del-feature:BIMObject, del-feature:Locality, del-feature:Georeferencing .
+
+del-feature:UnitPrice a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Preis je Einheit"@de, "Unit Price"@en ;
+ skos:definition "Ausweis des Preises je Einheit. Dies erfolgt im Schriftverkehr mit externen Kunden und teilweise auch Privatkunden."@de, "Display of the unit price. This is often used in communication with customers."@en ;
+ dcterms:source src:row-285 .
+
+del-feature:Compartment a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Lagerfach"@de, "Compartment"@en ;
+ skos:definition "Hinweis auf das Lagerfach oder Silo eines Artikels zur Unterstützung der Kommissionierung."@de, "Information on the  compartment or silo to assist in picking."@en ;
+ dcterms:source src:row-286 .
+
+del-feature:CompressiveStrength a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Druckfestigkeit"@de, "Compressive Strength"@en ;
+ skos:definition "Die vom Material im eingebauten Zustand ertragbare Druckbeanspruchung."@de, "The load-bearing capacity of the material in built-in condition."@en ;
+ dcterms:source src:row-289 .
+
+del-feature:ConsistencyClass a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Konsistenzklasse"@de, "Consistency Class"@en ;
+ skos:definition "Die Beschreibung der Konsistenz von Frischbeton erfolgt über die Konsistenzklassen."@de, "The consistency of fresh concrete is described using consistency classes."@en ;
+ dcterms:source src:row-290 .
+
+del-feature:ExposureClass a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Expositionsklasse"@de, "Exposure Class"@en ;
+ skos:definition "In den Expositionsklassen sind die Anforderungen an die Haltbarkeit für die Bewehrung und die Betonkorrosion in Abhängigkeit von den chemischen und physikalischen Einwirkungen festgelegt"@de, "Exposure classes define durability requirements for reinforcement and concrete corrosion depending on chemical and physical exposure conditions."@en ;
+ dcterms:source src:row-291 .
+
+del-feature:MoistureClass a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Feuchtigkeitsklasse"@de, "Moisture Class"@en ;
+ skos:definition "Die Feuchtigkeitsklasse ist eine Einstufung der Umgebungsbedingungen, die vom Planer hinsichtlich einer möglichen schädigenden Alkali-Kieselsäure-Reaktion festzulegen ist."@de, "The moisture class categorizes environmental conditions related to potential harmful alkali-silica reactions, as defined by the project planner."@en ;
+ dcterms:source src:row-292 .
+
+del-feature:IntendedUse a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Verwendung"@de, "Intended Use"@en ;
+ skos:definition "(Geplante) Verwendung des Gutes / eines Teils dieses Guts. "@de, "(Planned) use of the item or part of the item."@en ;
+ dcterms:source src:row-293 .
+
+del-feature:StrengthDevelopment a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Festigkeitsentwicklung"@de, "Strength Development"@en ;
+ skos:definition "Betone werden entsprechend des Festigkeitsentwicklung in sehr langsam, langsam, mittel oder schnell eingestuft."@de, "Concrete is classified according to the development of its compressive strength as very slow, slow, medium, or fast."@en ;
+ dcterms:source src:row-294 .
+
+del-feature:CertificationBody a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Zertifizierungsstelle"@de, "Certification Body"@en ;
+ skos:definition "Akkreditierte Zertifizierungsstelle"@de, "Accredited certification body."@en ;
+ dcterms:source src:row-295 .
+
+del-feature:AgeAtTesting a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Pruefalter"@de, "Age at Testing"@en ;
+ skos:definition "Alter des Probekörpers im Augenblick der Prüfung."@de, "Age of the specimen at the time of testing."@en ;
+ dcterms:source src:row-296 .
+
+del-feature:ChlorideContent a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Chloridgehalt"@de, "Chloride Content"@en ;
+ skos:definition "Gibt den Chloridgehalt des Betons an. "@de, "Indicates the chloride content of the concrete."@en ;
+ dcterms:source src:row-297 .
+
+del-feature:MaximumAggregateSize a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Groesstkorn"@de, "Maximum Aggregate Size"@en ;
+ skos:definition "Gibt den größten Gesteinskorndurchmesser einer Gesteinskörnung an."@de, "Indicates the largest particle size in the aggregate."@en ;
+ dcterms:source src:row-298 .
+
+del-feature:DensityClass a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Rohdichteklasse"@de, "Density Class"@en ;
+ skos:definition "Die Rohdichteklasse des Materials ."@de, "Density class of the material."@en ;
+ dcterms:source src:row-299 .
+
+del-feature:AdmixtureDescription a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "MischungZusatzstoffBezeichnung"@de, "Admixture Description"@en ;
+ skos:definition "Bezeichnung des Zusatzstoffes"@de, "Name of the Admixture."@en ;
+ dcterms:source src:row-300 .
+
+del-feature:AdmixtureManufacturer a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "MischungZusatzstoffHersteller"@de, "Admixture Manufacturer"@en ;
+ skos:definition "Der Hersteller des Zusatzstoffes."@de, "Manufacturer of the Admixture."@en ;
+ dcterms:source src:row-301 .
+
+del-feature:CementBatchDesignation a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "ChargenZementBezeichnung"@de, "Cement Batch Designation"@en ;
+ skos:definition "Bezeichnung der Zementcharge"@de, "Description of the cement batch."@en ;
+ dcterms:source src:row-302 .
+
+del-feature:BinderBatchDescription a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "ChargenBindemittelBezeichnung"@de, "Binder Batch Description"@en ;
+ skos:definition "Bezeichnung der Charge Bindemittel"@de, "Description of the binder batch."@en ;
+ dcterms:source src:row-303 .
+
+del-feature:ContaminantClass a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Schadstoffklasse"@de, "Contaminant Class"@en ;
+ skos:definition "Schadstoffklasse des Artikels"@de, "Contaminant class of the item."@en ;
+ dcterms:source src:row-304 .
+
+del-feature:HazardClass a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Gefahrgutklasse"@de, "Hazard Class"@en ;
+ skos:definition "Gefahrgutklasse des Artikels"@de, "Hazardous materials classification."@en ;
+ dcterms:source src:row-305 .
+
+del-feature:ProductionStart a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Produktionsbeginn"@de, "Production Start"@en ;
+ skos:definition "Der Zeitpunkt des Produktionsbeginns des Mischgutes."@de, "Time of the beginning of the mixture's production."@en ;
+ dcterms:source src:row-306 .
+
+del-feature:ProductionEnd a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Produktionsende"@de, "Production End"@en ;
+ skos:definition "Der Zeitpunkt des Produktionsendes des Mischgutes."@de, "Time of the end of the mixture's production."@en ;
+ dcterms:source src:row-307 .
+
+del-feature:NumberOfBatches a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Anzahl Chargen"@de, "Number of Batches"@en ;
+ skos:definition "Anzahl der inkludierten Chargen im gelieferten Mischgut."@de, "Number of included batches in the delivered mixture."@en ;
+ dcterms:source src:row-308 .
+
+del-feature:TypeOfConcrete a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Betonsorte"@de, "Type of Concrete"@en ;
+ skos:definition "Art, des Betons: \nBeton nach Eigenschaften \nBeton nach Zusammensetzung"@de, "Type of concrete: property-based or composition-based."@en ;
+ dcterms:source src:row-309 .
+
+del-feature:MaxWaterCementRatioWCEq a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Max. Wasserzementgehalt w/z(eq)"@de, "Max. Water-Cement Ratio (w/c eq)"@en ;
+ skos:definition "Kennwert bei der Zubereitung von Baustoffen mit hydraulischem Bindemittel."@de, "Key value for preparing materials with hydraulic binders."@en ;
+ dcterms:source src:row-310 .
+
+del-feature:SteelFiberAddition a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Stahlfaserbeigabe"@de, "Steel Fiber Addition"@en ;
+ skos:definition "Art der Faserbeigabe zu Beton: langsam, mittel, schnell"@de, "Type of fiber addition to concrete: slow, medium, fast."@en ;
+ dcterms:source src:row-311 .
+
+del-feature:EnergyAbsorptionCapacity a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Arbeitsvermögen"@de, "Energy Absorption Capacity"@en ;
+ skos:definition "Mögliche Energieaufnahme eines Betonbauteils bis zum Versagen."@de, "Potential energy absorption of a concrete element until failure."@en ;
+ dcterms:source src:row-312 .
+
+del-feature:AirTemperature a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Lufttemperatur"@de, "Air Temperature"@en ;
+ skos:definition "Bei Ankunft auf der Baustelle"@de, "Temperature at arrival on the construction site."@en ;
+ dcterms:source src:row-313 .
+
+del-feature:ConcreteTemperature a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Betontemperatur"@de, "Concrete Temperature"@en ;
+ skos:definition "Bei Ankunft auf der Baustelle"@de, "Temperature of the concrete upon arrival at the site."@en ;
+ dcterms:source src:row-314 .
+
+del-feature:MixAdditions a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Rezeptzusätze"@de, "Mix Additions"@en ;
+ skos:definition "Beschreibt Bindemittel, Zusatzmittel und Zusatzstoffe."@de, "Describes binders, admixtures, and additives."@en ;
+ dcterms:source src:row-315 .
+
+del-feature:Notes a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Hinweise"@de, "Notes"@en ;
+ skos:definition "Hinweise zur Rezeptur, Anlieferung und Zugaben als Freitext"@de, "Notes regarding the mix, delivery, and additions (free text)."@en ;
+ dcterms:source src:row-316 .
+
+del-feature:MixDesign a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Rezept"@de, "Mix Design"@en ;
+ skos:definition "Genormte oder freie Rezeptur des Materials"@de, "Standardized or custom mix design of the material."@en ;
+ dcterms:source src:row-317 .
+
+del-feature:ExternallyMonitored a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Fremdüberwacht"@de, "Externally Monitored"@en ;
+ skos:definition "Wird eine zusätzliche, externe Kontrolle durchgeführt?"@de, "Is additional external control being performed?"@en ;
+ dcterms:source src:row-318 .
+
+del-feature:StrengthClass a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Festigkeitsklasse"@de, "Strength Class"@en ;
+ skos:definition "Festigkeitsklasse/Leistungsklasse des gelieferten Betons"@de, "Strength/performance class of the delivered concrete."@en ;
+ dcterms:source src:row-319 .
+
+del-feature:MonitoringClass a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Überwachungsklasse"@de, "Monitoring Class"@en ;
+ skos:definition "Überwachungsklasse"@de, "Level/class of monitoring required for the concrete."@en ;
+ dcterms:source src:row-320 .
+
+del-feature:ExtendedWorkabilityTime a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Verlängerte Verarbeitbarkeitszeit"@de, "Extended Workability Time"@en ;
+ skos:definition "Wie ist die Verarbeitbarkeitszeit nach Zugabemitteln"@de, "Indicates the workability time after admixture use."@en ;
+ dcterms:source src:row-321 .
+
+del-feature:MaxSuperplasticizerQuantity a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Max. Zusatzmenge Fließmittel"@de, "Max. Superplasticizer Quantity"@en ;
+ skos:definition "Max. Menge an Fließmitteln auf der Baustelle"@de, "Maximum quantity of superplasticizer allowed on-site."@en ;
+ dcterms:source src:row-322 .
+
+del-feature:RetardationTime a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Verzögerungszeit"@de, "Retardation Time"@en ;
+ skos:definition "Um welche Zeitspanne verzögert die Zugabe von Verzögerern das Erstarren sowie die Wärmeentwicklung"@de, "Time by which the addition of a retarder delays setting and heat development."@en ;
+ dcterms:source src:row-323 .
+
+del-feature:OnSiteProductAddition a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Produktbeigabe auf der Baustelle"@de, "On-Site Product Addition"@en ;
+ skos:definition "Dies wird als Stückliste aufgeführt, indem es als separates Item aufgeführt wird,  bei welchem die ID eine Zuordnung zum übergeordneten Artikel herstellt. "@de, "Listed as a separate item with an ID referencing the main article."@en ;
+ dcterms:source src:row-324 .
+
+del-feature:WaterAdditionAtCustomerRequest a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Wasserzugabe auf Verlangen des Kunden"@de, "Water Addition at Customer Request"@en ;
+ skos:definition "Dies wird als Stückliste aufgeführt, indem es als separates Item aufgeführt wird,  bei welchem die ID eine Zuordnung zum übergeordneten Artikel herstellt. "@de, "Listed as a separate item with an ID referencing the main article."@en ;
+ dcterms:source src:row-325 .
+
+del-feature:AdditionalService a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Zusätzliche Leistung"@de, "Additional Service"@en ;
+ skos:definition "Dies wird als Stückliste aufgeführt, indem es als separates Item aufgeführt wird,  bei welchem die ID eine Zuordnung zum übergeordneten Artikel herstellt. "@de, "Listed as a separate item with an ID referencing the main article."@en ;
+ dcterms:source src:row-326 .
+
+del-feature:SuperplasticizerAdditionAtCustomerRequest a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Fließmittelzugabe auf Verlangen des Kunden"@de, "Superplasticizer Addition at Customer Request"@en ;
+ skos:definition "Verlangt der Kunde eine Fließmittelzugabe? "@de, "Was superplasticizer added at the customer's request?"@en ;
+ dcterms:source src:row-327 .
+
+del-feature:RetarderAdditionAtCustomerRequest a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Verzögererzugabe auf Verlangen des Kunden"@de, "Retarder Addition at Customer Request"@en ;
+ skos:definition "Verlangt der Kunde eine Verzögerzugabe? "@de, "Was retarder added at the customer's request?"@en ;
+ dcterms:source src:row-328 .
+
+del-feature:AdditionLocation a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Zugabeort"@de, "Addition Location"@en ;
+ skos:definition "Ort, an welchem Zusätze hinzugeben wurden."@de, "Location where the additives were added."@en ;
+ dcterms:source src:row-329 .
+
+del-feature:QuantityOfAdditive a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Zugabemenge"@de, "Quantity of Additive"@en ;
+ skos:definition "Menge der Zusatzmittel"@de, "Quantity of the additive added."@en ;
+ dcterms:source src:row-330 .
+
+del-feature:AdditiveName a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Zugabemittel Bezeichnung"@de, "Additive Name"@en ;
+ skos:definition "Bezeichnung der Zusatzmittel"@de, "Name/designation of the additive."@en ;
+ dcterms:source src:row-331 .
+
+del-feature:TimeOfAddition a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Zugabezeitpunkt"@de, "Time of Addition"@en ;
+ skos:definition "Zugabezeitpunkt der Zusatzmittel"@de, "Point in time when the additive was added."@en ;
+ dcterms:source src:row-332 .
+
+del-feature:EstimatedConcreteQuantityBeforeAddition a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Geschätze Menge Beton vor Zugabe"@de, "Estimated Concrete Quantity Before Addition"@en ;
+ skos:definition "Wie ist groß ist die Betonmenge vor Zugabe des Zusatzmittels? "@de, "Concrete quantity before adding the additive."@en ;
+ dcterms:source src:row-333 .
+
+del-feature:ConsistencyRangeBeforeAddition a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Konsistenzbereich vor Zugabe"@de, "Consistency Range Before Addition"@en ;
+ skos:definition "Wie ist der Konsistenzbereich vor der Zugabe des Zusatzmittels?"@de, "Consistency range before additive was added."@en ;
+ dcterms:source src:row-334 .
+
+del-feature:ConsistencyRangeAfterAddition a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Konsistenzbereich nach Zugabe"@de, "Consistency Range After Addition"@en ;
+ skos:definition "Wie ist der Konsistenzbereich nach der Zugabe des Zusatzmittels?"@de, "Consistency range after additive was added."@en ;
+ dcterms:source src:row-335 .
+
+del-feature:RemainingQuantityInVehicle a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Restmenge im Fahrzeug"@de, "Remaining Quantity in Vehicle"@en ;
+ skos:definition "Wie groß ist die Artikelmenge, die nicht entladen wird? "@de, "Amount of item that remains in the vehicle and is not unloaded."@en ;
+ dcterms:source src:row-336 .
+
+del-feature:Condition a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Zustand Status Lieferart"@de, "Condition"@en ;
+ skos:definition "Schlüssel zur Abbildung des Artikels. Beispiel: neu, gebraucht, beschädigt. Dies wird zur Abwicklung der Be- und Entlastung von Baustellenausstattungsgütern verwendet."@de, "Key describing the item's condition. Example: new, used, damaged. Used to manage the assignment and return of construction site equipment."@en ;
+ dcterms:source src:row-337 .
+
+del-feature:BIMObject a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "BIM-Objekt"@de, "BIM Object"@en ;
+ skos:definition "Link zu spezifischen BIM-Objektes innerhalb eines BIM-Modells"@de, "Link to a specific BIM object within a Building Information Model."@en ;
+ dcterms:source src:row-338 .
+
+del-feature:Locality a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Lokalität"@de, "Locality"@en ;
+ skos:definition "Relative Positionierung Stationierung / Wohnung / Raumnummer, [..]"@de, "Relative positioning such as station, apartment, or room number."@en ;
+ dcterms:source src:row-339 .
+
+del-feature:Georeferencing a skos:Concept ;
+ skos:inScheme <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:topConceptOf <https://www.construct-x.org/vocab/delivery-feature> ;
+ skos:prefLabel "Georeferenzierung"@de, "Georeferencing"@en ;
+ skos:definition "(Geplante)  Absolute Position des Gutes, beschreibbar durch Koordinaten"@de, "(Planned) absolute position of the item, described by geographic coordinates."@en ;
+ dcterms:source src:row-340 .

@@ -1,0 +1,821 @@
+# baseURI: https://w3id.org/constructx/shapes/delivery/core
+# prefix: del-sh
+
+@prefix conx-del: <https://w3id.org/constructx/delivery#> .
+@prefix conx-agent: <https://w3id.org/constructx/agent#> .
+@prefix conx-person: <https://w3id.org/constructx/person#> .
+@prefix conx-org: <https://w3id.org/constructx/organization#> .
+@prefix conx-part-sh: <https://w3id.org/constructx/shapes/participation/core#> .
+@prefix conx-part: <https://w3id.org/constructx/participation#> .
+@prefix conx-contact: <https://w3id.org/constructx/contact#> .
+@prefix conx-addr: <https://w3id.org/constructx/address#> .
+@prefix conx-doc: <https://w3id.org/constructx/document#> .
+@prefix conx-vso: <https://w3id.org/constructx/vso#> .
+@prefix part-role: <https://w3id.org/constructx/vocab/participation-role#> .
+@prefix conx-id-sh: <https://w3id.org/constructx/shapes/identifier/core#> .
+@prefix del-role: <https://www.construct-x.org/vocab/delivery-role#> .
+@prefix del-feature: <https://www.construct-x.org/vocab/delivery-feature#> .
+@prefix src: <https://www.construct-x.org/source/delivery-note/1ls-1.02#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix schema: <https://schema.org/> .
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix del-sh: <https://w3id.org/constructx/shapes/delivery/core#> .
+
+<https://w3id.org/constructx/shapes/delivery/core> a owl:Ontology ;
+ dcterms:title "Lieferung MVP Shapes"@de, "Delivery MVP shapes"@en ;
+ dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+ owl:versionIRI <https://w3id.org/constructx/shapes/delivery/core/0.9.0> ;
+ owl:versionInfo "0.9.0" ;
+ owl:imports <https://w3id.org/constructx/shapes/person/core/0.3.0>,
+  <https://w3id.org/constructx/shapes/organization/core/0.5.0>,
+  <https://w3id.org/constructx/shapes/participation/core/0.3.1>,
+  <https://w3id.org/constructx/shapes/contact/core/0.5.0>,
+  <https://w3id.org/constructx/shapes/address/core/0.3.1>,
+  <https://w3id.org/constructx/shapes/document/core/0.3.0>,
+  <https://w3id.org/constructx/shapes/identifier/core/0.1.1>,
+  <https://w3id.org/constructx/shapes/vso/core/0.1.1> .
+
+del-sh:Text a sh:NodeShape ; sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ; sh:pattern "\\S" .
+del-sh:String a sh:NodeShape ; sh:datatype xsd:string ; sh:pattern "\\S" .
+
+del-sh:Delivery a sh:NodeShape ; sh:targetClass conx-del:Delivery ; sh:nodeKind sh:BlankNodeOrIRI ; sh:name "Lieferung"@de, "Delivery"@en .
+del-sh:Item a sh:NodeShape ; sh:targetClass conx-del:Item ; sh:nodeKind sh:BlankNodeOrIRI ; sh:name "Artikel"@de, "Item"@en .
+del-sh:Shipment a sh:NodeShape ; sh:targetClass conx-del:Shipment ; sh:nodeKind sh:BlankNodeOrIRI ; sh:name "Sendung"@de, "Shipment"@en .
+del-sh:Consignment a sh:NodeShape ; sh:targetClass conx-del:Consignment ; sh:nodeKind sh:BlankNodeOrIRI ; sh:name "Transportauftrag"@de, "Consignment"@en .
+del-sh:DeliveryTerms a sh:NodeShape ; sh:targetClass conx-del:DeliveryTerms ; sh:nodeKind sh:BlankNodeOrIRI ; sh:name "Lieferbedingungen"@de, "Delivery terms"@en .
+del-sh:TransportStage a sh:NodeShape ; sh:targetClass conx-del:TransportStage ; sh:nodeKind sh:BlankNodeOrIRI ; sh:name "Transportstufe"@de, "Transport stage"@en .
+del-sh:TransportMeans a sh:NodeShape ; sh:targetClass conx-del:TransportMeans ; sh:nodeKind sh:BlankNodeOrIRI ; sh:name "Transportmittel"@de, "Transport means"@en .
+del-sh:Location a sh:NodeShape ; sh:targetClass conx-del:Location ; sh:nodeKind sh:BlankNodeOrIRI ; sh:name "Standort"@de, "Location"@en .
+del-sh:DeliveryLocation a sh:NodeShape ; sh:targetClass conx-del:DeliveryLocation ; sh:nodeKind sh:BlankNodeOrIRI ; sh:name "Lieferort"@de, "Delivery location"@en .
+del-sh:HandoverEvent a sh:NodeShape ; sh:targetClass conx-del:HandoverEvent ; sh:nodeKind sh:BlankNodeOrIRI ; sh:name "Übergabeereignis"@de, "Handover event"@en .
+del-sh:Weighing a sh:NodeShape ; sh:targetClass conx-del:Weighing ; sh:nodeKind sh:BlankNodeOrIRI ; sh:name "Wiegung"@de, "Weighing"@en .
+del-sh:Reference a sh:NodeShape ; sh:targetClass conx-del:Reference ; sh:nodeKind sh:BlankNodeOrIRI ; sh:name "Referenz"@de, "Reference"@en .
+del-sh:OrderReference a sh:NodeShape ; sh:targetClass conx-del:OrderReference ; sh:nodeKind sh:BlankNodeOrIRI ; sh:name "Auftragsbezug"@de, "Order reference"@en .
+del-sh:OrderLineReference a sh:NodeShape ; sh:targetClass conx-del:OrderLineReference ; sh:nodeKind sh:BlankNodeOrIRI ; sh:name "Bestellpositionsbezug"@de, "Order line reference"@en .
+del-sh:AccountingReference a sh:NodeShape ; sh:targetClass conx-del:AccountingReference ; sh:nodeKind sh:BlankNodeOrIRI ; sh:name "Kontierungsbezug"@de, "Accounting reference"@en .
+
+
+
+del-sh:hasItem a sh:NodeShape ; sh:targetSubjectsOf conx-del:hasItem ;
+ sh:name "hat Artikel"@de, "has item"@en ;
+ sh:class conx-del:Delivery ;
+ sh:property [ sh:path conx-del:hasItem ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class conx-del:Item ; sh:message "Ungültiger Wert für hasItem."@de ] .
+
+del-sh:hasDeliveredQuantity a sh:NodeShape ; sh:targetSubjectsOf conx-del:hasDeliveredQuantity ;
+ sh:name "hat gelieferte Menge"@de, "has delivered quantity"@en ;
+ sh:class conx-del:Item ;
+ sh:property [ sh:path conx-del:hasDeliveredQuantity ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class schema:QuantitativeValue ; sh:maxCount 1 ; sh:message "Ungültiger Wert für hasDeliveredQuantity."@de ] .
+
+del-sh:hasPackQuantity a sh:NodeShape ; sh:targetSubjectsOf conx-del:hasPackQuantity ;
+ sh:name "hat Verpackungsmenge"@de, "has pack quantity"@en ;
+ sh:class conx-del:Item ;
+ sh:property [ sh:path conx-del:hasPackQuantity ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class schema:QuantitativeValue ; sh:maxCount 1 ; sh:message "Ungültiger Wert für hasPackQuantity."@de ] .
+
+del-sh:hasShipment a sh:NodeShape ; sh:targetSubjectsOf conx-del:hasShipment ;
+ sh:name "hat Sendung"@de, "has shipment"@en ;
+ sh:class conx-del:Delivery ;
+ sh:property [ sh:path conx-del:hasShipment ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class conx-del:Shipment ; sh:message "Ungültiger Wert für hasShipment."@de ] .
+
+del-sh:hasConsignment a sh:NodeShape ; sh:targetSubjectsOf conx-del:hasConsignment ;
+ sh:name "hat Transportauftrag"@de, "has consignment"@en ;
+ sh:class conx-del:Shipment ;
+ sh:property [ sh:path conx-del:hasConsignment ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class conx-del:Consignment ; sh:message "Ungültiger Wert für hasConsignment."@de ] .
+
+del-sh:hasTransportStage a sh:NodeShape ; sh:targetSubjectsOf conx-del:hasTransportStage ;
+ sh:name "hat Transportstufe"@de, "has transport stage"@en ;
+ sh:or ( [ sh:class conx-del:Shipment ] [ sh:class conx-del:Consignment ] ) ;
+ sh:property [ sh:path conx-del:hasTransportStage ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class conx-del:TransportStage ; sh:message "Ungültiger Wert für hasTransportStage."@de ] .
+
+del-sh:DriverParticipation a sh:NodeShape ;
+ sh:name "Fahrerbeteiligung"@de, "Driver participation"@en ;
+ sh:node conx-part-sh:ParticipationShape ;
+ sh:property [ sh:path conx-part:hasRole ; sh:hasValue del-role:DriverRole ;
+   sh:message "[DEL-DRIVER-ROLE] Die Beteiligung muss DriverRole tragen, nicht lediglich PickupPartyRole oder CarrierRole."@de ;
+   sh:message "[DEL-DRIVER-ROLE] The participation must carry DriverRole, not merely PickupPartyRole or CarrierRole."@en ] ;
+ sh:property [ sh:path conx-part:hasParticipant ; sh:class conx-person:Person ;
+   sh:not [ sh:class conx-org:Organization ] ;
+   sh:message "[DEL-DRIVER-PERSON] Der Fahrer muss eine Core Person sein, keine Organisation."@de ;
+   sh:message "[DEL-DRIVER-PERSON] The driver must be a Core Person, not an organization."@en ] ;
+ sh:property [ sh:path conx-part:hasContext ; sh:class conx-del:TransportStage ;
+   sh:message "[DEL-DRIVER-STAGE] Der Kontext der Fahrerrolle muss eine TransportStage sein."@de ;
+   sh:message "[DEL-DRIVER-STAGE] The context of DriverRole must be a TransportStage."@en ] .
+
+# Apply the driver contract to reverse-only role assignments as well.
+del-sh:DriverRoleUsage a sh:NodeShape ;
+ sh:targetSubjectsOf conx-part:hasRole ;
+ sh:or (
+   [ sh:not [ sh:property [ sh:path conx-part:hasRole ; sh:hasValue del-role:DriverRole ] ] ]
+   [ sh:node del-sh:DriverParticipation ]
+ ) ;
+ sh:message "[DEL-DRIVER] DriverRole verlangt eine gültige Person-Beteiligung an einer TransportStage."@de ;
+ sh:message "[DEL-DRIVER] DriverRole requires a valid person participation in a TransportStage."@en .
+
+del-sh:hasDriverParticipation a sh:NodeShape ;
+ sh:targetSubjectsOf conx-del:hasDriverParticipation ;
+ sh:name "hat Beteiligung als Fahrer"@de, "has driver participation"@en ;
+ sh:class conx-del:TransportStage ;
+ sh:property [ sh:path conx-del:hasDriverParticipation ; sh:nodeKind sh:IRI ;
+   sh:node del-sh:DriverParticipation ] ;
+ sh:sparql [
+   sh:message "[DN-PART-CONTEXT] Die Fahrerbeteiligung muss auf dieselbe Transportstufe zurückverweisen."@de ;
+   sh:message "[DN-PART-CONTEXT] The driver participation must refer back to the same transport stage."@en ;
+   sh:select """
+     SELECT $this ?value WHERE {
+       $this <https://w3id.org/constructx/delivery#hasDriverParticipation> ?value .
+       FILTER NOT EXISTS {
+         ?value <https://w3id.org/constructx/participation#hasContext> $this .
+       }
+     }
+   """
+ ] .
+
+del-sh:hasAssignedTransportMeans a sh:NodeShape ;
+ sh:targetSubjectsOf conx-del:hasAssignedTransportMeans ;
+ sh:name "hat zugeordnetes Transportmittel"@de, "has assigned transport means"@en ;
+ sh:class conx-part:Participation ;
+ sh:node del-sh:DriverParticipation ;
+ sh:property [ sh:path conx-del:hasAssignedTransportMeans ;
+   sh:nodeKind sh:BlankNodeOrIRI ; sh:class conx-del:TransportMeans ;
+   sh:message "[DEL-DRIVER-MEANS] Erwartet wird eine TransportMeans-Instanz."@de ;
+   sh:message "[DEL-DRIVER-MEANS] A TransportMeans instance is required."@en ] ;
+ sh:sparql [
+   sh:message "[DEL-DRIVER-MEANS-CONTEXT] Das zugeordnete Transportmittel muss über hasTransportMeans zur Transportstufe dieser Fahrerbeteiligung gehören."@de ;
+   sh:message "[DEL-DRIVER-MEANS-CONTEXT] The assigned means must be linked through hasTransportMeans to this driver participation's transport stage."@en ;
+   sh:select """
+     PREFIX del: <https://w3id.org/constructx/delivery#>
+     PREFIX part: <https://w3id.org/constructx/participation#>
+     SELECT $this ?value WHERE {
+       $this del:hasAssignedTransportMeans ?value .
+       FILTER NOT EXISTS {
+         $this part:hasContext ?stage .
+         ?stage del:hasTransportMeans ?value .
+       }
+     }
+   """
+ ] .
+
+del-sh:hasTransportMeans a sh:NodeShape ; sh:targetSubjectsOf conx-del:hasTransportMeans ;
+ sh:name "hat Transportmittel"@de, "has transport means"@en ;
+ sh:class conx-del:TransportStage ;
+ sh:property [ sh:path conx-del:hasTransportMeans ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class conx-del:TransportMeans ; sh:message "Ungültiger Wert für hasTransportMeans."@de ] .
+
+del-sh:hasDeliveryTerms a sh:NodeShape ; sh:targetSubjectsOf conx-del:hasDeliveryTerms ;
+ sh:name "hat Lieferbedingungen"@de, "has delivery terms"@en ;
+ sh:or ( [ sh:class conx-del:Shipment ] [ sh:class conx-del:Consignment ] ) ;
+ sh:property [ sh:path conx-del:hasDeliveryTerms ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class conx-del:DeliveryTerms ; sh:message "Ungültiger Wert für hasDeliveryTerms."@de ] .
+
+del-sh:hasLocation a sh:NodeShape ; sh:targetSubjectsOf conx-del:hasLocation ;
+ sh:name "hat Standort"@de, "has location"@en ;
+ sh:or ( [ sh:class conx-part:Participation ] [ sh:class conx-del:Shipment ] ) ;
+ sh:property [ sh:path conx-del:hasLocation ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class conx-del:Location ; sh:message "Ungültiger Wert für hasLocation."@de ] .
+
+del-sh:hasDeliveryLocation a sh:NodeShape ; sh:targetSubjectsOf conx-del:hasDeliveryLocation ;
+ sh:name "hat Lieferort"@de, "has delivery location"@en ;
+ sh:or ( [ sh:class conx-del:Delivery ] [ sh:class conx-del:Shipment ] [ sh:class conx-del:Consignment ] ) ;
+ sh:property [ sh:path conx-del:hasDeliveryLocation ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class conx-del:DeliveryLocation ; sh:message "Ungültiger Wert für hasDeliveryLocation."@de ] .
+
+del-sh:hasHandoverEvent a sh:NodeShape ; sh:targetSubjectsOf conx-del:hasHandoverEvent ;
+ sh:name "hat Übergabeereignis"@de, "has handover event"@en ;
+ sh:class conx-del:Shipment ;
+ sh:property [ sh:path conx-del:hasHandoverEvent ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class conx-del:HandoverEvent ; sh:message "Ungültiger Wert für hasHandoverEvent."@de ] .
+
+del-sh:hasWeighing a sh:NodeShape ; sh:targetSubjectsOf conx-del:hasWeighing ;
+ sh:name "hat Wiegung"@de, "has weighing"@en ;
+ sh:or ( [ sh:class conx-del:Item ] [ sh:class conx-del:Shipment ] [ sh:class conx-del:Consignment ] ) ;
+ sh:property [ sh:path conx-del:hasWeighing ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class conx-del:Weighing ; sh:message "Ungültiger Wert für hasWeighing."@de ] .
+
+del-sh:hasNetWeight a sh:NodeShape ; sh:targetSubjectsOf conx-del:hasNetWeight ;
+ sh:name "hat Nettogewicht"@de, "has net weight"@en ;
+ sh:class conx-del:Weighing ;
+ sh:property [ sh:path conx-del:hasNetWeight ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class schema:QuantitativeValue ; sh:maxCount 1 ; sh:message "Ungültiger Wert für hasNetWeight."@de ] .
+
+del-sh:hasGrossWeight a sh:NodeShape ; sh:targetSubjectsOf conx-del:hasGrossWeight ;
+ sh:name "hat Bruttogewicht"@de, "has gross weight"@en ;
+ sh:class conx-del:Weighing ;
+ sh:property [ sh:path conx-del:hasGrossWeight ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class schema:QuantitativeValue ; sh:maxCount 1 ; sh:message "Ungültiger Wert für hasGrossWeight."@de ] .
+
+del-sh:hasTareWeight a sh:NodeShape ; sh:targetSubjectsOf conx-del:hasTareWeight ;
+ sh:name "hat Taragewicht"@de, "has tare weight"@en ;
+ sh:class conx-del:Weighing ;
+ sh:property [ sh:path conx-del:hasTareWeight ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class schema:QuantitativeValue ; sh:maxCount 1 ; sh:message "Ungültiger Wert für hasTareWeight."@de ] .
+
+del-sh:hasReference a sh:NodeShape ; sh:targetSubjectsOf conx-del:hasReference ;
+ sh:name "hat Referenz"@de, "has reference"@en ;
+ sh:property [ sh:path conx-del:hasReference ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class conx-del:Reference ; sh:message "Ungültiger Wert für hasReference."@de ] .
+
+del-sh:hasOrderReference a sh:NodeShape ; sh:targetSubjectsOf conx-del:hasOrderReference ;
+ sh:name "hat Auftragsbezug"@de, "has order reference"@en ;
+ sh:or ( [ sh:class conx-del:Delivery ] [ sh:class conx-del:Item ] ) ;
+ sh:property [ sh:path conx-del:hasOrderReference ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class conx-del:OrderReference ; sh:message "Ungültiger Wert für hasOrderReference."@de ] .
+
+del-sh:hasOrderLineReference a sh:NodeShape ; sh:targetSubjectsOf conx-del:hasOrderLineReference ;
+ sh:name "hat Bestellpositionsbezug"@de, "has order line reference"@en ;
+ sh:class conx-del:Item ;
+ sh:property [ sh:path conx-del:hasOrderLineReference ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class conx-del:OrderLineReference ; sh:message "Ungültiger Wert für hasOrderLineReference."@de ] .
+
+del-sh:referencesOrder a sh:NodeShape ; sh:targetSubjectsOf conx-del:referencesOrder ;
+ sh:name "referenziert Auftrag"@de, "references order"@en ;
+ sh:class conx-del:OrderLineReference ;
+ sh:property [ sh:path conx-del:referencesOrder ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class conx-del:OrderReference ; sh:maxCount 1 ; sh:message "Ungültiger Wert für referencesOrder."@de ] .
+
+del-sh:hasAccountingReference a sh:NodeShape ; sh:targetSubjectsOf conx-del:hasAccountingReference ;
+ sh:name "hat Kontierungsbezug"@de, "has accounting reference"@en ;
+ sh:or ( [ sh:class conx-part:Participation ] [ sh:class conx-del:Location ] ) ;
+ sh:property [ sh:path conx-del:hasAccountingReference ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class conx-del:AccountingReference ; sh:message "Ungültiger Wert für hasAccountingReference."@de ] .
+
+del-sh:hasReferenceTarget a sh:NodeShape ; sh:targetSubjectsOf conx-del:hasReferenceTarget ;
+ sh:name "hat Referenzziel"@de, "has reference target"@en ;
+ sh:class conx-del:Reference ;
+ sh:property [ sh:path conx-del:hasReferenceTarget ; sh:nodeKind sh:BlankNodeOrIRI ; sh:message "Ungültiger Wert für hasReferenceTarget."@de ] .
+
+del-sh:hasReferenceIssuer a sh:NodeShape ; sh:targetSubjectsOf conx-del:hasReferenceIssuer ;
+ sh:name "hat Referenzvergeber"@de, "has reference issuer"@en ;
+ sh:class conx-del:Reference ;
+ sh:property [ sh:path conx-del:hasReferenceIssuer ; sh:nodeKind sh:IRI ; sh:class conx-agent:Agent ; sh:maxCount 1 ; sh:message "Ungültiger Wert für hasReferenceIssuer."@de ] .
+
+del-sh:hasContactPerson a sh:NodeShape ; sh:targetSubjectsOf conx-del:hasContactPerson ;
+ sh:name "hat Kontaktperson"@de, "has contact person"@en ;
+ sh:or ( [ sh:class conx-part:Participation ] [ sh:class conx-del:Location ] ) ;
+ sh:property [ sh:path conx-del:hasContactPerson ; sh:nodeKind sh:IRI ; sh:class conx-person:Person ; sh:message "Ungültiger Wert für hasContactPerson."@de ] .
+
+del-sh:hasRelatedItem a sh:NodeShape ; sh:targetSubjectsOf conx-del:hasRelatedItem ;
+ sh:name "hat zugehörigen Artikel"@de, "has related item"@en ;
+ sh:class conx-del:Item ;
+ sh:property [ sh:path conx-del:hasRelatedItem ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class conx-del:Item ; sh:message "Ungültiger Wert für hasRelatedItem."@de ] .
+
+del-sh:sourceLineNumber a sh:NodeShape ; sh:targetSubjectsOf conx-del:sourceLineNumber ;
+ sh:name "Quellpositionsnummer"@de, "source line number"@en ;
+ sh:class conx-del:Item ;
+ sh:property [ sh:path conx-del:sourceLineNumber ; sh:node del-sh:String ; sh:maxCount 1 ; sh:message "Ungültiger Datentyp oder Kardinalität für sourceLineNumber."@de ] .
+
+del-sh:orderLineNumber a sh:NodeShape ; sh:targetSubjectsOf conx-del:orderLineNumber ;
+ sh:name "Bestellpositionsnummer"@de, "order line number"@en ;
+ sh:class conx-del:OrderLineReference ;
+ sh:property [ sh:path conx-del:orderLineNumber ; sh:node del-sh:String ; sh:maxCount 1 ; sh:message "Ungültiger Datentyp oder Kardinalität für orderLineNumber."@de ] .
+
+del-sh:itemName a sh:NodeShape ; sh:targetSubjectsOf conx-del:itemName ;
+ sh:name "Artikelbezeichnung"@de, "item name"@en ;
+ sh:class conx-del:Item ;
+ sh:property [ sh:path conx-del:itemName ; sh:node del-sh:Text ; sh:message "Ungültiger Datentyp oder Kardinalität für itemName."@de ] .
+
+del-sh:description a sh:NodeShape ; sh:targetSubjectsOf conx-del:description ;
+ sh:name "Beschreibung"@de, "description"@en ;
+ sh:property [ sh:path conx-del:description ; sh:node del-sh:Text ; sh:message "Ungültiger Datentyp oder Kardinalität für description."@de ] .
+
+del-sh:brandName a sh:NodeShape ; sh:targetSubjectsOf conx-del:brandName ;
+ sh:name "Markenname"@de, "brand name"@en ;
+ sh:class conx-del:Item ;
+ sh:property [ sh:path conx-del:brandName ; sh:node del-sh:Text ; sh:message "Ungültiger Datentyp oder Kardinalität für brandName."@de ] .
+
+del-sh:modelName a sh:NodeShape ; sh:targetSubjectsOf conx-del:modelName ;
+ sh:name "Modellname"@de, "model name"@en ;
+ sh:class conx-del:Item ;
+ sh:property [ sh:path conx-del:modelName ; sh:node del-sh:Text ; sh:message "Ungültiger Datentyp oder Kardinalität für modelName."@de ] .
+
+del-sh:note a sh:NodeShape ; sh:targetSubjectsOf conx-del:note ;
+ sh:name "Bemerkung"@de, "note"@en ;
+ sh:property [ sh:path conx-del:note ; sh:node del-sh:Text ; sh:message "Ungültiger Datentyp oder Kardinalität für note."@de ] .
+
+del-sh:standardIdentification a sh:NodeShape ; sh:targetSubjectsOf conx-del:standardIdentification ;
+ sh:name "Standardidentifikation"@de, "standard identification"@en ;
+ sh:class conx-doc:Document ;
+ sh:property [ sh:path conx-del:standardIdentification ; sh:node del-sh:String ; sh:maxCount 1 ; sh:message "Ungültiger Datentyp oder Kardinalität für standardIdentification."@de ] .
+
+del-sh:sourceDocumentType a sh:NodeShape ; sh:targetSubjectsOf conx-del:sourceDocumentType ;
+ sh:name "Quelldokumenttyp"@de, "source document type"@en ;
+ sh:class conx-doc:Document ;
+ sh:property [ sh:path conx-del:sourceDocumentType ; sh:node del-sh:String ; sh:maxCount 1 ; sh:message "Ungültiger Datentyp oder Kardinalität für sourceDocumentType."@de ] .
+
+del-sh:issueDate a sh:NodeShape ; sh:targetSubjectsOf conx-del:issueDate ;
+ sh:name "Ausstellungsdatum"@de, "issue date"@en ;
+ sh:class conx-doc:Document ;
+ sh:property [ sh:path conx-del:issueDate ; sh:datatype xsd:date ; sh:maxCount 1 ;
+   sh:message "[DN-ISSUE-DATE] issueDate erlaubt höchstens ein xsd:date direkt am Lieferschein."@de ;
+   sh:message "[DN-ISSUE-DATE] issueDate allows at most one xsd:date directly on the delivery note."@en ] .
+
+
+
+del-sh:issueTime a sh:NodeShape ; sh:targetSubjectsOf conx-del:issueTime ;
+ sh:name "Ausstellungsuhrzeit"@de, "issue time"@en ;
+ sh:class conx-doc:Document ;
+ sh:property [ sh:path conx-del:issueTime ; sh:datatype xsd:time ; sh:maxCount 1 ; sh:message "Ungültiger Datentyp oder Kardinalität für issueTime."@de ] .
+
+del-sh:locationName a sh:NodeShape ; sh:targetSubjectsOf conx-del:locationName ;
+ sh:name "Standortbezeichnung"@de, "location name"@en ;
+ sh:class conx-del:Location ;
+ sh:property [ sh:path conx-del:locationName ; sh:node del-sh:Text ; sh:message "Ungültiger Datentyp oder Kardinalität für locationName."@de ] .
+
+del-sh:termsCode a sh:NodeShape ; sh:targetSubjectsOf conx-del:termsCode ;
+ sh:name "Konditionscode"@de, "terms code"@en ;
+ sh:class conx-del:DeliveryTerms ;
+ sh:property [ sh:path conx-del:termsCode ; sh:node del-sh:String ; sh:maxCount 1 ; sh:message "Ungültiger Datentyp oder Kardinalität für termsCode."@de ] .
+
+del-sh:termsText a sh:NodeShape ; sh:targetSubjectsOf conx-del:termsText ;
+ sh:name "Lieferbedingungstext"@de, "terms text"@en ;
+ sh:class conx-del:DeliveryTerms ;
+ sh:property [ sh:path conx-del:termsText ; sh:node del-sh:Text ; sh:maxCount 1 ; sh:message "Ungültiger Datentyp oder Kardinalität für termsText."@de ] .
+
+del-sh:weighingNote a sh:NodeShape ; sh:targetSubjectsOf conx-del:weighingNote ;
+ sh:name "Wiegeangabe"@de, "weighing note"@en ;
+ sh:class conx-del:Weighing ;
+ sh:property [ sh:path conx-del:weighingNote ; sh:node del-sh:Text ; sh:maxCount 1 ; sh:message "Ungültiger Datentyp oder Kardinalität für weighingNote."@de ] .
+
+del-sh:weighingObject a sh:NodeShape ; sh:targetSubjectsOf conx-del:weighingObject ;
+ sh:name "Wiegegegenstand"@de, "weighing object"@en ;
+ sh:class conx-del:Weighing ;
+ sh:property [ sh:path conx-del:weighingObject ; sh:node del-sh:Text ; sh:maxCount 1 ; sh:message "Ungültiger Datentyp oder Kardinalität für weighingObject."@de ] .
+
+del-sh:scaleNumber a sh:NodeShape ; sh:targetSubjectsOf conx-del:scaleNumber ;
+ sh:name "Waagennummer"@de, "scale number"@en ;
+ sh:class conx-del:Weighing ;
+ sh:property [ sh:path conx-del:scaleNumber ; sh:node del-sh:String ; sh:maxCount 1 ; sh:message "Ungültiger Datentyp oder Kardinalität für scaleNumber."@de ] .
+
+del-sh:weighingDate a sh:NodeShape ; sh:targetSubjectsOf conx-del:weighingDate ;
+ sh:name "Wiegedatum"@de, "weighing date"@en ;
+ sh:class conx-del:Weighing ;
+ sh:property [ sh:path conx-del:weighingDate ; sh:datatype xsd:date ; sh:maxCount 1 ; sh:message "Ungültiger Datentyp oder Kardinalität für weighingDate."@de ] .
+
+del-sh:weighingTime a sh:NodeShape ; sh:targetSubjectsOf conx-del:weighingTime ;
+ sh:name "Wiegeuhrzeit"@de, "weighing time"@en ;
+ sh:class conx-del:Weighing ;
+ sh:property [ sh:path conx-del:weighingTime ; sh:datatype xsd:time ; sh:maxCount 1 ; sh:message "Ungültiger Datentyp oder Kardinalität für weighingTime."@de ] .
+
+del-sh:determinationMethod a sh:NodeShape ; sh:targetSubjectsOf conx-del:determinationMethod ;
+ sh:name "Feststellungsmethode"@de, "determination method"@en ;
+ sh:class conx-del:Weighing ;
+ sh:property [ sh:path conx-del:determinationMethod ; sh:node del-sh:Text ; sh:maxCount 1 ; sh:message "Ungültiger Datentyp oder Kardinalität für determinationMethod."@de ] .
+
+del-sh:referenceText a sh:NodeShape ; sh:targetSubjectsOf conx-del:referenceText ;
+ sh:name "Referenztext"@de, "reference text"@en ;
+ sh:class conx-del:Reference ;
+ sh:property [ sh:path conx-del:referenceText ; sh:node del-sh:Text ; sh:message "Ungültiger Datentyp oder Kardinalität für referenceText."@de ] .
+
+del-sh:referenceKind a sh:NodeShape ; sh:targetSubjectsOf conx-del:referenceKind ;
+ sh:name "Referenzart"@de, "reference kind"@en ;
+ sh:class conx-del:Reference ;
+ sh:property [ sh:path conx-del:referenceKind ; sh:node del-sh:String ; sh:maxCount 1 ; sh:message "Ungültiger Datentyp oder Kardinalität für referenceKind."@de ] .
+
+del-sh:handoverDate a sh:NodeShape ; sh:targetSubjectsOf conx-del:handoverDate ;
+ sh:name "Übergabedatum"@de, "handover date"@en ;
+ sh:class conx-del:HandoverEvent ;
+ sh:property [ sh:path conx-del:handoverDate ; sh:datatype xsd:date ; sh:maxCount 1 ; sh:message "Ungültiger Datentyp oder Kardinalität für handoverDate."@de ] .
+
+del-sh:handoverTime a sh:NodeShape ; sh:targetSubjectsOf conx-del:handoverTime ;
+ sh:name "Übergabeuhrzeit"@de, "handover time"@en ;
+ sh:class conx-del:HandoverEvent ;
+ sh:property [ sh:path conx-del:handoverTime ; sh:datatype xsd:time ; sh:maxCount 1 ; sh:message "Ungültiger Datentyp oder Kardinalität für handoverTime."@de ] .
+
+del-sh:handoverStatus a sh:NodeShape ; sh:targetSubjectsOf conx-del:handoverStatus ;
+ sh:name "Übergabestatus"@de, "handover status"@en ;
+ sh:class conx-del:HandoverEvent ;
+ sh:property [ sh:path conx-del:handoverStatus ; sh:node del-sh:String ; sh:maxCount 1 ; sh:message "Ungültiger Datentyp oder Kardinalität für handoverStatus."@de ] .
+
+del-sh:personTitle a sh:NodeShape ; sh:targetSubjectsOf conx-del:personTitle ;
+ sh:name "Personentitel"@de, "person title"@en ;
+ sh:class conx-person:Person ;
+ sh:property [ sh:path conx-del:personTitle ; sh:node del-sh:Text ; sh:message "Ungültiger Datentyp oder Kardinalität für personTitle."@de ] .
+
+del-sh:personJobTitle a sh:NodeShape ; sh:targetSubjectsOf conx-del:personJobTitle ;
+ sh:name "Berufsbezeichnung der Person"@de, "person job title"@en ;
+ sh:class conx-person:Person ;
+ sh:property [ sh:path conx-del:personJobTitle ; sh:node del-sh:Text ; sh:message "Ungültiger Datentyp oder Kardinalität für personJobTitle."@de ] .
+
+del-sh:timeZoneOffset a sh:NodeShape ; sh:targetSubjectsOf conx-del:timeZoneOffset ;
+ sh:name "Zeitzonenversatz"@de, "time zone offset"@en ;
+ sh:class conx-addr:Address ;
+ sh:property [ sh:path conx-del:timeZoneOffset ; sh:node del-sh:String ; sh:message "Ungültiger Datentyp oder Kardinalität für timeZoneOffset."@de ] .
+
+del-sh:Delivery
+ sh:not [ sh:class conx-doc:Document ] ;
+ sh:property [ sh:path conx-del:hasItem ; sh:minCount 1 ] ;
+ sh:or (
+   [ sh:property [ sh:path conx-del:deliveryWindowStart ; sh:maxCount 0 ] ;
+     sh:property [ sh:path conx-del:deliveryWindowEnd ; sh:maxCount 0 ] ]
+   [ sh:property [ sh:path conx-del:deliveryWindowStart ; sh:minCount 1 ;
+                   sh:lessThanOrEquals conx-del:deliveryWindowEnd ] ;
+     sh:property [ sh:path conx-del:deliveryWindowEnd ; sh:minCount 1 ] ]
+ ) .
+
+del-sh:Item sh:property [
+ sh:path [ sh:inversePath conx-del:hasItem ] ; sh:minCount 1 ; sh:maxCount 1 ;
+ sh:class conx-del:Delivery ;
+ sh:message "[DEL-ITEM-OWNER] Ein Item gehört genau einer Lieferung."@de
+ ] ; sh:property [
+ sh:path [ sh:inversePath conx-del:transportsItem ] ; sh:maxCount 1 ;
+ sh:message "[DEL-ITEM-SHIPMENT] Für getrennte Sendungsteilmengen getrennte Items verwenden."@de
+ ] .
+
+del-sh:Shipment sh:property [
+ sh:path [ sh:inversePath conx-del:hasShipment ] ; sh:minCount 1 ; sh:maxCount 1 ;
+ sh:class conx-del:Delivery ;
+ sh:message "[DEL-SHIPMENT-OWNER] Eine Sendung gehört genau einer Lieferung."@de
+ ] .
+
+del-sh:transportsItem a sh:NodeShape ; sh:targetSubjectsOf conx-del:transportsItem ;
+ sh:name "transportiert Artikel"@de, "transports item"@en ;
+ sh:class conx-del:Shipment ;
+ sh:property [ sh:path conx-del:transportsItem ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class conx-del:Item ] ;
+ sh:sparql [
+   sh:message "[DEL-SHIPMENT-ITEM] Sendung und Item müssen derselben Lieferung gehören."@de ;
+   sh:select """
+     PREFIX del: <https://w3id.org/constructx/delivery#>
+     SELECT $this ?value WHERE {
+       $this del:transportsItem ?value .
+       FILTER NOT EXISTS { ?delivery del:hasShipment $this ; del:hasItem ?value . }
+     }
+   """
+ ] .
+
+del-sh:OrderLineReference sh:property [ sh:path conx-del:orderLineNumber ; sh:minCount 1 ; sh:maxCount 1 ; sh:node del-sh:String ] .
+
+del-sh:Quantity a sh:NodeShape ;
+ sh:targetObjectsOf conx-del:hasDeliveredQuantity, conx-del:hasPackQuantity, conx-del:hasNetWeight, conx-del:hasGrossWeight, conx-del:hasTareWeight ;
+ sh:nodeKind sh:BlankNodeOrIRI ;
+ sh:class schema:QuantitativeValue ;
+ sh:property [
+   sh:path schema:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ;
+   sh:message "[DN-QUANTITY-VALUE] Eine strukturierte Menge braucht genau einen Dezimalwert."@de ;
+   sh:message "[DN-QUANTITY-VALUE] A structured quantity requires exactly one decimal value."@en
+ ] ;
+ sh:property [
+   sh:path qudt:hasUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class qudt:Unit ;
+   sh:message "[DN-QUANTITY-UNIT] Eine strukturierte Menge braucht genau eine als qudt:Unit typisierte Einheiten-IRI."@de ;
+   sh:message "[DN-QUANTITY-UNIT] A structured quantity requires exactly one unit IRI typed as qudt:Unit."@en
+ ] ;
+ sh:property [
+   sh:path schema:unitCode ; sh:maxCount 0 ;
+   sh:message "[DN-QUANTITY-LEGACY-UNIT] schema:unitCode ist an Lieferscheinmengen durch qudt:hasUnit zu ersetzen."@de ;
+   sh:message "[DN-QUANTITY-LEGACY-UNIT] Replace schema:unitCode with qudt:hasUnit on delivery-note quantities."@en
+ ] ;
+ sh:property [
+   sh:path schema:unitText ; sh:maxCount 0 ;
+   sh:message "[DN-QUANTITY-LEGACY-UNIT] schema:unitText ist an Lieferscheinmengen durch qudt:hasUnit zu ersetzen."@de ;
+   sh:message "[DN-QUANTITY-LEGACY-UNIT] Replace schema:unitText with qudt:hasUnit on delivery-note quantities."@en
+ ] .
+
+del-sh:Weighing sh:or (
+ [ sh:property [ sh:path conx-del:weighingNote ; sh:minCount 1 ] ]
+ [ sh:property [ sh:path conx-del:hasNetWeight ; sh:minCount 1 ] ]
+ [ sh:property [ sh:path conx-del:hasGrossWeight ; sh:minCount 1 ] ]
+ [ sh:property [ sh:path conx-del:hasTareWeight ; sh:minCount 1 ] ]
+) ; sh:message "Eine optionale Wiegung enthält Freitext oder mindestens ein Gewicht."@de .
+
+del-sh:Reference sh:or (
+ [ sh:property [ sh:path adms:identifier ; sh:minCount 1 ] ]
+ [ sh:property [ sh:path conx-del:referenceText ; sh:minCount 1 ] ]
+ [ sh:property [ sh:path conx-del:hasReferenceTarget ; sh:minCount 1 ] ]
+ [ sh:property [ sh:path conx-doc:hasDocumentReference ; sh:minCount 1 ] ]
+) ; sh:message "Eine Referenz enthält mindestens Kennung, Text, Ziel oder Dokumentreferenz."@de .
+
+del-sh:RoleContext a sh:NodeShape ; sh:targetSubjectsOf conx-part:hasRole ;
+ sh:sparql [
+ sh:message "Die Lieferscheinrolle passt nicht zum angegebenen Kontext."@de ;
+ sh:select """
+ PREFIX p: <https://w3id.org/constructx/participation#>
+ PREFIX role: <https://www.construct-x.org/vocab/delivery-role#>
+ PREFIX dn: <https://w3id.org/constructx/delivery#>
+ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+ SELECT $this WHERE {
+   $this p:hasRole ?role ; p:hasContext ?context .
+   FILTER (
+     (?role IN (role:SellerRole, role:ShipperRole, role:BuyerRole, role:ReceiverRole)
+       && NOT EXISTS { ?context a/rdfs:subClassOf* dn:Delivery })
+     || (?role = role:IssuerRole && NOT EXISTS { ?context a/rdfs:subClassOf* <https://w3id.org/constructx/document#Document> })
+     || (?role = role:ManufacturerRole && NOT EXISTS { ?context a/rdfs:subClassOf* dn:Item })
+     || (?role IN (role:CarrierRole, role:PickupPartyRole) && NOT EXISTS {
+       ?context a/rdfs:subClassOf* ?type .
+       FILTER (?type IN (dn:Shipment, dn:Consignment, dn:TransportStage))
+     })
+   )
+ }
+ """
+ ] .
+
+del-sh:hasSellerParticipation a sh:NodeShape ;
+ sh:targetSubjectsOf conx-del:hasSellerParticipation ;
+ sh:name "hat Beteiligung als Verkäufer"@de, "has seller participation"@en ;
+ sh:class conx-del:Delivery ;
+ sh:property [
+   sh:path conx-del:hasSellerParticipation ;
+   sh:nodeKind sh:IRI ;
+   sh:node conx-part-sh:ParticipationShape ;
+   sh:property [ sh:path conx-part:hasRole ; sh:hasValue del-role:SellerRole ] ;
+   sh:message "[DN-PART-SELLER] Erwartet wird eine gültige Participation mit SellerRole."@de ;
+ ] ;
+ sh:sparql [
+   sh:message "[DN-PART-CONTEXT] Die verknüpfte Beteiligung muss denselben Kontext explizit referenzieren."@de ;
+   sh:select """
+     SELECT $this ?value WHERE {
+       $this <https://w3id.org/constructx/delivery#hasSellerParticipation> ?value .
+       FILTER NOT EXISTS {
+         ?value <https://w3id.org/constructx/participation#hasContext> $this .
+       }
+     }
+   """ ;
+ ] .
+
+del-sh:hasShipperParticipation a sh:NodeShape ;
+ sh:targetSubjectsOf conx-del:hasShipperParticipation ;
+ sh:name "hat Beteiligung als Versender"@de, "has shipper participation"@en ;
+ sh:class conx-del:Delivery ;
+ sh:property [
+   sh:path conx-del:hasShipperParticipation ;
+   sh:nodeKind sh:IRI ;
+   sh:node conx-part-sh:ParticipationShape ;
+   sh:property [ sh:path conx-part:hasRole ; sh:hasValue del-role:ShipperRole ] ;
+   sh:message "[DN-PART-SHIPPER] Erwartet wird eine gültige Participation mit ShipperRole."@de ;
+ ] ;
+ sh:sparql [
+   sh:message "[DN-PART-CONTEXT] Die verknüpfte Beteiligung muss denselben Kontext explizit referenzieren."@de ;
+   sh:select """
+     SELECT $this ?value WHERE {
+       $this <https://w3id.org/constructx/delivery#hasShipperParticipation> ?value .
+       FILTER NOT EXISTS {
+         ?value <https://w3id.org/constructx/participation#hasContext> $this .
+       }
+     }
+   """ ;
+ ] .
+
+del-sh:hasClientParticipation a sh:NodeShape ;
+ sh:targetSubjectsOf conx-del:hasClientParticipation ;
+ sh:name "hat Beteiligung als Auftraggeber"@de, "has client participation"@en ;
+ sh:class conx-del:Delivery ;
+ sh:property [
+   sh:path conx-del:hasClientParticipation ;
+   sh:nodeKind sh:IRI ;
+   sh:node conx-part-sh:ParticipationShape ;
+   sh:property [
+     sh:path conx-part:hasRole ; sh:hasValue part-role:CommissioningPartyRole ;
+     sh:message "[DEL-PART-CLIENT] Die Beteiligung muss CommissioningPartyRole tragen; BuyerRole allein genügt nicht."@de ;
+     sh:message "[DEL-PART-CLIENT] The participation must carry CommissioningPartyRole; BuyerRole alone is insufficient."@en ;
+   ] ;
+   sh:message "[DEL-PART-CLIENT] Erwartet wird eine gültige Participation mit CommissioningPartyRole."@de ;
+   sh:message "[DEL-PART-CLIENT] A valid Participation with CommissioningPartyRole is required."@en ;
+ ] ;
+ sh:sparql [
+   sh:message "[DN-PART-CONTEXT] Die verknüpfte Beteiligung muss denselben Kontext explizit referenzieren."@de ;
+   sh:message "[DN-PART-CONTEXT] The linked participation must explicitly refer back to the same context."@en ;
+   sh:select """
+     SELECT $this ?value WHERE {
+       $this <https://w3id.org/constructx/delivery#hasClientParticipation> ?value .
+       FILTER NOT EXISTS {
+         ?value <https://w3id.org/constructx/participation#hasContext> $this .
+       }
+     }
+   """ ;
+ ] .
+
+del-sh:hasBuyerParticipation a sh:NodeShape ;
+ sh:targetSubjectsOf conx-del:hasBuyerParticipation ;
+ sh:name "hat Beteiligung als Käufer"@de, "has buyer participation"@en ;
+ sh:class conx-del:Delivery ;
+ sh:property [
+   sh:path conx-del:hasBuyerParticipation ;
+   sh:nodeKind sh:IRI ;
+   sh:node conx-part-sh:ParticipationShape ;
+   sh:property [ sh:path conx-part:hasRole ; sh:hasValue del-role:BuyerRole ] ;
+   sh:message "[DN-PART-BUYER] Erwartet wird eine gültige Participation mit BuyerRole."@de ;
+ ] ;
+ sh:sparql [
+   sh:message "[DN-PART-CONTEXT] Die verknüpfte Beteiligung muss denselben Kontext explizit referenzieren."@de ;
+   sh:select """
+     SELECT $this ?value WHERE {
+       $this <https://w3id.org/constructx/delivery#hasBuyerParticipation> ?value .
+       FILTER NOT EXISTS {
+         ?value <https://w3id.org/constructx/participation#hasContext> $this .
+       }
+     }
+   """ ;
+ ] .
+
+del-sh:hasReceiverParticipation a sh:NodeShape ;
+ sh:targetSubjectsOf conx-del:hasReceiverParticipation ;
+ sh:name "hat Beteiligung als Empfänger"@de, "has receiver participation"@en ;
+ sh:class conx-del:Delivery ;
+ sh:property [
+   sh:path conx-del:hasReceiverParticipation ;
+   sh:nodeKind sh:IRI ;
+   sh:node conx-part-sh:ParticipationShape ;
+   sh:property [ sh:path conx-part:hasRole ; sh:hasValue del-role:ReceiverRole ] ;
+   sh:message "[DN-PART-RECEIVER] Erwartet wird eine gültige Participation mit ReceiverRole."@de ;
+ ] ;
+ sh:sparql [
+   sh:message "[DN-PART-CONTEXT] Die verknüpfte Beteiligung muss denselben Kontext explizit referenzieren."@de ;
+   sh:select """
+     SELECT $this ?value WHERE {
+       $this <https://w3id.org/constructx/delivery#hasReceiverParticipation> ?value .
+       FILTER NOT EXISTS {
+         ?value <https://w3id.org/constructx/participation#hasContext> $this .
+       }
+     }
+   """ ;
+ ] .
+
+del-sh:hasIssuerParticipation a sh:NodeShape ;
+ sh:targetSubjectsOf conx-del:hasIssuerParticipation ;
+ sh:name "hat Beteiligung als Erstellerpartei"@de, "has issuer participation"@en ;
+ sh:class conx-doc:Document ;
+ sh:property [
+   sh:path conx-del:hasIssuerParticipation ;
+   sh:nodeKind sh:IRI ;
+   sh:node conx-part-sh:ParticipationShape ;
+   sh:property [ sh:path conx-part:hasRole ; sh:hasValue del-role:IssuerRole ] ;
+   sh:message "[DN-PART-ISSUER] Erwartet wird eine gültige Participation mit IssuerRole."@de ;
+ ] ;
+ sh:sparql [
+   sh:message "[DN-PART-CONTEXT] Die verknüpfte Beteiligung muss denselben Kontext explizit referenzieren."@de ;
+   sh:select """
+     SELECT $this ?value WHERE {
+       $this <https://w3id.org/constructx/delivery#hasIssuerParticipation> ?value .
+       FILTER NOT EXISTS {
+         ?value <https://w3id.org/constructx/participation#hasContext> $this .
+       }
+     }
+   """ ;
+ ] .
+
+del-sh:hasManufacturerParticipation a sh:NodeShape ;
+ sh:targetSubjectsOf conx-del:hasManufacturerParticipation ;
+ sh:name "hat Beteiligung als Hersteller"@de, "has manufacturer participation"@en ;
+ sh:class conx-del:Item ;
+ sh:property [
+   sh:path conx-del:hasManufacturerParticipation ;
+   sh:nodeKind sh:IRI ;
+   sh:node conx-part-sh:ParticipationShape ;
+   sh:property [ sh:path conx-part:hasRole ; sh:hasValue del-role:ManufacturerRole ] ;
+   sh:message "[DN-PART-MANUFACTURER] Erwartet wird eine gültige Participation mit ManufacturerRole."@de ;
+ ] ;
+ sh:sparql [
+   sh:message "[DN-PART-CONTEXT] Die verknüpfte Beteiligung muss denselben Kontext explizit referenzieren."@de ;
+   sh:select """
+     SELECT $this ?value WHERE {
+       $this <https://w3id.org/constructx/delivery#hasManufacturerParticipation> ?value .
+       FILTER NOT EXISTS {
+         ?value <https://w3id.org/constructx/participation#hasContext> $this .
+       }
+     }
+   """ ;
+ ] .
+
+del-sh:hasCarrierParticipation a sh:NodeShape ;
+ sh:targetSubjectsOf conx-del:hasCarrierParticipation ;
+ sh:name "hat Beteiligung als Transporteur"@de, "has carrier participation"@en ;
+ sh:or ( [ sh:class conx-del:Shipment ] [ sh:class conx-del:Consignment ] [ sh:class conx-del:TransportStage ] ) ;
+ sh:property [
+   sh:path conx-del:hasCarrierParticipation ;
+   sh:nodeKind sh:IRI ;
+   sh:node conx-part-sh:ParticipationShape ;
+   sh:property [ sh:path conx-part:hasRole ; sh:hasValue del-role:CarrierRole ] ;
+   sh:message "[DN-PART-CARRIER] Erwartet wird eine gültige Participation mit CarrierRole."@de ;
+ ] ;
+ sh:sparql [
+   sh:message "[DN-PART-CONTEXT] Die verknüpfte Beteiligung muss denselben Kontext explizit referenzieren."@de ;
+   sh:select """
+     SELECT $this ?value WHERE {
+       $this <https://w3id.org/constructx/delivery#hasCarrierParticipation> ?value .
+       FILTER NOT EXISTS {
+         ?value <https://w3id.org/constructx/participation#hasContext> $this .
+       }
+     }
+   """ ;
+ ] .
+
+del-sh:hasPickupPartyParticipation a sh:NodeShape ;
+ sh:targetSubjectsOf conx-del:hasPickupPartyParticipation ;
+ sh:name "hat Beteiligung als Abholer"@de, "has pickup party participation"@en ;
+ sh:or ( [ sh:class conx-del:Shipment ] [ sh:class conx-del:Consignment ] [ sh:class conx-del:TransportStage ] ) ;
+ sh:property [
+   sh:path conx-del:hasPickupPartyParticipation ;
+   sh:nodeKind sh:IRI ;
+   sh:node conx-part-sh:ParticipationShape ;
+   sh:property [ sh:path conx-part:hasRole ; sh:hasValue del-role:PickupPartyRole ] ;
+   sh:message "[DN-PART-PICKUPPARTY] Erwartet wird eine gültige Participation mit PickupPartyRole."@de ;
+ ] ;
+ sh:sparql [
+   sh:message "[DN-PART-CONTEXT] Die verknüpfte Beteiligung muss denselben Kontext explizit referenzieren."@de ;
+   sh:select """
+     SELECT $this ?value WHERE {
+       $this <https://w3id.org/constructx/delivery#hasPickupPartyParticipation> ?value .
+       FILTER NOT EXISTS {
+         ?value <https://w3id.org/constructx/participation#hasContext> $this .
+       }
+     }
+   """ ;
+ ] .
+
+del-sh:hasDeliveryId a sh:NodeShape ; sh:targetSubjectsOf conx-del:hasDeliveryId ;
+ sh:name "hat Lieferungs-ID"@de, "has delivery ID"@en ;
+ sh:class conx-del:Delivery ;
+ sh:property [ sh:path conx-del:hasDeliveryId ; sh:maxCount 1 ;
+ sh:nodeKind sh:BlankNodeOrIRI ; sh:node conx-id-sh:ADMSIdentifierShape ] .
+
+del-sh:hasDeliveryNumber a sh:NodeShape ; sh:targetSubjectsOf conx-del:hasDeliveryNumber ;
+ sh:name "hat Liefernummer"@de, "has delivery number"@en ;
+ sh:class conx-del:Delivery ;
+ sh:property [ sh:path conx-del:hasDeliveryNumber ; sh:maxCount 1 ;
+ sh:nodeKind sh:BlankNodeOrIRI ; sh:node conx-id-sh:ADMSIdentifierShape ] .
+
+del-sh:travelTime a sh:NodeShape ; sh:targetSubjectsOf conx-del:travelTime ;
+ sh:name "Fahrzeit"@de, "travel time"@en ;
+ sh:class conx-del:TransportStage ;
+ sh:property [ sh:path conx-del:travelTime ; sh:maxCount 1 ; sh:node del-sh:String ;
+   sh:message "[DEL-STAGE-TEXT] Fahrzeit muss ein einzelner nicht leerer xsd:string sein."@de,
+     "[DEL-STAGE-TEXT] Travel time must be a single non-empty xsd:string."@en ] .
+
+del-sh:distance a sh:NodeShape ; sh:targetSubjectsOf conx-del:distance ;
+ sh:name "Distanz"@de, "distance"@en ;
+ sh:class conx-del:TransportStage ;
+ sh:property [ sh:path conx-del:distance ; sh:maxCount 1 ; sh:node del-sh:String ;
+   sh:message "[DEL-STAGE-TEXT] Distanz muss ein einzelner nicht leerer xsd:string sein."@de,
+     "[DEL-STAGE-TEXT] Distance must be a single non-empty xsd:string."@en ] .
+
+del-sh:transportCycle a sh:NodeShape ; sh:targetSubjectsOf conx-del:transportCycle ;
+ sh:name "Umlauf"@de, "transport cycle"@en ;
+ sh:class conx-del:TransportStage ;
+ sh:property [ sh:path conx-del:transportCycle ; sh:maxCount 1 ; sh:node del-sh:String ;
+   sh:message "[DEL-STAGE-TEXT] Umlauf muss ein einzelner nicht leerer xsd:string sein."@de,
+     "[DEL-STAGE-TEXT] Transport cycle must be a single non-empty xsd:string."@en ] .
+
+del-sh:route a sh:NodeShape ; sh:targetSubjectsOf conx-del:route ;
+ sh:name "Route"@de, "route"@en ;
+ sh:class conx-del:TransportStage ;
+ sh:property [ sh:path conx-del:route ; sh:maxCount 1 ; sh:node del-sh:String ;
+   sh:message "[DEL-STAGE-TEXT] Route muss ein einzelner nicht leerer xsd:string sein."@de,
+     "[DEL-STAGE-TEXT] Route must be a single non-empty xsd:string."@en ] .
+
+del-sh:transportStatus a sh:NodeShape ; sh:targetSubjectsOf conx-del:transportStatus ;
+ sh:name "Transportstatus"@de, "transport status"@en ;
+ sh:class conx-del:TransportStage ;
+ sh:property [ sh:path conx-del:transportStatus ; sh:maxCount 1 ; sh:node del-sh:String ;
+   sh:message "[DEL-STAGE-TEXT] Transportstatus muss ein einzelner nicht leerer xsd:string sein."@de,
+     "[DEL-STAGE-TEXT] Transport status must be a single non-empty xsd:string."@en ] .
+
+del-sh:transportMeansType a sh:NodeShape ; sh:targetSubjectsOf conx-del:transportMeansType ;
+ sh:name "Transportmittelart"@de, "transport means type"@en ;
+ sh:class conx-del:TransportMeans ;
+ sh:property [ sh:path conx-del:transportMeansType ; sh:maxCount 1 ; sh:node del-sh:String ;
+   sh:message "[DEL-MEANS-TYPE] Transportmittelart muss ein einzelner nicht leerer xsd:string sein."@de,
+     "[DEL-MEANS-TYPE] Transport means type must be a single non-empty xsd:string."@en ] .
+
+del-sh:deliveryType a sh:NodeShape ; sh:targetSubjectsOf conx-del:deliveryType ;
+ sh:name "Lieferart"@de, "delivery type"@en ;
+ sh:class conx-del:Delivery ;
+ sh:property [ sh:path conx-del:deliveryType ; sh:maxCount 1 ;
+ sh:node del-sh:String ] .
+
+del-sh:deliveryStatus a sh:NodeShape ; sh:targetSubjectsOf conx-del:deliveryStatus ;
+ sh:name "Lieferstatus"@de, "delivery status"@en ;
+ sh:class conx-del:Delivery ;
+ sh:property [ sh:path conx-del:deliveryStatus ; sh:maxCount 1 ;
+ sh:node del-sh:String ] .
+
+del-sh:deliveryDate a sh:NodeShape ; sh:targetSubjectsOf conx-del:deliveryDate ;
+ sh:name "Lieferdatum"@de, "delivery date"@en ;
+ sh:class conx-del:Delivery ;
+ sh:property [ sh:path conx-del:deliveryDate ; sh:maxCount 1 ;
+ sh:datatype xsd:date ] .
+
+del-sh:deliveryWindowStart a sh:NodeShape ; sh:targetSubjectsOf conx-del:deliveryWindowStart ;
+ sh:name "Beginn Lieferzeitfenster"@de, "delivery window start"@en ;
+ sh:class conx-del:Delivery ;
+ sh:property [ sh:path conx-del:deliveryWindowStart ; sh:maxCount 1 ;
+ sh:datatype xsd:dateTime ] .
+
+del-sh:deliveryWindowEnd a sh:NodeShape ; sh:targetSubjectsOf conx-del:deliveryWindowEnd ;
+ sh:name "Ende Lieferzeitfenster"@de, "delivery window end"@en ;
+ sh:class conx-del:Delivery ;
+ sh:property [ sh:path conx-del:deliveryWindowEnd ; sh:maxCount 1 ;
+ sh:datatype xsd:dateTime ] .
+
+del-sh:hasSupplierParticipation a sh:NodeShape ;
+ sh:targetSubjectsOf conx-del:hasSupplierParticipation ;
+ sh:name "hat Beteiligung als Lieferant"@de, "has supplier participation"@en ;
+ sh:class conx-del:Delivery ;
+ sh:property [
+   sh:path conx-del:hasSupplierParticipation ;
+   sh:nodeKind sh:IRI ;
+   sh:node conx-part-sh:ParticipationShape ;
+   sh:property [ sh:path conx-part:hasRole ; sh:hasValue part-role:SupplierRole ] ;
+   sh:message "[DN-PART-SUPPLIER] Erwartet wird eine gültige Participation mit SupplierRole."@de ;
+ ] ;
+ sh:sparql [
+   sh:message "[DN-PART-CONTEXT] Die verknüpfte Beteiligung muss denselben Kontext explizit referenzieren."@de ;
+   sh:select """
+     SELECT $this ?value WHERE {
+       $this <https://w3id.org/constructx/delivery#hasSupplierParticipation> ?value .
+       FILTER NOT EXISTS {
+         ?value <https://w3id.org/constructx/participation#hasContext> $this .
+       }
+     }
+   """ ;
+ ] .

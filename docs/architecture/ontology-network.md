@@ -1,8 +1,9 @@
 <a id="ontologienetzwerk"></a>
 
-# Core Ontology Network
+# Ontology Network
 
-This distribution contains the cross-domain Core ontologies of Construct-X.
+This distribution contains the cross-domain Core ontologies of Construct-X
+and the Delivery domain ontology.
 Ontology axioms, SHACL shapes, instance examples and reference data remain
 separate so they can be maintained and validated independently.
 
@@ -11,6 +12,7 @@ separate so they can be maintained and validated independently.
 ## Structure
 
 - `modules/core/` contains the Core modules listed in the [module index](../README.md).
+- `modules/domain/delivery/` contains the Delivery module and its Core integrations.
 - `datasets/reference/` contains their controlled vocabularies and administrative reference data.
 - `profiles/construct-x/vso-isoprops/` contains the validation dependency used by Status conditions.
 - `network/` records external references and validation dependencies.
@@ -22,6 +24,12 @@ separate so they can be maintained and validated independently.
 Address, Agent, Contact, Contract, Document, [Georeferencing](../../modules/core/georeferencing/docs/00_index.md), Identifier, Organization,
 Participation, Person, Status and VSO are included. Their versions and registered artifacts
 are listed in the [generated overview](../generated/module-overview.md).
+
+[Delivery](../../modules/domain/delivery/docs/00_index.md) 0.9.0 reuses these
+Core contracts for actors, participation, contacts, locations, identifiers,
+documents and property assignments. Its domain-specific role and feature
+vocabularies accompany the ontology. Domain w3id redirects are separate from
+publishing these source files and their HTML/PDF documentation on GitHub Pages.
 
 For example, Person and Organization specialize Agent. Participation connects
 an Agent to a role in a context. A Status can identify that Agent as its reporter

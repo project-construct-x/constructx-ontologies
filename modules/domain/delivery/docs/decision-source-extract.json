@@ -1,0 +1,415 @@
+{
+  "workbook": "1Lieferschein Information Fields 1.02.xlsx",
+  "sheet": "Catalogue 1LS PRO 1.0",
+  "extracted_on": "2026-10-06",
+  "scope": "Selected original cells supporting domain-decisions.md; not a complete mapping.",
+  "columns": [
+    "Information DE",
+    "Beschreibung DE",
+    "Information EN",
+    "Description EN",
+    "XSD_Path"
+  ],
+  "rows": [
+    {
+      "row": 8,
+      "cells": [
+        "Lieferscheinnummer",
+        "Lieferscheinnummer des Verkäuers/Versenders, meist aus Warenwirtschaft oder ERP-System vergeben.\nBsp: 1Lieferscheinnummer 20001212",
+        "Delivery Note Number",
+        "Delivery note number assigned by the seller/shipper, including unique version ID (e.g., 20001212@2).",
+        "/DespatchAdvice/cbc:ID"
+      ]
+    },
+    {
+      "row": 9,
+      "cells": [
+        "Auftragsnummer Käufer",
+        "Auftragsnummer vergeben durch den Käufer ",
+        null,
+        "Buyer-assigned order number referencing the purchase.",
+        "/*Advice/cac:OrderReference"
+      ]
+    },
+    {
+      "row": 10,
+      "cells": [
+        "Auftragsnummer Verkäufer",
+        "Auftragsnummer vergeben durch den Verkäufer",
+        null,
+        null,
+        "/*Advice/cac:AdditionalDocumentReference"
+      ]
+    },
+    {
+      "row": 15,
+      "cells": [
+        "Emfpangsstellennummer Käufer",
+        "Emfpangsstellennummer oder Baustellennummer vergeben durch den Käufer",
+        "Construction Site Number",
+        "Construction site number",
+        "/*Advice/cac:AdditionalDocumentReference"
+      ]
+    },
+    {
+      "row": 16,
+      "cells": [
+        "Emfpangsstellennummer Verkäufer / Versender",
+        "Emfpangsstellennummer oder Baustellennummer vergeben durch den Verkäufer / Versender",
+        null,
+        null,
+        "/*Advice/cac:AdditionalDocumentReference"
+      ]
+    },
+    {
+      "row": 18,
+      "cells": [
+        "TransportstufeNr",
+        "Nummer der entsprechenden Transportstufe",
+        "ShipmentStage Number",
+        "Number of the corresponding transport stage.",
+        "/*Advice/cac:Shipment/cac:ShipmentStage/cbc:ID"
+      ]
+    },
+    {
+      "row": 21,
+      "cells": [
+        "Kreditornummer Transporteur (Versender)",
+        "Kreditorennummer des Transporteurs vergeben durch den Versender",
+        "Creditor Number of Carrier (from Sender)",
+        "Creditor number of the carrier, assigned by the sender.",
+        "/*Advice/cac:AdditionalDocumentReference"
+      ]
+    },
+    {
+      "row": 22,
+      "cells": [
+        "Fahrzeug Nummer",
+        "Fahrzeugnummer oder Kfz-Zulassung, mit der der Transport erfolgt. ",
+        "Vehicle Number",
+        "Vehicle number or registration plate used for transport.",
+        "/*Advice/cac:Shipment/cac:ShipmentStage/cac:TransportMeans/cac:RoadTransport/cbc:LicensePlateID"
+      ]
+    },
+    {
+      "row": 65,
+      "cells": [
+        "Mandant Verkäufer",
+        "In einzelnen Unternehmen können unter gleicher Rechtsform unterschiedliche Mandanten oder Buchungskreise abgerechnet werden. Diese werden auf dem Lieferschein vermerkt. Hierüber kann auch die Abrechnung als Dienstleistung für Arbeitsgemeinschaften oder andere temporäre Firmenzusammenschlüsse erfolgen.",
+        "Client (Mandator)",
+        "Within the context of individual companies, it is possible for different clients or company codes to be invoiced under the same legal form. These are noted on the delivery note. This can also be used for billing as a service for joint ventures or other temporary company mergers.",
+        "/*Advice/cac:AdditionalDocumentReference"
+      ]
+    },
+    {
+      "row": 67,
+      "cells": [
+        "Standortnummer Verkäufer (Verkäufer)",
+        "Standortnummer des Verkäufers, vergeben durch den Verkäufer",
+        "Seller's Site Number (from Seller)",
+        "Site number of the seller, assigned by the seller.\n",
+        "/*Advice/cac:SellerSupplierParty/cac:Party/cac:PhysicalLocation/cbc:ID"
+      ]
+    },
+    {
+      "row": 101,
+      "cells": [
+        "Kostenstellennummer Versender (Versender)",
+        "Die Angabe der Kostenstellennummer (Kontierungsobjekt) der Baustelle, Bauhof, Produktionstätte, oder Logistikzentrum des Versenders, vergeben durch den Versender.",
+        "Cost Center Number of Sender (from Sender)",
+        "Cost center number (accounting object) of the sender’s construction site, depot, production facility, or logistics center of the sender, assigned by the sender.",
+        "/*Advice/cac:AdditionalDocumentReference"
+      ]
+    },
+    {
+      "row": 104,
+      "cells": [
+        "Standortnummer Versender (Versender)",
+        "Die Standortnummer des Vesenders, vergeben durch den Versender. Diese wird zur Bezeichnung unterschiedlicher Standorte der Bereitstellung, des Versands oder der Herstellung genutzt.",
+        "Sender's Site Number (from Sender)",
+        "The site number of the sender, assigned by the sender. This is used to designate different locations for provisioning, shipping, or production.",
+        "/*Advice/cac:DespatchSupplierParty/cac:Party/cac:PhysicalLocation/cbc:ID"
+      ]
+    },
+    {
+      "row": 137,
+      "cells": [
+        "Debitorennummer Käufer (Verkäufer) ",
+        "Debitorennummer des Käufers, vergeben durch den Verkäufer",
+        "Buyer’s Debtor Number (from Seller)",
+        "The debtor number of the buyer, assigned by the seller.",
+        "/*Advice/cac:AdditionalDocumentReference"
+      ]
+    },
+    {
+      "row": 139,
+      "cells": [
+        "Standortnummer Käufer (Verkäufer)",
+        "Standortnummer des Käufers, vergeben durch den Verkäufer",
+        "Buyer’s Site Number (from Seller)",
+        "The site number of the buyer, assigned by the seller.",
+        "/*Advice/cac:BuyerCustomerParty/cac:Party/cac:PhysicalLocation/cbc:ID"
+      ]
+    },
+    {
+      "row": 172,
+      "cells": [
+        "Kostenstellennummer Käufer",
+        "Die vom Käufer für die Buchung verwendete Kostenstelle, entweder ausgedrückt als Code oder als Text.",
+        "Cost Center Number",
+        "Specifies the cost center number (accounting object) of the construction site, depot, production facility, or logistics center.",
+        "/*Advice/cac:AdditionalDocumentReference"
+      ]
+    },
+    {
+      "row": 175,
+      "cells": [
+        "Standortnummer Empfänger",
+        "Eine eindeutige Nummer kann aus der Anwendungssoftware des Versenders die Bezeichnung des Standortes erzeugen.",
+        "Location Number",
+        "A unique number can be used by the shipper's application software to generate the name of the location.",
+        "/*Advice/cac:DeliveryCustomerParty/cac:Party/cac:PhysicalLocation/cbc:ID"
+      ]
+    },
+    {
+      "row": 209,
+      "cells": [
+        "Empfangstellennummer Empfänger (Versender)",
+        "Emfpangsstellennummer oder Baustellennummer des Versenders vergeben durch den Versender",
+        "Recipient Location Number (from Sender)",
+        "Recipient location or construction site number of the sender assigned by the sender.",
+        "/*Advice/cac:AdditionalDocumentReference"
+      ]
+    },
+    {
+      "row": 210,
+      "cells": [
+        "Kostenstellennummer Empfangsstelle (Käufer)",
+        "Kostenstellennummer der Empfangsstelle, vergeben durch den Käufer",
+        "Cost Center Number of Recipient Location (from Buyer)",
+        "Cost center number of the recipient location, assigned by the buyer.",
+        "/*Advice/cac:AdditionalDocumentReference"
+      ]
+    },
+    {
+      "row": 213,
+      "cells": [
+        "Standortnummer Empfangstelle (Versender)",
+        "Standortnummer der Empfangsstelle, vergeben durch den Versender",
+        "Recipient Site Number (from Sender)",
+        "Site number of the recipient location, assigned by the sender.",
+        "/*Advice/cac:Shipment/cac:Consignment/cac:ConsigneeParty/cac:PhysicalLocation/cbc:ID"
+      ]
+    },
+    {
+      "row": 246,
+      "cells": [
+        "Kreditornummer",
+        "Kreditorennummer Transporteur beim Versender",
+        "Creditor Number",
+        "Creditor number of the carrier at the sender's end.",
+        "/*Advice/cac:AdditionalDocumentReference"
+      ]
+    },
+    {
+      "row": 279,
+      "cells": [
+        "LieferpositionNr",
+        "Nummer der entsprechenden Lieferposition",
+        "Delivery Line Number",
+        "Number of the corresponding delivery line.",
+        "/*Advice/cac:*Line/cac:OrderLineReference"
+      ]
+    },
+    {
+      "row": 280,
+      "cells": [
+        "Anzahl Menge",
+        "Die Menge des Artikels. Hierbei können auch gegebene Mengen angeben werden.",
+        "Quantity",
+        "The quantity of the item. Predefined quantities may also be specified.",
+        "/*Advice/cac:*Line/cbc:DeliveredQuantity"
+      ]
+    },
+    {
+      "row": 281,
+      "cells": [
+        "Einheit",
+        "Einheit, in der der Artikel im Lieferschein vermerkt wird. Hinweis: Dies können auch Gebindemengen sein. Beispiel: Zwei Paletten Kalksandstein.",
+        "Unit",
+        "The unit in which the item is specified in the delivery note (e.g., pallet, bag).",
+        "/*Advice/cac:*Line/cac:Item/cbc:PackQuantity"
+      ]
+    },
+    {
+      "row": 282,
+      "cells": [
+        "Artikelnummer Verkäufer (Verkäufer/Versender)",
+        "Artikelnummer des Käufers, vergeben durch den Verkäufer/Versender",
+        "Seller's Article Number (Seller/Dispatcher)",
+        "Article number of the buyer assigned by the seller or dispatcher.",
+        "/*Advice/cac:AdditionalDocumentReference"
+      ]
+    },
+    {
+      "row": 283,
+      "cells": [
+        "Artikelnummer Käufer (Käufer)",
+        "Artikelnummer des Käufers, vergeben durch den Käufer",
+        "Buyer's Article Number (Buyer)",
+        "Article number of the buyer assigned by the buyer.",
+        "/*Advice/cac:AdditionalDocumentReference"
+      ]
+    },
+    {
+      "row": 341,
+      "cells": [
+        "Wiegung",
+        "Zu jeder Wiegung werden Waagen und Wiegegenstand beschrieben.",
+        "Weighing",
+        "Each weighing includes the scale and the object being weighed.",
+        "/*Advice/cac:*Line/cac:Shipment/cac:ShipmentStage/cac:TransportEvent"
+      ]
+    },
+    {
+      "row": 342,
+      "cells": [
+        "Wiegung Netto",
+        "Messwert netto",
+        "Net Weight",
+        "Net weight measurement.",
+        "/*Advice/cac:*Line/cac:Shipment/cbc:NetWeightMeasure"
+      ]
+    },
+    {
+      "row": 343,
+      "cells": [
+        "Wiegung Brutto",
+        "Messwert brutto",
+        "Gross Weight",
+        "Gross weight measurement.",
+        "/*Advice/cac:*Line/cbc:Note"
+      ]
+    },
+    {
+      "row": 344,
+      "cells": [
+        "Wiegung Tara",
+        "Messwert tara",
+        "Tare Weight",
+        "Tare (empty) weight measurement.",
+        "/*Advice/cac:*Line/cbc:Note"
+      ]
+    },
+    {
+      "row": 345,
+      "cells": [
+        "WiegungGegenstand",
+        "Was wird gewogen?",
+        "Weighing Object",
+        "Object being weighed.",
+        "/*Advice/cac:*Line/cbc:Note"
+      ]
+    },
+    {
+      "row": 346,
+      "cells": [
+        "Wiegung Brutto",
+        "Messwert Brutto für Transportmittel plus Ladung",
+        "Gross Weight (Vehicle + Load)",
+        "Gross weight of the vehicle including the load.",
+        "/*Advice/cac:*Line/cbc:Note"
+      ]
+    },
+    {
+      "row": 347,
+      "cells": [
+        "Mengeneinheit Messwert",
+        null,
+        "Quantity Unit of Measurement",
+        "Unit of measurement for the weight value.",
+        "/*Advice/cac:*Line/cbc:Note"
+      ]
+    },
+    {
+      "row": 348,
+      "cells": [
+        "WaageNr",
+        "WaageNr Registrierung und oder Eichung der Waage",
+        "Scale Number",
+        "Registration or calibration number of the scale.",
+        "/*Advice/cac:*Line/cbc:Note"
+      ]
+    },
+    {
+      "row": 349,
+      "cells": [
+        "WiegungDatum",
+        "Datum der Wiegung",
+        "Weighing Date",
+        "Date of the weighing.",
+        "/*Advice/cac:*Line/cbc:Note"
+      ]
+    },
+    {
+      "row": 350,
+      "cells": [
+        "WiegungZeit",
+        "WiegungZeit",
+        "Weighing Time",
+        "Time of the weighing.",
+        "/*Advice/cac:*Line/cbc:Note"
+      ]
+    },
+    {
+      "row": 351,
+      "cells": [
+        "Feststellung",
+        "Methode zur Duchführung der Wiegung Wiegung, Errechnung, Speicherung",
+        "Determination Method",
+        "Method used for weighing (e.g., direct weighing, calculation, storage).",
+        "/*Advice/cac:*Line/cbc:Note"
+      ]
+    },
+    {
+      "row": 357,
+      "cells": [
+        "Kostenstellennummer",
+        "Die Angabe der Kostenstellennummer (Kontierungsobjekt) der Baustelle, Bauhof, Produktionstätte, oder Logistikzentrum beim Versender.",
+        "Cost Center Number",
+        "The cost center number (account assignment object) of the construction site, depot, production facility, or logistics center.",
+        "/*Advice/cac:*Line/cbc:AccountingCost"
+      ]
+    },
+    {
+      "row": 360,
+      "cells": [
+        "Standortnummer Hersteller",
+        "Eine eindeutige Nummer kann aus der Anwendungssoftware des Versenders die Bezeichnung des Standortes erzeugen.",
+        "Location Number",
+        "A unique number can be used by the shipper's application software to generate the name of the location.",
+        "/*Advice/cac:*Line/cac:Item/cac:ManufacturerParty/cac:Party/cac:PhysicalLocation/cbc:ID"
+      ]
+    },
+    {
+      "row": 393,
+      "cells": [
+        "Mandant Verkäufer/Versender",
+        "In einzelnen Unternehmen können unter gleicher Rechtsform unterschiedliche Mandanten oder Buchungskreise abgerechnet werden. Diese werden auf dem Lieferschein vermerkt. Hierüber kann auch die Abrechnung als Dienstleistung für Arbeitsgemeinschaften oder andere temporäre Firmenzusammenschlüsse erfolgen.",
+        "Client (Mandator)",
+        "Within the context of individual companies, it is possible for different clients or company codes to be invoiced under the same legal form. These are noted on the delivery note. This can also be used for billing as a service for joint ventures or other temporary company mergers.",
+        "/*Advice/cac:AdditionalDocumentReference"
+      ]
+    },
+    {
+      "row": 395,
+      "cells": [
+        "Standortnummer Ersteller",
+        "Eine eindeutige Nummer kann aus der Anwendungssoftware die Bezeichnung des Standortes erzeugen.",
+        "Location Number",
+        "A unique number can be used by the application software to generate the name of the location.",
+        "/*Advice/cac:Signature/cac:SignatoryParty/cac:PhysicalLocation/cbc:ID"
+      ]
+    }
+  ]
+}

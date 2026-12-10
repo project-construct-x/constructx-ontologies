@@ -1,0 +1,684 @@
+# baseURI: https://w3id.org/constructx/delivery
+# prefix: conx-del
+
+@prefix conx-del: <https://w3id.org/constructx/delivery#> .
+@prefix conx-agent: <https://w3id.org/constructx/agent#> .
+@prefix conx-person: <https://w3id.org/constructx/person#> .
+@prefix conx-org: <https://w3id.org/constructx/organization#> .
+@prefix conx-part: <https://w3id.org/constructx/participation#> .
+@prefix conx-contact: <https://w3id.org/constructx/contact#> .
+@prefix conx-addr: <https://w3id.org/constructx/address#> .
+@prefix conx-doc: <https://w3id.org/constructx/document#> .
+@prefix conx-vso: <https://w3id.org/constructx/vso#> .
+@prefix part-role: <https://w3id.org/constructx/vocab/participation-role#> .
+@prefix del-role: <https://www.construct-x.org/vocab/delivery-role#> .
+@prefix del-feature: <https://www.construct-x.org/vocab/delivery-feature#> .
+@prefix src: <https://www.construct-x.org/source/delivery-note/1ls-1.02#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix schema: <https://schema.org/> .
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix del-sh: <https://w3id.org/constructx/shapes/delivery/core#> .
+
+<https://w3id.org/constructx/delivery> a owl:Ontology ;
+ dcterms:title "Construct-X Lieferung"@de, "Construct-X Delivery"@en ;
+ dcterms:description "Lieferungs-MVP mit Core-Anbindung und belegter Herkunft aus 1Lieferschein 1.02."@de ;
+ dcterms:description "Delivery MVP reusing Construct-X Core, with provenance from 1Lieferschein 1.02."@en ;
+ dcterms:created "2026-07-04"^^xsd:date ; dcterms:modified "2026-12-10"^^xsd:date ;
+ dcterms:references qudt:hasUnit, qudt:Unit ;
+ dcterms:source src:workbook, <https://www.construct-x.org/ontology/delivery-note/0.4.1> ;
+ dcterms:contributor "Karadag, H., HOCHTIEF Engineering GmbH",
+   "Sandau, M., HOCHTIEF Engineering GmbH",
+   "Zentgraf, S., Ruhr Uni Bochum - Chair of Computing in Engineering" ;
+ dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+ dcterms:publisher <https://w3id.org/constructx/id/organization/ecbe8336-94ab-5c11-8220-94f260963eb2/revision/1> ;
+ owl:versionIRI <https://w3id.org/constructx/delivery/0.9.0> ; owl:versionInfo "0.9.0" ;
+ vann:preferredNamespacePrefix "conx-del" ; vann:preferredNamespaceUri "https://w3id.org/constructx/delivery#" ;
+ owl:imports <https://w3id.org/constructx/agent/0.1.1>,
+   <https://w3id.org/constructx/person/0.2.1>,
+   <https://w3id.org/constructx/organization/0.2.1>,
+   <https://w3id.org/constructx/participation/0.3.1>,
+   <https://w3id.org/constructx/contact/0.3.1>,
+   <https://w3id.org/constructx/address/0.3.1>,
+   <https://w3id.org/constructx/document/0.2.1>,
+   <https://w3id.org/constructx/identifier/0.1.1>,
+   <https://w3id.org/constructx/vso/0.1.1> .
+
+conx-del:Delivery a owl:Class ;
+ rdfs:label "Lieferung"@de, "Delivery"@en ;
+ rdfs:comment "Fachliche Lieferung mit lieferbezogenen Items, Beteiligten und optionalen Sendungen. Kein Dokument."@de,
+ "A delivery with delivery-specific items, participants and optional shipments. Not a document."@en ;
+ owl:disjointWith conx-doc:Document .
+
+
+
+conx-del:Item a owl:Class ;
+ rdfs:label "Artikel"@de, "Item"@en ;
+ rdfs:comment "Lieferbezogener Gegenstand oder Leistung mit Menge, Kennungen und Merkmalen. Gehört genau einer Lieferung; kein globaler Produktstammsatz."@de, "Delivery-specific item or service with quantity, identifiers and properties. Belongs to exactly one delivery; not a shared product master record."@en ;
+ dcterms:source src:row-284 .
+
+conx-del:Shipment a owl:Class ;
+ rdfs:label "Sendung"@de, "Shipment"@en ;
+ rdfs:comment "Logistischer Sendungskontext der Lieferung; kann mehrere getrennte Consignments enthalten."@de, "Overall shipment context, optionally containing multiple distinct consignments."@en .
+
+conx-del:Consignment a owl:Class ;
+ rdfs:label "Transportauftrag"@de, "Consignment"@en ;
+ rdfs:comment "Getrennter Transportkontext innerhalb einer Sendung; bewahrt eigene Beteiligte, Stufen und Lieferorte."@de, "Distinct transport context within a shipment, preserving its own parties, stages and delivery locations."@en ;
+ dcterms:source src:row-207, src:row-244 .
+
+conx-del:DeliveryTerms a owl:Class ;
+ rdfs:label "Lieferbedingungen"@de, "Delivery terms"@en ;
+ rdfs:comment "Vereinbarte Lieferbedingungen als Code oder Text ohne rechtliche Auswertung."@de, "Agreed delivery conditions as code or text without legal interpretation."@en ;
+ dcterms:source src:row-13 .
+
+conx-del:TransportStage a owl:Class ;
+ rdfs:label "Transportstufe"@de, "Transport stage"@en ;
+ rdfs:comment "Ein Abschnitt des Transports mit optionalen Transportmitteln und Beteiligten. Fahrzeit, Distanz, Umlauf, Route und Transportstatus können als einfache Textangaben an diesem Abschnitt stehen."@de, "A transport stage with optional transport means and participants. Travel time, distance, transport cycle, route and transport status may be recorded as simple text on this stage."@en ;
+ dcterms:source src:row-17 .
+
+conx-del:TransportMeans a owl:Class ;
+ rdfs:label "Transportmittel"@de, "Transport means"@en ;
+ rdfs:comment "Für den Transport verwendetes Fahrzeug oder anderes Mittel; kein Akteur. Die Transportmittelart kann direkt als Text über transportMeansType angegeben werden."@de, "Vehicle or other means of transport, not an agent. Its type may be recorded directly as text through transportMeansType."@en ;
+ dcterms:source src:row-22 .
+
+conx-del:Location a owl:Class ;
+ rdfs:label "Standort"@de, "Location"@en ;
+ rdfs:comment "Physischer Standort mit eigenen Kennungen, Kontakten und optionaler Standortzuordnung."@de, "Physical location with its own identifiers, contacts and optional location assignment."@en ;
+ dcterms:source src:row-66, src:row-103, src:row-138, src:row-174, src:row-212, src:row-359, src:row-394 .
+
+conx-del:DeliveryLocation a owl:Class ;
+ rdfs:label "Lieferort"@de, "Delivery location"@en ;
+ rdfs:comment "Physischer Lieferort, getrennt vom empfangenden Akteur."@de, "Physical delivery location, distinct from the receiving agent."@en ;
+ rdfs:subClassOf conx-del:Location ;
+ dcterms:source src:row-207 .
+
+conx-del:HandoverEvent a owl:Class ;
+ rdfs:label "Übergabeereignis"@de, "Handover event"@en ;
+ rdfs:comment "Einfache Übergabeangaben; tatsächlicher oder geplanter Status wird nicht aus XML-Pfaden abgeleitet."@de, "Simple handover details; actual or planned status is not inferred from XML paths."@en ;
+ dcterms:source src:row-353, src:row-354 .
+
+conx-del:Weighing a owl:Class ;
+ rdfs:label "Wiegung"@de, "Weighing"@en ;
+ rdfs:comment "Optionaler Wiegedatensatz mit Freitext oder strukturierten Gewichten; kein komplexes Messereignismodell."@de, "Optional weighing record with free text or structured weights, not a complex measurement-event model."@en ;
+ dcterms:source src:row-341 .
+
+conx-del:Reference a owl:Class ;
+ rdfs:label "Referenz"@de, "Reference"@en ;
+ rdfs:comment "Allgemeiner Bezug über Kennung, Text, Zielressource oder bekannte Core-Dokumentreferenz. Behauptet keine ungeprüfte Dokument- oder Akteursart."@de, "General reference by identifier, text, target resource or known Core document reference, without inventing a document or agent type."@en ;
+ dcterms:source src:row-14, src:row-102, src:row-173, src:row-211, src:row-287, src:row-358 .
+
+conx-del:OrderReference a owl:Class ;
+ rdfs:label "Auftragsbezug"@de, "Order reference"@en ;
+ rdfs:comment "Auftragsbezug ohne Dokumentzwang. Eine Kennung genügt; die Zugehörigkeit verschiedener Nummern wird nicht erraten."@de, "Order reference requiring no document. An identifier suffices; relations between different numbers are not guessed."@en ;
+ rdfs:subClassOf conx-del:Reference ;
+ dcterms:source src:row-9, src:row-10 .
+
+conx-del:OrderLineReference a owl:Class ;
+ rdfs:label "Bestellpositionsbezug"@de, "Order line reference"@en ;
+ rdfs:comment "Bestellpositionsnummer mit optionalem Auftragsbezug; keine eigene Lieferpositionsnummer."@de, "Order line number with an optional order reference, distinct from the delivery line number."@en ;
+ dcterms:source src:row-279 .
+
+conx-del:AccountingReference a owl:Class ;
+ rdfs:label "Kontierungsbezug"@de, "Accounting reference"@en ;
+ rdfs:comment "Einfacher Nummern- oder Textbezug mit optionaler Art und vergebender Partei; keine Buchhaltungsontologie."@de, "Simple identifier or text reference with an optional kind and issuing party, not an accounting ontology."@en ;
+ rdfs:subClassOf conx-del:Reference ;
+ dcterms:source src:row-21, src:row-65, src:row-101, src:row-137, src:row-172, src:row-210, src:row-246, src:row-357, src:row-393 .
+
+
+
+conx-del:hasItem a owl:ObjectProperty ;
+ rdfs:label "hat Artikel"@de, "has item"@en ;
+ rdfs:comment "Verknüpft eine Lieferung direkt mit ihren lieferbezogenen Items."@de, "Links a delivery directly to its delivery-specific items."@en ;
+ rdfs:domain conx-del:Delivery ;
+ rdfs:range conx-del:Item ;
+ dcterms:source src:row-284 .
+
+conx-del:hasDeliveredQuantity a owl:ObjectProperty ;
+ rdfs:label "hat gelieferte Menge"@de, "has delivered quantity"@en ;
+ rdfs:comment "Verknüpft ein Item mit seiner gelieferten Menge als schema:QuantitativeValue mit Zahlenwert und Einheit, nicht mit einem Literal. Die Liefermenge ist nicht automatisch das Nettogewicht."@de, "Links an Item to its delivered quantity as a schema:QuantitativeValue with numeric value and unit, not to a literal. The delivered quantity is not automatically the net weight."@en ;
+ rdfs:domain conx-del:Item ;
+ rdfs:range schema:QuantitativeValue ;
+ rdfs:comment "Der Mengenwert verwendet genau einen dezimalen schema:value und genau eine qudt:hasUnit-Verbindung zu einer qudt:Unit-IRI. Der Domain-Shape-Vertrag erlaubt hier weder schema:unitCode noch schema:unitText."@de ;
+ rdfs:comment "The quantity uses exactly one decimal schema:value and one qudt:hasUnit link to a qudt:Unit IRI. The domain shape contract permits neither schema:unitCode nor schema:unitText here."@en ;
+ dcterms:source src:row-280 .
+
+conx-del:hasPackQuantity a owl:ObjectProperty ;
+ rdfs:label "hat Verpackungsmenge"@de, "has pack quantity"@en ;
+ rdfs:comment "Verknüpft ein Item mit einer gesonderten Verpackungsmenge als schema:QuantitativeValue. Der widersprüchliche Quellenpfad für die Einheit wird nicht ungeprüft als Abbildung übernommen."@de, "Links an Item to a separate pack quantity as a schema:QuantitativeValue. The conflicting source path for the unit is not executed as a mapping."@en ;
+ rdfs:domain conx-del:Item ;
+ rdfs:range schema:QuantitativeValue ;
+ rdfs:comment "Der Mengenwert verwendet genau einen dezimalen schema:value und genau eine qudt:hasUnit-Verbindung zu einer qudt:Unit-IRI. Der Domain-Shape-Vertrag erlaubt hier weder schema:unitCode noch schema:unitText."@de ;
+ rdfs:comment "The quantity uses exactly one decimal schema:value and one qudt:hasUnit link to a qudt:Unit IRI. The domain shape contract permits neither schema:unitCode nor schema:unitText here."@en ;
+ dcterms:source src:row-281 .
+
+conx-del:hasShipment a owl:ObjectProperty ;
+ rdfs:label "hat Sendung"@de, "has shipment"@en ;
+ rdfs:comment "Verknüpft eine Lieferung (Delivery) mit einer zugehörigen Sendung (Shipment). Welche Items diese Sendung transportiert, wird separat über transportsItem angegeben."@de, "Links a Delivery to an associated Shipment. The items transported by that shipment are specified separately through transportsItem."@en ;
+ rdfs:domain conx-del:Delivery ;
+ rdfs:range conx-del:Shipment .
+
+conx-del:hasConsignment a owl:ObjectProperty ;
+ rdfs:label "hat Transportauftrag"@de, "has consignment"@en ;
+ rdfs:comment "Verknüpft ein Shipment mit einem Consignment als getrenntem Transportkontext innerhalb der Sendung. Eigene Beteiligte, Transportstufen und Lieferorte des Consignment bleiben erhalten."@de, "Links a Shipment to a Consignment as a distinct transport context within the shipment, preserving the consignment's own participants, transport stages and delivery locations."@en ;
+ rdfs:domain conx-del:Shipment ;
+ rdfs:range conx-del:Consignment ;
+ dcterms:source src:row-244 .
+
+conx-del:hasTransportStage a owl:ObjectProperty ;
+ rdfs:label "hat Transportstufe"@de, "has transport stage"@en ;
+ rdfs:comment "Verknüpft eine Sendung oder ein Consignment mit einer Transportstufe."@de, "Links a shipment or consignment to a transport stage."@en ;
+ rdfs:domain [ a owl:Class ; owl:unionOf ( conx-del:Shipment conx-del:Consignment ) ] ;
+ rdfs:range conx-del:TransportStage ;
+ dcterms:source src:row-17 .
+
+conx-del:hasDriverParticipation a owl:ObjectProperty ;
+ rdfs:label "hat Beteiligung als Fahrer"@de, "has driver participation"@en ;
+ rdfs:comment "Verknüpft eine TransportStage mit einer Participation in der DriverRole, nicht direkt mit einer Person. SHACL verlangt eine Core Person als Teilnehmer und dieselbe Transportstufe als context. Fahrer, Transporteur und Abholer sind getrennte Rollen; die Verbindung ist optional und wiederholbar."@de,
+ "Links a TransportStage to a Participation with DriverRole, not directly to a person. SHACL requires a Core Person as participant and the same transport stage as context. Driver, carrier and pickup party are distinct roles; the link is optional and repeatable."@en ;
+ rdfs:subPropertyOf conx-part:hasParticipation ;
+ rdfs:domain conx-del:TransportStage ;
+ rdfs:range conx-part:Participation ;
+ dcterms:references del-role:DriverRole .
+
+conx-del:hasAssignedTransportMeans a owl:ObjectProperty ;
+ rdfs:label "hat zugeordnetes Transportmittel"@de, "has assigned transport means"@en ;
+ rdfs:comment "Verknüpft eine Fahrer-Participation optional mit einem ihr zugeordneten TransportMeans. SHACL verlangt DriverRole, eine Person als Teilnehmer und eine TransportStage als context, die dasselbe Transportmittel über hasTransportMeans referenziert. Die Zuordnung gilt für diese Beteiligung, nicht dauerhaft für Person oder Fahrzeug; mehrere Zuordnungen sind möglich."@de,
+ "Optionally links a driver Participation to an assigned TransportMeans. SHACL requires DriverRole, a person as participant and a TransportStage as context that references the same means through hasTransportMeans. The assignment belongs to this participation, not permanently to the person or vehicle; multiple assignments are permitted."@en ;
+ rdfs:domain conx-part:Participation ;
+ rdfs:range conx-del:TransportMeans .
+
+conx-del:hasTransportMeans a owl:ObjectProperty ;
+ rdfs:label "hat Transportmittel"@de, "has transport means"@en ;
+ rdfs:comment "Verknüpft eine Transportstufe (TransportStage) mit einem verwendeten Transportmittel (TransportMeans), nicht mit dem Transporteur als Akteur."@de, "Links a TransportStage to a TransportMeans used for transport, not to the carrier as an agent."@en ;
+ rdfs:domain conx-del:TransportStage ;
+ rdfs:range conx-del:TransportMeans ;
+ dcterms:source src:row-22 .
+
+conx-del:hasDeliveryTerms a owl:ObjectProperty ;
+ rdfs:label "hat Lieferbedingungen"@de, "has delivery terms"@en ;
+ rdfs:comment "Verknüpft ein Shipment oder Consignment mit vereinbarten Lieferbedingungen (DeliveryTerms). Die Beziehung nimmt keine rechtliche Bewertung dieser Bedingungen vor."@de, "Links a Shipment or Consignment to DeliveryTerms describing agreed delivery conditions. The relation does not provide a legal interpretation of those conditions."@en ;
+ rdfs:domain [ a owl:Class ; owl:unionOf ( conx-del:Shipment conx-del:Consignment ) ] ;
+ rdfs:range conx-del:DeliveryTerms ;
+ dcterms:source src:row-13 .
+
+conx-del:hasLocation a owl:ObjectProperty ;
+ rdfs:label "hat Standort"@de, "has location"@en ;
+ rdfs:comment "Verknüpft eine Participation oder ein Shipment mit einem physischen Standort (Location). Der Standort ist weder eine Organisation noch die ihn beschreibende Adresse; die Beziehung legt keine Abgangs- oder Zielortrolle fest."@de, "Links a Participation or Shipment to a physical Location. The location is neither an organization nor its address description; this relation does not specify an origin or destination role."@en ;
+ rdfs:domain [ a owl:Class ; owl:unionOf ( conx-part:Participation conx-del:Shipment ) ] ;
+ rdfs:range conx-del:Location ;
+ dcterms:source src:row-66, src:row-103, src:row-138, src:row-174, src:row-212, src:row-359, src:row-394 .
+
+conx-del:hasDeliveryLocation a owl:ObjectProperty ;
+ rdfs:label "hat Lieferort"@de, "has delivery location"@en ;
+ rdfs:comment "Verknüpft eine Delivery, ein Shipment oder ein Consignment mit einem physischen Lieferort (DeliveryLocation). Der empfangende Akteur und die Adresse des Ortes werden getrennt beschrieben."@de, "Links a Delivery, Shipment or Consignment to a physical DeliveryLocation. The receiving agent and the location's address are described separately."@en ;
+ rdfs:domain [ a owl:Class ; owl:unionOf ( conx-del:Delivery conx-del:Shipment conx-del:Consignment ) ] ;
+ rdfs:range conx-del:DeliveryLocation ;
+ dcterms:source src:row-207 .
+
+conx-del:hasHandoverEvent a owl:ObjectProperty ;
+ rdfs:label "hat Übergabeereignis"@de, "has handover event"@en ;
+ rdfs:comment "Verknüpft ein Shipment mit einem HandoverEvent für einfache Übergabeangaben. Der Quellenpfad belegt nicht, ob die Übergabe geplant oder tatsächlich erfolgt ist; die Beziehung bestätigt keine erfolgte Übergabe."@de, "Links a Shipment to a HandoverEvent containing simple handover details. The source path does not establish whether the handover is planned or actual; the relation does not confirm a completed handover."@en ;
+ rdfs:domain conx-del:Shipment ;
+ rdfs:range conx-del:HandoverEvent ;
+ dcterms:source src:row-353, src:row-354 .
+
+conx-del:hasWeighing a owl:ObjectProperty ;
+ rdfs:label "hat Wiegung"@de, "has weighing"@en ;
+ rdfs:comment "Verknüpft ein Item, Shipment oder Consignment mit einer optionalen Wiegung (Weighing). Mehrere Wiegungen sind möglich; der Dokumentationskontext ist nicht automatisch der Wiegegenstand."@de, "Links an Item, Shipment or Consignment to an optional Weighing. Multiple weighing records are permitted; the documentation context is not automatically the weighed object."@en ;
+ rdfs:domain [ a owl:Class ; owl:unionOf ( conx-del:Item conx-del:Shipment conx-del:Consignment ) ] ;
+ rdfs:range conx-del:Weighing ;
+ dcterms:source src:row-341 .
+
+conx-del:hasNetWeight a owl:ObjectProperty ;
+ rdfs:label "hat Nettogewicht"@de, "has net weight"@en ;
+ rdfs:comment "Verknüpft eine Wiegung (Weighing) mit ihrem Nettogewicht als eigenständigem schema:QuantitativeValue mit Einheit. Das Gewicht ist nicht automatisch die Liefermenge eines Items."@de, "Links a Weighing to its net weight as a separate schema:QuantitativeValue with a unit. The weight is not automatically an item's delivered quantity."@en ;
+ rdfs:domain conx-del:Weighing ;
+ rdfs:range schema:QuantitativeValue ;
+ rdfs:comment "Der Mengenwert verwendet genau einen dezimalen schema:value und genau eine qudt:hasUnit-Verbindung zu einer qudt:Unit-IRI. Der Domain-Shape-Vertrag erlaubt hier weder schema:unitCode noch schema:unitText."@de ;
+ rdfs:comment "The quantity uses exactly one decimal schema:value and one qudt:hasUnit link to a qudt:Unit IRI. The domain shape contract permits neither schema:unitCode nor schema:unitText here."@en ;
+ dcterms:source src:row-342 .
+
+conx-del:hasGrossWeight a owl:ObjectProperty ;
+ rdfs:label "hat Bruttogewicht"@de, "has gross weight"@en ;
+ rdfs:comment "Verknüpft eine Wiegung (Weighing) mit ihrem Bruttogewicht als schema:QuantitativeValue für den jeweils belegten Wiegegenstand. Gleiche Quellenbenennungen begründen keine Identität von Wiegungen oder Gegenständen."@de, "Links a Weighing to its gross weight as a schema:QuantitativeValue for the evidenced weighed object. Identical source labels do not establish identity of weighings or objects."@en ;
+ rdfs:domain conx-del:Weighing ;
+ rdfs:range schema:QuantitativeValue ;
+ rdfs:comment "Der Mengenwert verwendet genau einen dezimalen schema:value und genau eine qudt:hasUnit-Verbindung zu einer qudt:Unit-IRI. Der Domain-Shape-Vertrag erlaubt hier weder schema:unitCode noch schema:unitText."@de ;
+ rdfs:comment "The quantity uses exactly one decimal schema:value and one qudt:hasUnit link to a qudt:Unit IRI. The domain shape contract permits neither schema:unitCode nor schema:unitText here."@en ;
+ dcterms:source src:row-343, src:row-346 .
+
+conx-del:hasTareWeight a owl:ObjectProperty ;
+ rdfs:label "hat Taragewicht"@de, "has tare weight"@en ;
+ rdfs:comment "Verknüpft eine Wiegung (Weighing) mit ihrem Taragewicht als schema:QuantitativeValue mit eigener Einheit. Daraus wird kein Nettogewicht automatisch berechnet."@de, "Links a Weighing to its tare weight as a schema:QuantitativeValue with its own unit. No net weight is calculated automatically."@en ;
+ rdfs:domain conx-del:Weighing ;
+ rdfs:range schema:QuantitativeValue ;
+ rdfs:comment "Der Mengenwert verwendet genau einen dezimalen schema:value und genau eine qudt:hasUnit-Verbindung zu einer qudt:Unit-IRI. Der Domain-Shape-Vertrag erlaubt hier weder schema:unitCode noch schema:unitText."@de ;
+ rdfs:comment "The quantity uses exactly one decimal schema:value and one qudt:hasUnit link to a qudt:Unit IRI. The domain shape contract permits neither schema:unitCode nor schema:unitText here."@en ;
+ dcterms:source src:row-344 .
+
+conx-del:hasReference a owl:ObjectProperty ;
+ rdfs:label "hat Referenz"@de, "has reference"@en ;
+ rdfs:comment "Verknüpft eine Ressource mit einem allgemeinen Referenzknoten (Reference), dessen fachliche Bedeutung noch ungeklärt sein kann. Das eigentliche Referenzziel wird bei Bedarf am Referenzknoten über hasReferenceTarget angegeben."@de, "Links a resource to a general Reference node whose meaning may remain unresolved. The actual reference target can be specified on that node through hasReferenceTarget."@en ;
+ rdfs:comment "Die Domain bleibt bewusst offen: Referenzen können unter anderem Beteiligungen, Items, Orte und Wiegungen ergänzen. SHACL prüft den Referenzknoten, ohne den Ausgangsknoten auf eine Klasse einzuschränken."@de, "The domain is intentionally open: references may supplement participations, items, locations and weighings, among other contexts. SHACL validates the reference node without restricting the subject to a class."@en ;
+ rdfs:range conx-del:Reference ;
+ dcterms:source src:row-14, src:row-287 .
+
+conx-del:hasOrderReference a owl:ObjectProperty ;
+ rdfs:label "hat Auftragsbezug"@de, "has order reference"@en ;
+ rdfs:comment "Verknüpft eine Delivery oder ein Item mit einem optionalen Auftragsbezug (OrderReference). Eine Auftragskennung genügt; ein Dokument ist nicht erforderlich. Keine Unterproperty der Core-Dokumentreferenz."@de, "Links a Delivery or Item to an optional OrderReference. An order identifier suffices; no document is required. This is not a subproperty of the Core document-reference relation."@en ;
+ rdfs:domain [ a owl:Class ; owl:unionOf ( conx-del:Delivery conx-del:Item ) ] ;
+ rdfs:range conx-del:OrderReference ;
+ dcterms:source src:row-9, src:row-10 .
+
+conx-del:hasOrderLineReference a owl:ObjectProperty ;
+ rdfs:label "hat Bestellpositionsbezug"@de, "has order line reference"@en ;
+ rdfs:comment "Verknüpft ein Item mit einem Bestellpositionsbezug (OrderLineReference), nicht unmittelbar mit einer Bestellposition. Verschiedene Items dürfen verschiedene Aufträge betreffen; ein Auftragsbezug am Referenzknoten bleibt optional."@de, "Links an Item to an OrderLineReference, not directly to an order line. Different items may concern different orders; an order reference on the reference node remains optional."@en ;
+ rdfs:domain conx-del:Item ;
+ rdfs:range conx-del:OrderLineReference ;
+ dcterms:source src:row-279 .
+
+conx-del:referencesOrder a owl:ObjectProperty ;
+ rdfs:label "referenziert Auftrag"@de, "references order"@en ;
+ rdfs:comment "Verknüpft einen Bestellpositionsbezug (OrderLineReference) optional mit einem Auftragsbezug (OrderReference). Das Ziel ist ein Referenzknoten, kein vorausgesetztes Auftragsdokument."@de, "Optionally links an OrderLineReference to an OrderReference. The target is a reference node, not a required order document."@en ;
+ rdfs:domain conx-del:OrderLineReference ;
+ rdfs:range conx-del:OrderReference ;
+ dcterms:source src:row-9, src:row-10, src:row-279 .
+
+conx-del:hasAccountingReference a owl:ObjectProperty ;
+ rdfs:label "hat Kontierungsbezug"@de, "has accounting reference"@en ;
+ rdfs:comment "Verknüpft eine Participation oder Location mit einem kontextgebundenen Kontierungsbezug (AccountingReference). Eine Kunden-, Debitoren- oder Kreditorennummer wird damit nicht zur globalen Kennung der beteiligten Organisation."@de, "Links a Participation or Location to a context-specific AccountingReference. A customer, debtor or creditor number is not thereby asserted to be a global identifier of the participating organization."@en ;
+ rdfs:domain [ a owl:Class ; owl:unionOf ( conx-part:Participation conx-del:Location ) ] ;
+ rdfs:range conx-del:AccountingReference ;
+ dcterms:source src:row-21, src:row-65, src:row-101, src:row-137, src:row-172, src:row-210, src:row-246, src:row-357, src:row-393 .
+
+conx-del:hasReferenceTarget a owl:ObjectProperty ;
+ rdfs:label "hat Referenzziel"@de, "has reference target"@en ;
+ rdfs:comment "Verknüpft eine Reference optional mit der referenzierten Ressource. Dabei wird kein bestimmter Dokument- oder Akteurstyp des Ziels behauptet."@de, "Optionally links a Reference to the referenced resource without asserting a particular document or agent type for the target."@en ;
+ rdfs:comment "Die Range bleibt bewusst offen: Das Ziel kann jede referenzierte Ressource sein, auch ohne bekannten Typ. SHACL erlaubt IRI oder Blank Node, aber kein Literal."@de, "The range is intentionally open: the target may be any referenced resource, including one of unknown type. SHACL permits an IRI or blank node, but no literal."@en ;
+ rdfs:domain conx-del:Reference .
+
+conx-del:hasReferenceIssuer a owl:ObjectProperty ;
+ rdfs:label "hat Referenzvergeber"@de, "has reference issuer"@en ;
+ rdfs:comment "Verknüpft eine Reference mit dem belegten vergebenden Akteur (Agent) ihrer Referenz oder Nummer. Der Nummernvergeber ist nicht automatisch das Referenzziel oder der Ersteller eines Lieferscheins."@de, "Links a Reference to the evidenced Agent issuing its reference or identifier. The issuer is not automatically the reference target or the issuer of a delivery-note document."@en ;
+ rdfs:domain conx-del:Reference ;
+ rdfs:range conx-agent:Agent .
+
+conx-del:hasContactPerson a owl:ObjectProperty ;
+ rdfs:label "hat Kontaktperson"@de, "has contact person"@en ;
+ rdfs:comment "Verknüpft eine Participation oder Location mit einer konkreten Kontaktperson (Core Person), nicht mit einem Kontaktpunkt. Persönliche Kontaktpunkte werden an dieser Person über Contact Core beschrieben."@de, "Links a Participation or Location to an actual contact person (Core Person), not to a contact point. Personal contact points are described on that person through Contact Core."@en ;
+ rdfs:domain [ a owl:Class ; owl:unionOf ( conx-part:Participation conx-del:Location ) ] ;
+ rdfs:range conx-person:Person ;
+ dcterms:source src:row-28, src:row-218, src:row-252, src:row-365, src:row-401 .
+
+conx-del:hasRelatedItem a owl:ObjectProperty ;
+ rdfs:label "hat zugehörigen Artikel"@de, "has related item"@en ;
+ rdfs:comment "Verknüpft ein Item mit einem weiteren zugehörigen Item, etwa einem zusätzlich beschriebenen Artikel oder einer Leistung. Die Beziehung führt weder eine Stücklistenrechnung noch eine Mengenaufteilung ein."@de, "Links an Item to another related Item, such as an additionally described article or service. The relation introduces neither a bill-of-materials calculation nor a quantity allocation."@en ;
+ rdfs:domain conx-del:Item ;
+ rdfs:range conx-del:Item ;
+ dcterms:source src:row-324, src:row-325, src:row-326 .
+
+conx-del:sourceLineNumber a owl:DatatypeProperty ;
+ rdfs:label "Quellpositionsnummer"@de, "source line number"@en ;
+ rdfs:comment "Belegte Positionsnummer aus dem Quelldokument am lieferbezogenen Item, nicht die Bestellpositionsnummer. Führt keine eigene DeliveryLine-Klasse ein."@de, "Evidenced source-document line number on the delivery-specific Item, distinct from an order line number. Does not introduce a separate DeliveryLine class."@en ;
+ rdfs:domain conx-del:Item ;
+ rdfs:range xsd:string ;
+ dcterms:source src:row-279 .
+# Optional source numbering does not introduce a delivery-line entity.
+
+
+conx-del:orderLineNumber a owl:DatatypeProperty ;
+ rdfs:label "Bestellpositionsnummer"@de, "order line number"@en ;
+ rdfs:comment "Bestellpositionsnummer; eine Auftragsnummer ist optional."@de, "Referenced order line number; an order number is optional."@en ;
+ rdfs:domain conx-del:OrderLineReference ;
+ rdfs:range xsd:string ;
+ dcterms:source src:row-279 .
+
+conx-del:itemName a owl:DatatypeProperty ;
+ rdfs:label "Artikelbezeichnung"@de, "item name"@en ;
+ rdfs:comment "Name oder kurze Bezeichnung des lieferbezogenen Items, nicht dessen ergänzende Beschreibung."@de, "Name or short designation of the delivery-specific Item, not its additional description."@en ;
+ rdfs:domain conx-del:Item ;
+ rdfs:range [ a rdfs:Datatype ; owl:unionOf ( xsd:string rdf:langString ) ] ;
+ dcterms:source src:row-284 .
+
+conx-del:description a owl:DatatypeProperty ;
+ rdfs:label "Beschreibung"@de, "description"@en ;
+ rdfs:comment "Ergänzende fachliche Beschreibung."@de, "Additional domain description."@en ;
+ rdfs:comment "Die Domain bleibt bewusst offen, damit unterschiedliche Ressourcen fachlich beschrieben werden können. SHACL prüft Textwerte, nicht die Klasse des beschriebenen Knotens."@de, "The domain is intentionally open so that different resources can carry domain descriptions. SHACL validates text values, not the class of the described node."@en ;
+ rdfs:range [ a rdfs:Datatype ; owl:unionOf ( xsd:string rdf:langString ) ] .
+
+conx-del:brandName a owl:DatatypeProperty ;
+ rdfs:label "Markenname"@de, "brand name"@en ;
+ rdfs:comment "Optionale Markenbezeichnung."@de, "Optional brand name."@en ;
+ rdfs:domain conx-del:Item ;
+ rdfs:range [ a rdfs:Datatype ; owl:unionOf ( xsd:string rdf:langString ) ] .
+
+conx-del:modelName a owl:DatatypeProperty ;
+ rdfs:label "Modellname"@de, "model name"@en ;
+ rdfs:comment "Optionale Modellbezeichnung."@de, "Optional model name."@en ;
+ rdfs:domain conx-del:Item ;
+ rdfs:range [ a rdfs:Datatype ; owl:unionOf ( xsd:string rdf:langString ) ] .
+
+conx-del:note a owl:DatatypeProperty ;
+ rdfs:label "Bemerkung"@de, "note"@en ;
+ rdfs:comment "Freitext, auch zur verlustarmen Erfassung noch nicht strukturierter Quellangaben."@de, "Free text, also preserving source information that has not been structured."@en ;
+ rdfs:comment "Die Domain bleibt bewusst offen: Bemerkungen können beispielsweise Dokumente, Kontaktpunkte oder Lieferorte betreffen. SHACL prüft Textwerte, ohne diese Kontexte gleichzusetzen."@de, "The domain is intentionally open: notes may concern documents, contact points or delivery locations, for example. SHACL validates text values without conflating these contexts."@en ;
+ rdfs:range [ a rdfs:Datatype ; owl:unionOf ( xsd:string rdf:langString ) ] ;
+ dcterms:source src:row-5 .
+
+conx-del:standardIdentification a owl:DatatypeProperty ;
+ rdfs:label "Standardidentifikation"@de, "standard identification"@en ;
+ rdfs:comment "Quellangabe des verwendeten Standards; kein Konformitätsnachweis."@de, "Source identification of the applied standard, not evidence of conformance."@en ;
+ rdfs:domain conx-doc:Document ;
+ rdfs:range xsd:string ;
+ dcterms:source src:row-2 .
+
+conx-del:sourceDocumentType a owl:DatatypeProperty ;
+ rdfs:label "Quelldokumenttyp"@de, "source document type"@en ;
+ rdfs:comment "Unveränderte Quellbezeichnung der fachlichen Dokumentart am Core Document. Kein technisches Dateiformat oder MIME-Typ; führt keine Receipt-Klasse ein."@de, "Original source designation of the business document type on a Core Document. Not a file format or MIME type; does not introduce receipt classes."@en ;
+ rdfs:domain conx-doc:Document ;
+ rdfs:range xsd:string ;
+ dcterms:source src:row-3 .
+
+conx-del:issueDate a owl:DatatypeProperty ;
+ rdfs:label "Ausstellungsdatum"@de, "issue date"@en ;
+ rdfs:comment "Belegtes Ausstellungsdatum eines Core Document, insbesondere des Lieferscheins. Kein Liefer-, Wiege- oder Übergabedatum."@de, "Evidenced issue date of a Core Document, particularly the delivery-note document. Not a delivery, weighing or handover date."@en ;
+ rdfs:domain conx-doc:Document ;
+ rdfs:range xsd:date ;
+ dcterms:source src:row-11 .
+
+conx-del:issueTime a owl:DatatypeProperty ;
+ rdfs:label "Ausstellungsuhrzeit"@de, "issue time"@en ;
+ rdfs:comment "Belegte Ausstellungsuhrzeit eines Core Document. Ein fehlendes Datum oder eine fehlende Zeitzone wird nicht ergänzt."@de, "Evidenced issue time of a Core Document. Missing dates or time zones are not invented."@en ;
+ rdfs:domain conx-doc:Document ;
+ rdfs:range xsd:time ;
+ dcterms:source src:row-12 .
+
+conx-del:locationName a owl:DatatypeProperty ;
+ rdfs:label "Standortbezeichnung"@de, "location name"@en ;
+ rdfs:comment "Name eines physischen Standorts, nicht notwendig Name einer Organisation."@de, "Name of a physical location, not necessarily an organization's name."@en ;
+ rdfs:domain conx-del:Location ;
+ rdfs:range [ a rdfs:Datatype ; owl:unionOf ( xsd:string rdf:langString ) ] ;
+ dcterms:source src:row-208 .
+
+conx-del:termsCode a owl:DatatypeProperty ;
+ rdfs:label "Konditionscode"@de, "terms code"@en ;
+ rdfs:comment "Optionaler Quellcode der Lieferbedingungen ohne Interpretation."@de, "Optional source code for delivery conditions, without interpretation."@en ;
+ rdfs:domain conx-del:DeliveryTerms ;
+ rdfs:range xsd:string ;
+ dcterms:source src:row-13 .
+
+conx-del:termsText a owl:DatatypeProperty ;
+ rdfs:label "Lieferbedingungstext"@de, "terms text"@en ;
+ rdfs:comment "Lieferbedingungen als Text."@de, "Delivery conditions as text."@en ;
+ rdfs:domain conx-del:DeliveryTerms ;
+ rdfs:range [ a rdfs:Datatype ; owl:unionOf ( xsd:string rdf:langString ) ] ;
+ dcterms:source src:row-13 .
+
+conx-del:weighingNote a owl:DatatypeProperty ;
+ rdfs:label "Wiegeangabe"@de, "weighing note"@en ;
+ rdfs:comment "Einfache Wiegeangabe im MVP; kann anstelle strukturierter Gewichte vorliegen."@de, "Simple weighing information; may replace structured weight values in the MVP."@en ;
+ rdfs:domain conx-del:Weighing ;
+ rdfs:range [ a rdfs:Datatype ; owl:unionOf ( xsd:string rdf:langString ) ] ;
+ dcterms:source src:row-341 .
+
+conx-del:weighingObject a owl:DatatypeProperty ;
+ rdfs:label "Wiegegegenstand"@de, "weighing object"@en ;
+ rdfs:comment "Beschreibung des tatsächlich gewogenen Gegenstands, ohne daraus einen Akteur abzuleiten."@de, "Description of the actual weighed object without inferring an agent."@en ;
+ rdfs:domain conx-del:Weighing ;
+ rdfs:range [ a rdfs:Datatype ; owl:unionOf ( xsd:string rdf:langString ) ] ;
+ dcterms:source src:row-345 .
+
+conx-del:scaleNumber a owl:DatatypeProperty ;
+ rdfs:label "Waagennummer"@de, "scale number"@en ;
+ rdfs:comment "Bezeichnung der verwendeten Waage, nicht die Kennung der Wiegung."@de, "Identifier of the scale used, not of the weighing record."@en ;
+ rdfs:domain conx-del:Weighing ;
+ rdfs:range xsd:string ;
+ dcterms:source src:row-348 .
+
+conx-del:weighingDate a owl:DatatypeProperty ;
+ rdfs:label "Wiegedatum"@de, "weighing date"@en ;
+ rdfs:comment "Optionales Datum der Wiegung."@de, "Optional weighing date."@en ;
+ rdfs:domain conx-del:Weighing ;
+ rdfs:range xsd:date ;
+ dcterms:source src:row-349 .
+
+conx-del:weighingTime a owl:DatatypeProperty ;
+ rdfs:label "Wiegeuhrzeit"@de, "weighing time"@en ;
+ rdfs:comment "Optionale Uhrzeit der Wiegung, auch ohne Datum."@de, "Optional weighing time, even without a date."@en ;
+ rdfs:domain conx-del:Weighing ;
+ rdfs:range xsd:time ;
+ dcterms:source src:row-350 .
+
+conx-del:determinationMethod a owl:DatatypeProperty ;
+ rdfs:label "Feststellungsmethode"@de, "determination method"@en ;
+ rdfs:comment "Belegte Feststellungsart als Text; keine automatische Ergebnisberechnung."@de, "Evidenced method of determination as text, without result calculation."@en ;
+ rdfs:domain conx-del:Weighing ;
+ rdfs:range [ a rdfs:Datatype ; owl:unionOf ( xsd:string rdf:langString ) ] ;
+ dcterms:source src:row-351 .
+
+conx-del:referenceText a owl:DatatypeProperty ;
+ rdfs:label "Referenztext"@de, "reference text"@en ;
+ rdfs:comment "Freie Referenzangabe, wenn Art oder Ziel noch nicht aufgelöst ist."@de, "Free reference information when its meaning or target remains unresolved."@en ;
+ rdfs:domain conx-del:Reference ;
+ rdfs:range [ a rdfs:Datatype ; owl:unionOf ( xsd:string rdf:langString ) ] ;
+ dcterms:source src:row-14 .
+
+conx-del:referenceKind a owl:DatatypeProperty ;
+ rdfs:label "Referenzart"@de, "reference kind"@en ;
+ rdfs:comment "Optionale Art aus dem Fachkontext, etwa Kostenstelle, Debitor oder externe Referenz."@de, "Optional kind from the domain context, such as cost centre, debtor or external reference."@en ;
+ rdfs:domain conx-del:Reference ;
+ rdfs:range xsd:string .
+
+conx-del:handoverDate a owl:DatatypeProperty ;
+ rdfs:label "Übergabedatum"@de, "handover date"@en ;
+ rdfs:comment "Belegtes Datum eines HandoverEvent. Der Quellpfad beschreibt die Übergabe vom Versender an den Transporteur; er beweist weder beteiligte Akteure noch eine erfolgte Übergabe. Geplante und tatsächliche Angaben werden nicht gleichgesetzt."@de, "Evidenced date of a HandoverEvent. The source path describes handover from shipper to carrier; it proves neither the actors involved nor completed handover. Planned and actual information are not equated."@en ;
+ rdfs:domain conx-del:HandoverEvent ;
+ rdfs:range xsd:date ;
+ dcterms:source src:row-353 .
+
+conx-del:handoverTime a owl:DatatypeProperty ;
+ rdfs:label "Übergabeuhrzeit"@de, "handover time"@en ;
+ rdfs:comment "Belegte Uhrzeit eines HandoverEvent als xsd:time, kein vollständiger Zeitstempel. Die Quellenangabe Versender an Transporteur bleibt Herkunftsinformation; fehlendes Datum und Zeitzone werden nicht ergänzt."@de, "Evidenced time of a HandoverEvent as xsd:time, not a complete timestamp. The source qualifier shipper to carrier remains provenance; missing dates and time zones are not added."@en ;
+ rdfs:domain conx-del:HandoverEvent ;
+ rdfs:range xsd:time ;
+ dcterms:source src:row-354 .
+
+conx-del:handoverStatus a owl:DatatypeProperty ;
+ rdfs:label "Übergabestatus"@de, "handover status"@en ;
+ rdfs:comment "Optionaler Quellstatus, etwa geplant oder erfolgt; keine automatische Statusannahme."@de, "Optional source status, such as planned or completed; no default assumption."@en ;
+ rdfs:domain conx-del:HandoverEvent ;
+ rdfs:range xsd:string .
+
+conx-del:personTitle a owl:DatatypeProperty ;
+ rdfs:label "Personentitel"@de, "person title"@en ;
+ rdfs:comment "Im Lieferscheinkontext überlieferter Personentitel; ergänzt den vorhandenen Person Core."@de, "Person title recorded in the delivery note, extending Person Core."@en ;
+ rdfs:domain conx-person:Person ;
+ rdfs:range [ a rdfs:Datatype ; owl:unionOf ( xsd:string rdf:langString ) ] .
+
+conx-del:personJobTitle a owl:DatatypeProperty ;
+ rdfs:label "Berufsbezeichnung der Person"@de, "person job title"@en ;
+ rdfs:comment "Im Lieferscheinkontext überlieferte Berufsbezeichnung; keine Organisationsrolle."@de, "Recorded job title, not an organizational role."@en ;
+ rdfs:domain conx-person:Person ;
+ rdfs:range [ a rdfs:Datatype ; owl:unionOf ( xsd:string rdf:langString ) ] .
+
+conx-del:timeZoneOffset a owl:DatatypeProperty ;
+ rdfs:label "Zeitzonenversatz"@de, "time zone offset"@en ;
+ rdfs:comment "Unveränderte Quellangabe zum Zeitzonenversatz einer Address aus PostalAddress/TimezoneOffset. Bleibt Text, keine interpretierte IANA-Zeitzone, automatische Zeitumrechnung oder Ableitung einer Ereigniszeitzone."@de, "Unchanged source text for an Address time zone offset from PostalAddress/TimezoneOffset. Not an interpreted IANA time zone, automatic time conversion or derivation of an event time zone."@en ;
+ rdfs:domain conx-addr:Address ;
+ rdfs:range xsd:string .
+
+conx-del:hasSellerParticipation a owl:ObjectProperty ;
+ rdfs:label "hat Beteiligung als Verkäufer"@de, "has seller participation"@en ;
+ rdfs:comment "Verknüpft eine Lieferung (Delivery) mit einer Participation in der Rolle SellerRole, nicht unmittelbar mit dem Akteur. Akteur, Rolle, Kontakte und Referenzen bleiben Angaben an Instanzen. SHACL prüft die Rolle und den identischen Rückverweis context."@de ;
+ rdfs:comment "Links a Delivery to a Participation with SellerRole, not directly to the agent. Agent, role, contacts and references remain statements about instances. SHACL checks the role and matching context back-reference."@en ;
+ rdfs:subPropertyOf conx-part:hasParticipation ;
+ rdfs:domain conx-del:Delivery ;
+ rdfs:range conx-part:Participation ;
+ dcterms:source src:row-63 .
+
+conx-del:hasShipperParticipation a owl:ObjectProperty ;
+ rdfs:label "hat Beteiligung als Versender"@de, "has shipper participation"@en ;
+ rdfs:comment "Verknüpft eine Lieferung (Delivery) mit einer Participation in der Rolle ShipperRole, nicht unmittelbar mit dem Akteur. Akteur, Rolle, Kontakte und Referenzen bleiben Angaben an Instanzen. SHACL prüft die Rolle und den identischen Rückverweis context."@de ;
+ rdfs:comment "Links a Delivery to a Participation with ShipperRole, not directly to the agent. Agent, role, contacts and references remain statements about instances. SHACL checks the role and matching context back-reference."@en ;
+ rdfs:subPropertyOf conx-part:hasParticipation ;
+ rdfs:domain conx-del:Delivery ;
+ rdfs:range conx-part:Participation ;
+ dcterms:source src:row-99 .
+
+conx-del:hasClientParticipation a owl:ObjectProperty ;
+ rdfs:label "hat Beteiligung als Auftraggeber"@de, "has client participation"@en ;
+ rdfs:comment "Verknüpft eine Lieferung (Delivery) mit einer Participation in der CommissioningPartyRole des allgemeinen Participation-Rollenvokabulars, nicht unmittelbar mit dem Akteur. Client bezeichnet hier den Auftraggeber, nicht allgemein einen Kunden. Auftraggeber und Käufer werden nicht gleichgesetzt. SHACL prüft die Rolle und den identischen Rückverweis hasContext; die Verbindung ist optional und wiederholbar."@de ;
+ rdfs:comment "Links a Delivery to a Participation with CommissioningPartyRole from the general participation-role vocabulary, not directly to the agent. Client here means the commissioning party, not any customer. Client and buyer are not equated. SHACL checks the role and matching hasContext back-reference; the link is optional and repeatable."@en ;
+ rdfs:subPropertyOf conx-part:hasParticipation ;
+ rdfs:domain conx-del:Delivery ;
+ rdfs:range conx-part:Participation ;
+ dcterms:references part-role:CommissioningPartyRole .
+
+conx-del:hasBuyerParticipation a owl:ObjectProperty ;
+ rdfs:label "hat Beteiligung als Käufer"@de, "has buyer participation"@en ;
+ rdfs:comment "Verknüpft eine Lieferung (Delivery) mit einer Participation in der Rolle BuyerRole, nicht unmittelbar mit dem Akteur. Akteur, Rolle, Kontakte und Referenzen bleiben Angaben an Instanzen. SHACL prüft die Rolle und den identischen Rückverweis context."@de ;
+ rdfs:comment "Links a Delivery to a Participation with BuyerRole, not directly to the agent. Agent, role, contacts and references remain statements about instances. SHACL checks the role and matching context back-reference."@en ;
+ rdfs:subPropertyOf conx-part:hasParticipation ;
+ rdfs:domain conx-del:Delivery ;
+ rdfs:range conx-part:Participation ;
+ dcterms:source src:row-135 .
+
+conx-del:hasReceiverParticipation a owl:ObjectProperty ;
+ rdfs:label "hat Beteiligung als Empfänger"@de, "has receiver participation"@en ;
+ rdfs:comment "Verknüpft eine Lieferung (Delivery) mit einer Participation in der Rolle ReceiverRole, nicht unmittelbar mit dem Akteur. Akteur, Rolle, Kontakte und Referenzen bleiben Angaben an Instanzen. SHACL prüft die Rolle und den identischen Rückverweis context."@de ;
+ rdfs:comment "Links a Delivery to a Participation with ReceiverRole, not directly to the agent. Agent, role, contacts and references remain statements about instances. SHACL checks the role and matching context back-reference."@en ;
+ rdfs:subPropertyOf conx-part:hasParticipation ;
+ rdfs:domain conx-del:Delivery ;
+ rdfs:range conx-part:Participation ;
+ dcterms:source src:row-170 .
+
+conx-del:hasIssuerParticipation a owl:ObjectProperty ;
+ rdfs:label "hat Beteiligung als Erstellerpartei"@de, "has issuer participation"@en ;
+ rdfs:comment "Verknüpft ein Core Document mit einer Participation in der Rolle IssuerRole, nicht unmittelbar mit dem Akteur. Akteur, Rolle, Kontakte und Referenzen bleiben Angaben an Instanzen. SHACL prüft die Rolle und den identischen Rückverweis context."@de ;
+ rdfs:comment "Links a Core Document to a Participation with IssuerRole, not directly to the agent. Agent, role, contacts and references remain statements about instances. SHACL checks the role and matching context back-reference."@en ;
+ rdfs:subPropertyOf conx-part:hasParticipation ;
+ rdfs:domain conx-doc:Document ;
+ rdfs:range conx-part:Participation ;
+ dcterms:source src:row-391 .
+
+conx-del:hasManufacturerParticipation a owl:ObjectProperty ;
+ rdfs:label "hat Beteiligung als Hersteller"@de, "has manufacturer participation"@en ;
+ rdfs:comment "Verknüpft ein Item mit einer Participation in der Rolle ManufacturerRole, nicht unmittelbar mit dem Akteur. Akteur, Rolle, Kontakte und Referenzen bleiben Angaben an Instanzen. SHACL prüft die Rolle und den identischen Rückverweis context."@de ;
+ rdfs:comment "Links an Item to a Participation with ManufacturerRole, not directly to the agent. Agent, role, contacts and references remain statements about instances. SHACL checks the role and matching context back-reference."@en ;
+ rdfs:subPropertyOf conx-part:hasParticipation ;
+ rdfs:domain conx-del:Item ;
+ rdfs:range conx-part:Participation ;
+ dcterms:source src:row-355 .
+
+conx-del:hasCarrierParticipation a owl:ObjectProperty ;
+ rdfs:label "hat Beteiligung als Transporteur"@de, "has carrier participation"@en ;
+ rdfs:comment "Verknüpft ein Shipment, Consignment oder eine TransportStage mit einer Participation in der Rolle CarrierRole, nicht unmittelbar mit dem Akteur. Akteur, Rolle, Kontakte und Referenzen bleiben Angaben an Instanzen. SHACL prüft die Rolle und den identischen Rückverweis context."@de ;
+ rdfs:comment "Links a Shipment, Consignment or TransportStage to a Participation with CarrierRole, not directly to the agent. Agent, role, contacts and references remain statements about instances. SHACL checks the role and matching context back-reference."@en ;
+ rdfs:subPropertyOf conx-part:hasParticipation ;
+ rdfs:domain [ a owl:Class ; owl:unionOf ( conx-del:Shipment conx-del:Consignment conx-del:TransportStage ) ] ;
+ rdfs:range conx-part:Participation ;
+ dcterms:source src:row-19, src:row-244 .
+
+conx-del:hasPickupPartyParticipation a owl:ObjectProperty ;
+ rdfs:label "hat Beteiligung als Abholer"@de, "has pickup party participation"@en ;
+ rdfs:comment "Verknüpft ein Shipment, Consignment oder eine TransportStage mit einer Participation in der Rolle PickupPartyRole, nicht unmittelbar mit dem Akteur. Akteur, Rolle, Kontakte und Referenzen bleiben Angaben an Instanzen. SHACL prüft die Rolle und den identischen Rückverweis context."@de ;
+ rdfs:comment "Links a Shipment, Consignment or TransportStage to a Participation with PickupPartyRole, not directly to the agent. Agent, role, contacts and references remain statements about instances. SHACL checks the role and matching context back-reference."@en ;
+ rdfs:subPropertyOf conx-part:hasParticipation ;
+ rdfs:domain [ a owl:Class ; owl:unionOf ( conx-del:Shipment conx-del:Consignment conx-del:TransportStage ) ] ;
+ rdfs:range conx-part:Participation ;
+ dcterms:source src:row-23, src:row-247 .
+
+
+
+conx-del:hasDeliveryId a owl:ObjectProperty ;
+ rdfs:label "hat Lieferungs-ID"@de, "has delivery ID"@en ;
+ rdfs:comment "Verknüpft eine Delivery mit einem adms:Identifier für ihre technische oder systemübergreifende Lieferungs-ID. Der Kennungswert steht am Identifier, nicht als Literal dieser Beziehung; Liefernummer und Belegnummer bleiben getrennt."@de, "Links a Delivery to an adms:Identifier for its technical or cross-system delivery ID. The identifier value is carried by that node, not as a literal of this relation; business delivery and document numbers remain distinct."@en ;
+ rdfs:domain conx-del:Delivery ; rdfs:range adms:Identifier ; rdfs:subPropertyOf adms:identifier .
+
+conx-del:hasDeliveryNumber a owl:ObjectProperty ;
+ rdfs:label "hat Liefernummer"@de, "has delivery number"@en ;
+ rdfs:comment "Verknüpft eine Delivery mit einem adms:Identifier für ihre fachliche Liefernummer. Der Nummernwert steht am Identifier; eine Lieferscheinnummer wird nicht automatisch zur Liefernummer."@de, "Links a Delivery to an adms:Identifier for its business delivery number. The number value is carried by the identifier; a delivery-note document number is not automatically a delivery number."@en ;
+ rdfs:domain conx-del:Delivery ; rdfs:range adms:Identifier ; rdfs:subPropertyOf adms:identifier .
+
+conx-del:travelTime a owl:DatatypeProperty ;
+ rdfs:label "Fahrzeit"@de, "travel time"@en ;
+ rdfs:comment "Fahrzeit einer TransportStage als optionale Textangabe, beispielsweise ca. 45 min. Kein strukturierter Dauerwert und nicht automatisch die gesamte Transportdauer einschließlich Wartezeiten. Einheiten sowie Plan- oder Istbezug bleiben im Text; SHACL prüft höchstens einen nicht leeren xsd:string."@de,
+ "Travel time of a TransportStage as optional text, for example approx. 45 min. Not a structured duration or automatically the total transport duration including waiting. Units and planned or actual qualifiers remain in the text; SHACL checks at most one non-empty xsd:string."@en ;
+ rdfs:domain conx-del:TransportStage ; rdfs:range xsd:string .
+
+conx-del:distance a owl:DatatypeProperty ;
+ rdfs:label "Distanz"@de, "distance"@en ;
+ rdfs:comment "Distanz einer TransportStage als optionale Textangabe, beispielsweise 32 km. Kein QuantitativeValue und keine automatische Berechnung oder Einheitenumrechnung. Einheit sowie Plan- oder Istbezug bleiben im Text; SHACL prüft höchstens einen nicht leeren xsd:string."@de,
+ "Distance of a TransportStage as optional text, for example 32 km. Not a QuantitativeValue; no automatic calculation or unit conversion. The unit and planned or actual qualifiers remain in the text; SHACL checks at most one non-empty xsd:string."@en ;
+ rdfs:domain conx-del:TransportStage ; rdfs:range xsd:string .
+
+conx-del:transportCycle a owl:DatatypeProperty ;
+ rdfs:label "Umlauf"@de, "transport cycle"@en ;
+ rdfs:comment "Umlaufangabe einer TransportStage als optionaler Text, beispielsweise Umlauf 003. Bewahrt eine Bezeichnung oder Beschreibung, ohne daraus eine Zählung, eigene Tour, Rückfahrt oder Gruppierung mehrerer Stufen abzuleiten. SHACL prüft höchstens einen nicht leeren xsd:string."@de,
+ "Transport cycle information for a TransportStage as optional text, for example cycle 003. Preserves a designation or description without deriving a count, separate tour, return journey or grouping of stages. SHACL checks at most one non-empty xsd:string."@en ;
+ rdfs:domain conx-del:TransportStage ; rdfs:range xsd:string .
+
+conx-del:route a owl:DatatypeProperty ;
+ rdfs:label "Route"@de, "route"@en ;
+ rdfs:comment "Route einer TransportStage als optionale Textbeschreibung, beispielsweise Werk - Baustelle über B1. Keine strukturierte Route, Geometrie oder geordnete Folge von Standortinstanzen. SHACL prüft höchstens einen nicht leeren xsd:string."@de,
+ "Route of a TransportStage as an optional text description, for example plant - site via B1. Not a structured route, geometry or ordered sequence of location instances. SHACL checks at most one non-empty xsd:string."@en ;
+ rdfs:domain conx-del:TransportStage ; rdfs:range xsd:string .
+
+conx-del:transportStatus a owl:DatatypeProperty ;
+ rdfs:label "Transportstatus"@de, "transport status"@en ;
+ rdfs:comment "Aktueller Transportstatus einer TransportStage als optionaler freier Text, beispielsweise geplant, unterwegs oder abgeschlossen. Keine feste Werteliste, Statusmaschine oder Statushistorie. Getrennt vom deliveryStatus der Lieferung; es wird weder ein Lieferstatus noch ein Lieferdatum abgeleitet. SHACL prüft höchstens einen nicht leeren xsd:string."@de,
+ "Current transport status of a TransportStage as optional free text, for example planned, in transit or completed. No fixed value list, state machine or status history. Distinct from the delivery's deliveryStatus; neither a delivery status nor a delivery date is inferred. SHACL checks at most one non-empty xsd:string."@en ;
+ rdfs:domain conx-del:TransportStage ; rdfs:range xsd:string .
+
+conx-del:transportMeansType a owl:DatatypeProperty ;
+ rdfs:label "Transportmittelart"@de, "transport means type"@en ;
+ rdfs:comment "Art eines TransportMeans als optionaler freier Text, beispielsweise LKW, Anhänger, Schiff oder Bahn. Die Angabe gehört zum konkreten Transportmittel, nicht zur TransportStage oder Fahrerbeteiligung. Keine feste Werteliste, zusätzliche Fahrzeugklasse oder automatische Ableitung einer Lieferart oder eines Transportmodus. SHACL prüft höchstens einen nicht leeren xsd:string."@de,
+ "Type of a TransportMeans as optional free text, for example LKW (truck), Anhänger (trailer), Schiff (ship) or Bahn (rail). The value belongs to the individual means, not its TransportStage or driver participation. No fixed value list, additional vehicle class or automatic inference of a delivery type or transport mode. SHACL checks at most one non-empty xsd:string."@en ;
+ rdfs:domain conx-del:TransportMeans ; rdfs:range xsd:string .
+
+conx-del:deliveryType a owl:DatatypeProperty ;
+ rdfs:label "Lieferart"@de, "delivery type"@en ;
+ rdfs:comment "Lieferart als freier Text ohne kontrolliertes Vokabular."@de, "Delivery type as free text without a controlled vocabulary."@en ;
+ rdfs:domain conx-del:Delivery ; rdfs:range xsd:string .
+
+conx-del:deliveryStatus a owl:DatatypeProperty ;
+ rdfs:label "Lieferstatus"@de, "delivery status"@en ;
+ rdfs:comment "Aktueller Lieferstatus als freier Text; begründet weder Statushistorie noch ein Lieferdatum."@de, "Current status as free text; implies neither status history nor an actual delivery date."@en ;
+ rdfs:domain conx-del:Delivery ; rdfs:range xsd:string .
+
+conx-del:deliveryDate a owl:DatatypeProperty ;
+ rdfs:label "Lieferdatum"@de, "delivery date"@en ;
+ rdfs:comment "Tatsächliches Lieferdatum; kein Ausstellungsdatum, Warenausgang oder geplanter Termin."@de, "Actual delivery date, not document issue date, goods issue date or planned date."@en ;
+ rdfs:domain conx-del:Delivery ; rdfs:range xsd:date .
+
+conx-del:deliveryWindowStart a owl:DatatypeProperty ;
+ rdfs:label "Beginn Lieferzeitfenster"@de, "delivery window start"@en ;
+ rdfs:comment "Beginn des vereinbarten oder geplanten Lieferzeitfensters; gemeinsam mit deliveryWindowEnd angeben."@de, "Start of the agreed or planned delivery window; supply together with deliveryWindowEnd."@en ;
+ rdfs:domain conx-del:Delivery ; rdfs:range xsd:dateTime .
+
+conx-del:deliveryWindowEnd a owl:DatatypeProperty ;
+ rdfs:label "Ende Lieferzeitfenster"@de, "delivery window end"@en ;
+ rdfs:comment "Ende des vereinbarten oder geplanten Lieferzeitfensters, nicht vor dessen Beginn."@de, "End of the agreed or planned delivery window, not earlier than its start."@en ;
+ rdfs:domain conx-del:Delivery ; rdfs:range xsd:dateTime .
+
+conx-del:transportsItem a owl:ObjectProperty ;
+ rdfs:label "transportiert Artikel"@de, "transports item"@en ;
+ rdfs:comment "Verknüpft ein Shipment mit einem von ihm transportierten Item derselben Delivery. Getrennte Teilmengen benötigen getrennte Items; die Relation trägt keine Teilmenge."@de,
+ "Links a Shipment to an Item it transports from the same Delivery. Separate quantities need separate items; this relation carries no partial quantity."@en ;
+ rdfs:domain conx-del:Shipment ; rdfs:range conx-del:Item .
+
+conx-del:hasSupplierParticipation a owl:ObjectProperty ;
+ rdfs:label "hat Beteiligung als Lieferant"@de, "has supplier participation"@en ;
+ rdfs:comment "Verknüpft die Lieferung mit einer Beteiligung in der bestehenden SupplierRole. Lieferant wird nicht mit Verkäufer oder Versender gleichgesetzt; Rolle und identischer context werden durch SHACL geprüft."@de, "Links a delivery to a participation with the existing SupplierRole. Supplier is not equated with seller or shipper; SHACL checks the role and matching context."@en ;
+ rdfs:subPropertyOf conx-part:hasParticipation ;
+ rdfs:domain conx-del:Delivery ;
+ rdfs:range conx-part:Participation ;
+ dcterms:source <https://example.org/delivery-note/1630516/source> .

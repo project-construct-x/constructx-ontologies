@@ -12,6 +12,7 @@ dependencies:
     - modules/core/organization
     - modules/core/identifier
     - modules/core/person
+    - modules/domain/delivery
     used_terms:
     - adms:Identifier
     - adms:identifier
@@ -24,6 +25,7 @@ dependencies:
     status: referenced-not-imported
     used_by:
     - modules/core/document
+    - modules/domain/delivery
     used_terms:
     - dcat:Distribution
     - dcat:distribution
@@ -45,6 +47,7 @@ dependencies:
     - modules/core/participation
     - modules/core/person
     - modules/core/vso
+    - modules/domain/delivery
     used_terms:
     - dcterms:BibliographicResource
     - dcterms:title
@@ -93,6 +96,7 @@ dependencies:
     used_by:
     - modules/core/status
     - modules/core/vso
+    - modules/domain/delivery
     used_terms:
     - qudt:Unit
     - qudt:hasUnit
@@ -111,6 +115,7 @@ dependencies:
     - modules/core/agent
     - modules/core/participation
     - modules/core/person
+    - modules/domain/delivery
     used_terms:
     - schema:value
     - schema:ContactPoint
@@ -153,6 +158,7 @@ dependencies:
     - datasets/reference/vocabularies/address-roles
     - datasets/reference/vocabularies/gender
     - datasets/reference/vocabularies/human-sex
+    - modules/domain/delivery
     used_terms:
     - skos:Concept
     - skos:ConceptScheme
@@ -219,19 +225,21 @@ dependencies:
     version_iri: https://w3id.org/constructx/agent/0.1.1
     namespace: https://w3id.org/constructx/agent#
     tested_version: 0.1.1
-    status: referenced-not-imported
+    status: imported
     resolution: modules/core/agent/module.yaml
     used_by:
     - modules/core/status
+    - modules/domain/delivery
   conx_vso:
     ontology_iri: https://w3id.org/constructx/vso
     version_iri: https://w3id.org/constructx/vso/0.1.1
     namespace: https://w3id.org/constructx/vso#
     tested_version: 0.1.1
-    status: referenced-not-imported
+    status: imported
     resolution: modules/core/vso/module.yaml
     used_by:
     - modules/core/status
+    - modules/domain/delivery
   conx_status:
     ontology_iri: https://w3id.org/constructx/status
     version_iri: https://w3id.org/constructx/status/0.1.2
@@ -308,7 +316,6 @@ dependencies:
     - modules/core/person
     used_terms:
     - person:Person
-
   conx_participation:
     ontology_iri: https://w3id.org/constructx/participation
     version_iri: https://w3id.org/constructx/participation/0.3.1
@@ -317,15 +324,15 @@ dependencies:
     status: imported
     resolution: modules/core/participation/module.yaml
     used_terms:
-      - conx-part:Participation
-      - conx-part:Role
-      - conx-part:hasParticipant
-      - conx-part:hasRole
-      - conx-part:hasContext
-      - conx-part:hasParticipation
+    - conx-part:Participation
+    - conx-part:Role
+    - conx-part:hasParticipant
+    - conx-part:hasRole
+    - conx-part:hasContext
+    - conx-part:hasParticipation
     used_by:
-      - modules/core/contract
-
+    - modules/core/contract
+    - modules/domain/delivery
   contract-participation-core-shapes:
     shape_graph_iri: https://w3id.org/constructx/shapes/participation/core
     version_iri: https://w3id.org/constructx/shapes/participation/core/0.3.1
@@ -334,8 +341,7 @@ dependencies:
     status: shape-imported
     resolution: modules/core/participation/shapes/conx-part-core.shacl.ttl
     used_by:
-      - modules/core/contract
-
+    - modules/core/contract
   participation-role:
     vocabulary_iri: https://w3id.org/constructx/vocab/participation-role
     version_iri: https://w3id.org/constructx/vocab/participation-role/0.3.0
@@ -344,13 +350,13 @@ dependencies:
     status: referenced-not-imported
     resolution: datasets/reference/vocabularies/participation-role/dataset.yaml
     used_terms:
-      - part-role:CommissioningPartyRole
-      - part-role:ContractorRole
-      - part-role:SupplierRole
+    - part-role:CommissioningPartyRole
+    - part-role:ContractorRole
+    - part-role:SupplierRole
     used_by:
-      - modules/core/contract
-      - modules/core/participation
-
+    - modules/core/contract
+    - modules/core/participation
+    - modules/domain/delivery
   contract-type:
     vocabulary_iri: https://w3id.org/constructx/vocab/contract-type
     version_iri: https://w3id.org/constructx/vocab/contract-type/0.2.0
@@ -359,4 +365,76 @@ dependencies:
     status: referenced-not-imported
     resolution: datasets/reference/vocabularies/contract-type/dataset.yaml
     used_by:
-      - modules/core/contract
+    - modules/core/contract
+  conx_person:
+    ontology_iri: https://w3id.org/constructx/person
+    version_iri: https://w3id.org/constructx/person/0.2.1
+    namespace: https://w3id.org/constructx/person#
+    tested_version: 0.2.1
+    status: imported
+    resolution: modules/core/person/module.yaml
+    used_by:
+    - modules/domain/delivery
+  conx_organization:
+    ontology_iri: https://w3id.org/constructx/organization
+    version_iri: https://w3id.org/constructx/organization/0.2.1
+    namespace: https://w3id.org/constructx/organization#
+    tested_version: 0.2.1
+    status: imported
+    resolution: modules/core/organization/module.yaml
+    used_by:
+    - modules/domain/delivery
+  conx_contact:
+    ontology_iri: https://w3id.org/constructx/contact
+    version_iri: https://w3id.org/constructx/contact/0.3.1
+    namespace: https://w3id.org/constructx/contact#
+    tested_version: 0.3.1
+    status: imported
+    resolution: modules/core/contact/module.yaml
+    used_by:
+    - modules/domain/delivery
+  conx_address:
+    ontology_iri: https://w3id.org/constructx/address
+    version_iri: https://w3id.org/constructx/address/0.3.1
+    namespace: https://w3id.org/constructx/address#
+    tested_version: 0.3.1
+    status: imported
+    resolution: modules/core/address/module.yaml
+    used_by:
+    - modules/domain/delivery
+  conx_document:
+    ontology_iri: https://w3id.org/constructx/document
+    version_iri: https://w3id.org/constructx/document/0.2.1
+    namespace: https://w3id.org/constructx/document#
+    tested_version: 0.2.1
+    status: imported
+    resolution: modules/core/document/module.yaml
+    used_by:
+    - modules/domain/delivery
+  conx_identifier:
+    ontology_iri: https://w3id.org/constructx/identifier
+    version_iri: https://w3id.org/constructx/identifier/0.1.1
+    namespace: https://w3id.org/constructx/identifier#
+    tested_version: 0.1.1
+    status: imported
+    resolution: modules/core/identifier/module.yaml
+    used_by:
+    - modules/domain/delivery
+  delivery-role:
+    vocabulary_iri: https://www.construct-x.org/vocab/delivery-role
+    version_iri: https://www.construct-x.org/vocab/delivery-role/0.1.0
+    namespace: https://www.construct-x.org/vocab/delivery-role#
+    tested_version: 0.1.0
+    status: referenced-not-imported
+    resolution: datasets/reference/vocabularies/delivery-role/dataset.yaml
+    used_by:
+    - modules/domain/delivery
+  delivery-feature:
+    vocabulary_iri: https://www.construct-x.org/vocab/delivery-feature
+    version_iri: https://www.construct-x.org/vocab/delivery-feature/0.1.0
+    namespace: https://www.construct-x.org/vocab/delivery-feature#
+    tested_version: 0.1.0
+    status: referenced-not-imported
+    resolution: datasets/reference/vocabularies/delivery-feature/dataset.yaml
+    used_by:
+    - modules/domain/delivery

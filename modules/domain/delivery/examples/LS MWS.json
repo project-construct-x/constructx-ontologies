@@ -1,0 +1,85 @@
+{
+"lieferauftrag": {
+"ausfuehrung": "Original",
+"lieferscheinnummer": "L61AA0045582",
+"warenausgang": "2026-08-11",
+"versandart": "Ab Werk / LKW Sattel"
+},
+"lieferant": {
+"name": "Makadamwerk Schwaben GmbH & Co. KG",
+"werk": "AMW Bitzfeld",
+"werkskennzeichen": "L61A",
+"adresse": {
+"strasse": "Weißlensburger Straße 35",
+"plz": "74626",
+"ort": "Bretzfeld-Bitzfeld"
+},
+"kontakt": {
+"telefon": "+49 7946 2369",
+"fax": "+49 7946 95606",
+"email": "vertrieb@mw-schwaben.de"
+}
+},
+"kunde": {
+"kundennummer": "1310000000",
+"name": "EUROVIA Bau GmbH",
+"organisationseinheit": "ZS Stuttgart",
+"adresse": {
+"strasse": "Benzstraße 4",
+"plz": "71272",
+"ort": "Renningen"
+}
+},
+"lieferort": {
+"spediteurnummer": "1310000000",
+"empfangsortnummer": "1320000000",
+"baustelle": "K197.2048 Fein, Heilbronn L1100 San.",
+"adresse": {
+"plz": "74081",
+"ort": "Heilbronn"
+}
+},
+"material": {
+"artikelnummer": "13C15631306",
+"bezeichnung": "AC 32 T S 30/45 RA",
+"zusatzangabe": "2.088,480 t",
+"ep_nummer": "283-15631306-24",
+"gueltig_bis": "2029-02-25",
+"norm": "DIN EN 13108-1:2006",
+"herstellerwerk_ce": "MWS Bitzfeld"
+},
+"transport": {
+"fahrzeugkennzeichen": "PF / PF R 1035"
+},
+"verwiegung": {
+"brutto": {
+"gewicht": 43.980,
+"einheit": "t",
+"datum": "2026-08-11",
+"uhrzeit": "16:23:02",
+"waage": "Waage 1",
+"belegnummer": "1061"
+},
+"tara": {
+"gewicht": 16.520,
+"einheit": "t",
+"datum": "2026-08-11",
+"uhrzeit": "15:42:24",
+"waage": "Waage 1",
+"belegnummer": "1056"
+},
+"netto": {
+"gewicht": 27.460,
+"einheit": "t"
+}
+},
+"mengenfluss": {
+"liefermenge": 27.460,
+"einheit": "t"
+},
+"bestaetigung": {
+"waeger": "MKR",
+"fahrerunterschrift": false,
+"empfaengerunterschrift": false
+}
+}

@@ -1,0 +1,384 @@
+# Migrated to Delivery 0.9.0. Source note remains a separate Core Document.
+# No actual delivery date or delivery number is inferred from document metadata.
+# Alle Instanzen sind benannt. Verwendete Vokabularwerte stehen am Dateiende.
+# Beispielbezogene Zusatzmerkmale sind lokale VSO-Definitionen, keine neuen T-Box-Begriffe.
+# Keine sourceLineNumber: Die Quelle enthaelt einen Artikel, aber keine Positionsnummer.
+# transport.lieferart steht direkt als deliveryType an Delivery; "Zug" wird nicht als Bahn interpretiert.
+# Lieferant, Kunde und Organisationseinheit;
+# Annahme wie im bestehenden Beispiel: Kunde bezeichnet die Kaeuferseite, nicht den Transporteur.
+# Eine Sendung und eine Etappe reichen aus; die Quelle verlangt keine Teilsendungen.
+# Der Telefonkontakt wurde anhand der Entladeanweisung sichergestellt; sein Besitzer ist nicht bekannt.
+# Lokale Merkmalsdefinitionen: exakte Quellbezeichnungen, keine neuen gemeinsamen Vokabularwerte.
+# Self-contained excerpts of ALL reused vocabulary individuals (types + labels).
+# Shared IRIs retain their existing meaning; the original files remain authoritative.
+# Nullwerte in den Eingabedaten (Anhängerkennzeichen, Wartezeit, Kundenzustimmung) haben keinen RDF-Wert.
+
+@prefix addr: <https://w3id.org/constructx/address#> .
+@prefix address-role: <https://w3id.org/constructx/vocab/address-role#> .
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix channel: <https://w3id.org/constructx/vocab/contact-channel#> .
+@prefix contact: <https://w3id.org/constructx/contact#> .
+@prefix del: <https://w3id.org/constructx/delivery#> .
+@prefix doc: <https://w3id.org/constructx/document#> .
+@prefix document-type: <https://w3id.org/constructx/vocab/document-type#> .
+@prefix ef: <https://example.org/delivery-note/1630516/feature/> .
+@prefix ex: <https://example.org/delivery-note/1630516/> .
+@prefix org1: <https://w3id.org/constructx/organization#> .
+@prefix part: <https://w3id.org/constructx/participation#> .
+@prefix part-role: <https://w3id.org/constructx/vocab/participation-role#> .
+@prefix person: <https://w3id.org/constructx/person#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix role: <https://www.construct-x.org/vocab/delivery-role#> .
+@prefix schema: <https://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix vso: <https://w3id.org/constructx/vso#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Start at the delivery; document identity and shipment remain separate.
+ex:delivery a del:Delivery ;
+    del:deliveryType "Zug" ;
+    del:hasBuyerParticipation ex:buyer ;
+    del:hasItem ex:item ;
+    del:hasShipment ex:shipment ;
+    del:hasSupplierParticipation ex:supplier ;
+    doc:hasDocumentReference ex:delivery-document-reference .
+
+ex:item a del:Item ;
+    adms:identifier ex:item-id ;
+    del:hasDeliveredQuantity ex:delivered-quantity ;
+    del:hasWeighing ex:weighing ;
+    del:itemName "Sand-Splitt-RC-KG STS FSS RC1 0-45" ;
+    vso:hasProperty ex:material-group .
+
+ex:shipment a del:Shipment ;
+    del:hasCarrierParticipation ex:carrier ;
+    del:hasDeliveryLocation ex:site ;
+    del:hasLocation ex:plant ;
+    del:hasTransportStage ex:stage ;
+    del:transportsItem ex:item ;
+    vso:hasProperty ex:material-flow .
+
+ex:stage a del:TransportStage ;
+    del:hasTransportMeans ex:vehicle .
+
+ex:branch a org1:OrganizationalUnit ;
+    org1:name "NL Stuttgart" ;
+    org1:unitOf ex:eurovia .
+
+ex:branch-reference a del:Reference ;
+    del:referenceKind "Niederlassung" ;
+    del:hasReferenceTarget ex:branch .
+
+ex:business-unit a org1:OrganizationalUnit ;
+    org1:name "Kies- und Steinwerke" ;
+    org1:unitOf ex:baresel .
+
+ex:business-unit-reference a del:Reference ;
+    del:referenceKind "Geschäftsbereich" ;
+    del:hasReferenceTarget ex:business-unit .
+
+ex:buyer a part:Participation ;
+    addr:hasLocationAssignment ex:buyer-address-assignment ;
+    del:hasAccountingReference ex:customer-reference ;
+    del:hasReference ex:branch-reference ;
+    part:hasContext ex:delivery ;
+    part:hasParticipant ex:eurovia ;
+    part:hasRole role:BuyerRole .
+
+ex:buyer-address a addr:Address ;
+    addr:houseNumber "4" ;
+    addr:localityName "Renningen" ;
+    addr:postalCode "71272" ;
+    addr:streetName "Benzstraße" .
+
+ex:buyer-address-assignment a addr:LocationAssignment ;
+    addr:hasLocationRole address-role:PostalAddressRole ;
+    addr:hasAssignedAddress ex:buyer-address .
+
+ex:carrier a part:Participation ;
+    del:hasAccountingReference ex:carrier-reference ;
+    part:hasContext ex:shipment ;
+    part:hasParticipant ex:baisch ;
+    part:hasRole role:CarrierRole .
+
+ex:carrier-id a adms:Identifier ;
+    skos:notation "502020" .
+
+ex:carrier-reference a del:AccountingReference ;
+    adms:identifier ex:carrier-id ;
+    del:referenceKind "Speditionsnummer" ;
+    del:hasReferenceTarget ex:baisch .
+
+ex:customer-id a adms:Identifier ;
+    skos:notation "100064" .
+
+ex:customer-reference a del:AccountingReference ;
+    adms:identifier ex:customer-id ;
+    del:referenceKind "Kundennummer" ;
+    del:hasReferenceTarget ex:eurovia .
+
+ex:delivered-quantity a schema:QuantitativeValue ;
+    qudt:hasUnit unit:TONNE ;
+    schema:value 28.08 .
+
+ex:delivery-document-reference a doc:DocumentReference ;
+    doc:referencesDocument ex:note .
+
+ex:driver-name-readable a vso:AssignedProperty ;
+    vso:hasPropertyReference ef:driver-name-readable ;
+    vso:hasPropertyState ex:driver-name-readable-value .
+
+ex:driver-name-readable-value a vso:PropertyState ;
+    schema:value false .
+
+ex:driver-signature a vso:AssignedProperty ;
+    vso:hasPropertyReference ef:driver-signature ;
+    vso:hasPropertyState ex:driver-signature-value .
+
+ex:driver-signature-value a vso:PropertyState ;
+    schema:value true .
+
+ef:driver-name-readable a skos:Concept ;
+    skos:inScheme ef:scheme ;
+    skos:prefLabel "Name Abholer/Fahrer lesbar laut Quelle"@de .
+
+ef:driver-signature a skos:Concept ;
+    skos:inScheme ef:scheme ;
+    skos:prefLabel "Unterschrift Abholer/Fahrer vorhanden laut Quelle"@de .
+
+ef:material-flow a skos:Concept ;
+    skos:inScheme ef:scheme ;
+    skos:prefLabel "Stoffstromrichtung"@de .
+
+ef:material-group a skos:Concept ;
+    skos:inScheme ef:scheme ;
+    skos:prefLabel "Materialgruppe"@de .
+
+ef:recipient-name-readable a skos:Concept ;
+    skos:inScheme ef:scheme ;
+    skos:prefLabel "Name Empfänger lesbar laut Quelle"@de .
+
+ef:recipient-signature a skos:Concept ;
+    skos:inScheme ef:scheme ;
+    skos:prefLabel "Unterschrift Empfänger vorhanden laut Quelle"@de .
+
+ef:weigher a skos:Concept ;
+    skos:inScheme ef:scheme ;
+    skos:prefLabel "Wäger"@de .
+
+ef:weigher-signature a skos:Concept ;
+    skos:inScheme ef:scheme ;
+    skos:prefLabel "Unterschrift Wäger vorhanden laut Quelle"@de .
+
+ex:gross-weight a schema:QuantitativeValue ;
+    qudt:hasUnit unit:TONNE ;
+    schema:value 41.58 .
+
+ex:item-id a adms:Identifier ;
+    skos:notation "76027" .
+
+ex:material-flow a vso:AssignedProperty ;
+    vso:hasPropertyReference ef:material-flow ;
+    vso:hasPropertyState ex:material-flow-value .
+
+ex:material-flow-value a vso:PropertyState ;
+    schema:value "Steinwerk → Baustelle" .
+
+ex:material-group a vso:AssignedProperty ;
+    vso:hasPropertyReference ef:material-group ;
+    vso:hasPropertyState ex:material-group-value .
+
+ex:material-group-value a vso:PropertyState ;
+    schema:value "RC-Material" .
+
+ex:net-weight a schema:QuantitativeValue ;
+    qudt:hasUnit unit:TONNE ;
+    schema:value 28.08 .
+
+ex:note a doc:Document ;
+    adms:identifier ex:note-id ;
+    del:issueDate "2026-06-10"^^xsd:date ;
+    del:issueTime "15:51:00"^^xsd:time ;
+    doc:hasDocumentType document-type:deliveryNote ;
+    vso:hasProperty ex:driver-name-readable,
+        ex:driver-signature,
+        ex:recipient-name-readable,
+        ex:recipient-signature,
+        ex:weigher-signature .
+
+ex:note-id a adms:Identifier ;
+    skos:notation "1630516" .
+
+ex:project-reference a del:Reference ;
+    del:referenceKind "Baumaßnahme" ;
+    del:referenceText "K 197.2022 A81 Baulos 4.1" .
+
+ex:recipient-name-readable a vso:AssignedProperty ;
+    vso:hasPropertyReference ef:recipient-name-readable ;
+    vso:hasPropertyState ex:recipient-name-readable-value .
+
+ex:recipient-name-readable-value a vso:PropertyState ;
+    schema:value false .
+
+ex:recipient-number-id a adms:Identifier ;
+    skos:notation "144" .
+
+ex:recipient-number-reference a del:Reference ;
+    adms:identifier ex:recipient-number-id ;
+    del:referenceKind "Empfängernummer" .
+
+ex:recipient-signature a vso:AssignedProperty ;
+    vso:hasPropertyReference ef:recipient-signature ;
+    vso:hasPropertyState ex:recipient-signature-value .
+
+ex:recipient-signature-value a vso:PropertyState ;
+    schema:value true .
+
+ex:site a del:DeliveryLocation ;
+    addr:hasLocationAssignment ex:site-address-assignment ;
+    contact:hasContactPoint ex:unloading-contact ;
+    del:hasReference ex:project-reference,
+        ex:recipient-number-reference ;
+    del:locationName "Sindelfingen" ;
+    del:note "0172 7269571 anrufen, wo kippen" .
+
+ex:site-address a addr:Address ;
+    addr:localityName "Sindelfingen" ;
+    addr:postalCode "71063" ;
+    addr:streetName "Leibnizstraße" .
+
+ex:site-address-assignment a addr:LocationAssignment ;
+    addr:hasLocationRole address-role:DeliveryAddressRole ;
+    addr:hasAssignedAddress ex:site-address .
+
+ex:supplier a part:Participation ;
+    addr:hasLocationAssignment ex:supplier-address-assignment ;
+    contact:hasContactPoint ex:supplier-contact ;
+    del:hasLocation ex:plant ;
+    del:hasReference ex:business-unit-reference ;
+    part:hasContext ex:delivery ;
+    part:hasParticipant ex:baresel ;
+    part:hasRole part-role:SupplierRole .
+
+ex:supplier-address a addr:Address ;
+    addr:houseNumber "7" ;
+    addr:localityName "Ehningen" ;
+    addr:postalCode "71139" ;
+    addr:streetName "Steinwerkstraße" .
+
+ex:supplier-address-assignment a addr:LocationAssignment ;
+    addr:hasLocationRole address-role:PostalAddressRole ;
+    addr:hasAssignedAddress ex:supplier-address .
+
+ex:supplier-contact a contact:ContactPoint ;
+    contact:hasContactMethod ex:supplier-fax,
+        ex:supplier-phone .
+
+ex:supplier-fax a contact:ContactMethod ;
+    contact:usesContactChannel channel:fax ;
+    contact:contactValue "07034 / 9385-40" .
+
+ex:supplier-phone a contact:ContactMethod ;
+    contact:usesContactChannel channel:phone ;
+    contact:contactValue "07034 / 9385-0" .
+
+ex:tare-weight a schema:QuantitativeValue ;
+    qudt:hasUnit unit:TONNE ;
+    schema:value 13.50 .
+
+ex:unloading-contact a contact:ContactPoint ;
+    contact:hasContactMethod ex:unloading-phone .
+
+ex:unloading-phone a contact:ContactMethod ;
+    contact:usesContactChannel channel:phone ;
+    contact:contactValue "0172 7269571" .
+
+ex:vehicle a del:TransportMeans ;
+    adms:identifier ex:vehicle-id .
+
+ex:vehicle-id a adms:Identifier ;
+    skos:notation "HN XF 1543" .
+
+ex:weigher a person:Person ;
+    person:familyName "Rathke" ;
+    person:fullName "U. Rathke" ;
+    person:givenName "U." .
+
+ex:weigher-assignment a vso:AssignedProperty ;
+    vso:hasPropertyReference ef:weigher ;
+    vso:hasPropertyState ex:weigher-value .
+
+ex:weigher-signature a vso:AssignedProperty ;
+    vso:hasPropertyReference ef:weigher-signature ;
+    vso:hasPropertyState ex:weigher-signature-value .
+
+ex:weigher-signature-value a vso:PropertyState ;
+    schema:value true .
+
+ex:weigher-value a vso:PropertyState ;
+    schema:value ex:weigher .
+
+ex:weighing a del:Weighing ;
+    del:hasGrossWeight ex:gross-weight ;
+    del:hasNetWeight ex:net-weight ;
+    del:hasTareWeight ex:tare-weight ;
+    vso:hasProperty ex:weigher-assignment .
+
+address-role:DeliveryAddressRole a skos:Concept,
+        addr:LocationRole ;
+    skos:prefLabel "Lieferadresse"@de,
+        "Delivery address"@en .
+
+channel:fax a skos:Concept,
+        contact:ContactChannel ;
+    skos:prefLabel "Fax"@de,
+        "Fax"@en .
+
+role:BuyerRole a skos:Concept,
+        part:Role ;
+    skos:prefLabel "Käufer"@de,
+        "Buyer"@en .
+
+role:CarrierRole a skos:Concept,
+        part:Role ;
+    skos:prefLabel "Transporteur"@de,
+        "Carrier"@en .
+
+document-type:deliveryNote a skos:Concept,
+        doc:DocumentType ;
+    skos:prefLabel "Lieferschein"@de,
+        "Delivery note"@en .
+
+part-role:SupplierRole a skos:Concept,
+        part:Role ;
+    skos:prefLabel "Lieferant"@de,
+        "Supplier"@en .
+
+ex:baisch a org1:Organization ;
+    org1:name "Horst Baisch GmbH & Co. KG" .
+
+ex:baresel a org1:Organization ;
+    org1:name "Baresel GmbH & Co. KG" .
+
+ex:plant a del:Location ;
+    del:locationName "Steinwerk Ehningen" .
+
+address-role:PostalAddressRole a skos:Concept,
+        addr:LocationRole ;
+    skos:prefLabel "Postanschrift"@de,
+        "Postal address"@en .
+
+channel:phone a skos:Concept,
+        contact:ContactChannel ;
+    skos:prefLabel "Telefon"@de,
+        "Phone"@en .
+
+ex:eurovia a org1:Organization ;
+    org1:name "Eurovia Bau GmbH" .
+
+unit:TONNE a qudt:Unit .
+
+ef:scheme a skos:ConceptScheme ;
+    skos:prefLabel "Beispielbezogene Zusatzmerkmale aus dem JSON zu Lieferschein 1630516"@de .
+

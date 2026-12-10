@@ -20,6 +20,7 @@ CONTACT_MODULE_FILE = ROOT / "modules/core/contact/module.yaml"
 ORGANIZATION_MODULE_FILE = ROOT / "modules/core/organization/module.yaml"
 PARTICIPATION_MODULE_FILE = ROOT / "modules/core/participation/module.yaml"
 DOCUMENT_MODULE_FILE = ROOT / "modules/core/document/module.yaml"
+DELIVERY_NOTE_MODULE_FILE = ROOT / "modules/domain/delivery/module.yaml"
 
 
 def load_yaml(path: Path) -> dict:
@@ -36,6 +37,7 @@ def test_ontology_html_output_paths_are_inside_module_docs() -> None:
     organization_metadata = load_yaml(ORGANIZATION_MODULE_FILE)
     participation_metadata = load_yaml(PARTICIPATION_MODULE_FILE)
     document_metadata = load_yaml(DOCUMENT_MODULE_FILE)
+    delivery_note_metadata = load_yaml(DELIVERY_NOTE_MODULE_FILE)
 
     assert ontology_html_output_path(ADDRESS_MODULE_FILE, address_metadata) == (
         ROOT / "modules/core/address/docs/address.html"
@@ -61,6 +63,9 @@ def test_ontology_html_output_paths_are_inside_module_docs() -> None:
     assert ontology_html_output_path(DOCUMENT_MODULE_FILE, document_metadata) == (
         ROOT / "modules/core/document/docs/document.html"
     )
+    assert ontology_html_output_path(DELIVERY_NOTE_MODULE_FILE, delivery_note_metadata) == (
+        ROOT / "modules/domain/delivery/docs/delivery.html"
+    )
 
 
 def test_module_overview_points_to_module_local_html_docs() -> None:
@@ -74,6 +79,7 @@ def test_module_overview_points_to_module_local_html_docs() -> None:
     assert "modules/core/organization/docs/organization.html" in overview
     assert "modules/core/participation/docs/participation.html" in overview
     assert "modules/core/document/docs/document.html" in overview
+    assert "modules/domain/delivery/docs/delivery.html" in overview
     assert "dist/docs" not in overview
 
 
@@ -145,5 +151,39 @@ def test_generated_document_html_contains_the_implemented_terms() -> None:
         assert term in text
 
 
+def test_delivery_html_reflects_the_migrated_model_and_has_valid_anchors() -> None:
+    module = DELIVERY_NOTE_MODULE_FILE.parent
+    soup = BeautifulSoup((module / "docs/delivery.html").read_text(encoding="utf-8"),
+                         "html.parser")
+    for term in ("Delivery", "Item", "Shipment", "transportsItem", "hasDeliveryId",
+                 "hasDeliveryNumber", "deliveryType", "deliveryStatus", "deliveryDate",
+                 "deliveryWindowStart", "deliveryWindowEnd"):
+        assert soup.find("article", id=term) is not None, term
+    for term in ("DeliveryNote", "DeliveryNoteLine", "hasLine", "hasDeliveryNoteNumber"):
+        assert soup.find("article", id=term) is None, term
+    ids = [node["id"] for node in soup.find_all(id=True)]
+    assert len(ids) == len(set(ids))
+    for link in soup.find_all("a", href=True):
+        if link["href"].startswith("#") and len(link["href"]) > 1:
+            assert link["href"][1:] in ids
+    assert "https://w3id.org/constructx/delivery/0.9.0" in str(soup)
 
 
+def test_delivery_location_label_is_visible_in_generated_html() -> None:
+    module = DELIVERY_NOTE_MODULE_FILE.parent
+    graph = Graph().parse(module / "ontology/conx-del.ttl")
+    dn = Namespace("https://w3id.org/constructx/delivery#")
+    assert (dn.DeliveryLocation, RDF.type, OWL.Class) in graph
+    assert (dn.DeliveryLocation, RDFS.subClassOf, dn.Location) in graph
+    assert set(graph.objects(dn.DeliveryLocation, RDFS.label)) == {
+        Literal("Delivery location", lang="en"), Literal("Lieferort", lang="de")}
+
+    soup = BeautifulSoup((module / "docs/delivery.html").read_text(encoding="utf-8"),
+                         "html.parser")
+    section = soup.select_one("article#DeliveryLocation")
+    assert section is not None
+    assert section.find("h3").get_text(strip=True) == "Delivery location"
+    assert "Lieferort" in section.get_text()
+    assert "conx-del:DeliveryLocation" in section.get_text()
+    assert soup.select_one('.toc a[href="#DeliveryLocation"]').get_text(strip=True) == "Delivery location"
+    assert "Receiving location" not in soup.get_text()

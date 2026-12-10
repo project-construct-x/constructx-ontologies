@@ -1,0 +1,198 @@
+# Migrated to Delivery 0.9.0. Source note remains a separate Core Document.
+# No actual delivery date or delivery number is inferred from document metadata.
+# Synthetic example of all eleven role links; no assertion about real companies.
+
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix del: <https://w3id.org/constructx/delivery#> .
+@prefix doc: <https://w3id.org/constructx/document#> .
+@prefix document-type: <https://w3id.org/constructx/vocab/document-type#> .
+@prefix ex: <https://example.org/delivery-roles/> .
+@prefix org1: <https://w3id.org/constructx/organization#> .
+@prefix part: <https://w3id.org/constructx/participation#> .
+@prefix person: <https://w3id.org/constructx/person#> .
+@prefix part-role: <https://w3id.org/constructx/vocab/participation-role#> .
+@prefix role: <https://www.construct-x.org/vocab/delivery-role#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:buyer-agent a org1:Organization ;
+    org1:name "Beispielorganisation Käufer" .
+
+ex:buyer-participation a part:Participation ;
+    part:hasContext ex:delivery ;
+    part:hasParticipant ex:buyer-agent ;
+    part:hasRole role:BuyerRole .
+
+ex:client-agent a org1:Organization ;
+    org1:name "Beispielorganisation Auftraggeber" .
+
+ex:client-participation a part:Participation ;
+    part:hasContext ex:delivery ;
+    part:hasParticipant ex:client-agent ;
+    part:hasRole part-role:CommissioningPartyRole .
+
+ex:carrier-agent a org1:Organization ;
+    org1:name "Beispielorganisation Transporteur" .
+
+ex:carrier-participation a part:Participation ;
+    part:hasContext ex:shipment ;
+    part:hasParticipant ex:carrier-agent ;
+    part:hasRole role:CarrierRole .
+
+ex:driver-person a person:Person ;
+    person:givenName "Alex" ;
+    person:familyName "Fahrerbeispiel" ;
+    person:fullName "Alex Fahrerbeispiel" .
+
+ex:driver-participation a part:Participation ;
+    part:hasContext ex:stage ;
+    part:hasParticipant ex:driver-person ;
+    part:hasRole role:DriverRole ;
+    del:hasAssignedTransportMeans ex:vehicle .
+
+ex:vehicle a del:TransportMeans ;
+    del:transportMeansType "LKW" ;
+    adms:identifier [ a adms:Identifier ; skos:notation "DO-DRV 123" ] .
+
+ex:trailer a del:TransportMeans ;
+    del:transportMeansType "Anhänger" ;
+    adms:identifier [ a adms:Identifier ; skos:notation "DO-TRL 456" ] .
+
+ex:delivery-document-reference a doc:DocumentReference ;
+    doc:referencesDocument ex:note .
+
+ex:issuer-agent a org1:Organization ;
+    org1:name "Beispielorganisation Erstellerpartei" .
+
+ex:issuer-participation a part:Participation ;
+    part:hasContext ex:note ;
+    part:hasParticipant ex:issuer-agent ;
+    part:hasRole role:IssuerRole .
+
+ex:manufacturer-agent a org1:Organization ;
+    org1:name "Beispielorganisation Hersteller" .
+
+ex:manufacturer-participation a part:Participation ;
+    part:hasContext ex:item ;
+    part:hasParticipant ex:manufacturer-agent ;
+    part:hasRole role:ManufacturerRole .
+
+ex:note-id a adms:Identifier ;
+    skos:notation "LS-000123" .
+
+ex:pickupparty-agent a org1:Organization ;
+    org1:name "Beispielorganisation Abholer" .
+
+ex:pickupparty-participation a part:Participation ;
+    part:hasContext ex:consignment ;
+    part:hasParticipant ex:pickupparty-agent ;
+    part:hasRole role:PickupPartyRole .
+
+ex:receiver-agent a org1:Organization ;
+    org1:name "Beispielorganisation Empfänger" .
+
+ex:receiver-participation a part:Participation ;
+    part:hasContext ex:delivery ;
+    part:hasParticipant ex:receiver-agent ;
+    part:hasRole role:ReceiverRole .
+
+ex:seller-agent a org1:Organization ;
+    org1:name "Beispielorganisation Verkäufer" .
+
+ex:seller-participation a part:Participation ;
+    part:hasContext ex:delivery ;
+    part:hasParticipant ex:seller-agent ;
+    part:hasRole role:SellerRole .
+
+ex:shipper-agent a org1:Organization ;
+    org1:name "Beispielorganisation Versender" .
+
+ex:shipper-participation a part:Participation ;
+    part:hasContext ex:delivery ;
+    part:hasParticipant ex:shipper-agent ;
+    part:hasRole role:ShipperRole .
+
+ex:stage a del:TransportStage ;
+    del:travelTime "ca. 45 min" ;
+    del:distance "32 km" ;
+    del:transportCycle "Umlauf 003" ;
+    del:route "Werk - Baustelle über B1" ;
+    del:transportStatus "unterwegs" ;
+    del:hasDriverParticipation ex:driver-participation ;
+    del:hasTransportMeans ex:vehicle, ex:trailer .
+
+ex:supplier-agent a org1:Organization ;
+    org1:name "Beispielorganisation Lieferant" .
+
+ex:supplier-participation a part:Participation ;
+    part:hasContext ex:delivery ;
+    part:hasParticipant ex:supplier-agent ;
+    part:hasRole part-role:SupplierRole .
+
+role:BuyerRole a skos:Concept,
+        part:Role .
+
+role:CarrierRole a skos:Concept,
+        part:Role .
+
+role:DriverRole a skos:Concept,
+        part:Role .
+
+role:IssuerRole a skos:Concept,
+        part:Role .
+
+role:ManufacturerRole a skos:Concept,
+        part:Role .
+
+role:PickupPartyRole a skos:Concept,
+        part:Role .
+
+role:ReceiverRole a skos:Concept,
+        part:Role .
+
+role:SellerRole a skos:Concept,
+        part:Role .
+
+role:ShipperRole a skos:Concept,
+        part:Role .
+
+document-type:deliveryNote a doc:DocumentType, skos:Concept .
+
+part-role:SupplierRole a skos:Concept,
+        part:Role .
+
+part-role:CommissioningPartyRole a skos:Concept,
+        part:Role .
+
+ex:consignment a del:Consignment ;
+    del:hasPickupPartyParticipation ex:pickupparty-participation ;
+    del:hasTransportStage ex:stage .
+
+ex:note a doc:Document ;
+    adms:identifier ex:note-id ;
+    del:hasIssuerParticipation ex:issuer-participation ;
+    del:issueDate "2026-10-08"^^xsd:date ;
+    del:issueTime "09:30:00"^^xsd:time ;
+    doc:hasDocumentType document-type:deliveryNote .
+
+ex:shipment a del:Shipment ;
+    del:hasCarrierParticipation ex:carrier-participation ;
+    del:hasConsignment ex:consignment ;
+    del:transportsItem ex:item .
+
+ex:item a del:Item ;
+    del:hasManufacturerParticipation ex:manufacturer-participation ;
+    del:itemName "Beispielmaterial" ;
+    del:sourceLineNumber "1" .
+
+ex:delivery a del:Delivery ;
+    del:hasBuyerParticipation ex:buyer-participation ;
+    del:hasClientParticipation ex:client-participation ;
+    del:hasItem ex:item ;
+    del:hasReceiverParticipation ex:receiver-participation ;
+    del:hasSellerParticipation ex:seller-participation ;
+    del:hasShipment ex:shipment ;
+    del:hasShipperParticipation ex:shipper-participation ;
+    del:hasSupplierParticipation ex:supplier-participation ;
+    doc:hasDocumentReference ex:delivery-document-reference .
+

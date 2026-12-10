@@ -76,6 +76,10 @@ The generator reads the Turtle file and HTML target registered in
 `module.yaml`. `artifacts.html_documentation` must point to a location below the
 module's `docs/` folder.
 
+Modules can enable the OntoLens quality report with `ontolens.quality_report: true`.
+Delivery uses this option to document its four intentionally open domain/range
+declarations. Its HTML and PDF are under `modules/domain/delivery/docs/`.
+
 For a Core module migrated to w3id, generate its HTML at `docs/{module}.html`.
 Before publishing to Pages, run `uv run python -m scripts.prepare_w3id_redirects`
 from the repository root. This copies the ontology and, when declared, its Core

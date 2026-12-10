@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore the Construct-X Core ontologies for construction data. Read the module documentation and download Turtle ontologies and SHACL validation rules.">
-  <title>Construct-X Core Ontologies</title>
+  <meta name="description" content="Explore the Construct-X Core and Delivery ontologies for construction data. Read the module documentation and download Turtle ontologies and SHACL validation rules.">
+  <title>Construct-X Ontologies</title>
   <link rel="stylesheet" href="site.css">
 </head>
 <body>
@@ -13,14 +13,14 @@
     <div class="wrap bar">
       <a class="brand" href="index.html" aria-label="Construct-X home">Construct-X</a>
       <nav aria-label="Project links">
-        <a href="index.html" aria-current="page">Core modules</a>
+        <a href="index.html" aria-current="page">Ontology modules</a>
         <a href="datasets/index.html">Reference datasets</a>
         <a href="https://github.com/project-construct-x/constructx-ontologies">All modules on GitHub</a>
       </nav>
     </div>
     <div class="wrap intro">
-      <h1 id="title">Core ontologies</h1>
-      <p>Shared terms for describing people, organizations, addresses and contact details across construction projects.</p>
+      <h1 id="title">Construct-X ontologies</h1>
+      <p>Shared terms for people, organizations, addresses and delivery processes across construction projects.</p>
     </div>
   </header>
   <main class="wrap" id="main">
@@ -226,6 +226,27 @@
           <div class="downloads">
             <a href="modules/core/contract/ontology/ontology.ttl" download aria-label="Contract ontology in Turtle">Turtle</a>
             <a href="modules/core/contract/shapes/core.ttl" download aria-label="Contract SHACL validation rules">SHACL rules</a>
+          </div>
+        </div>
+      </article>
+    </section>
+    <h2 id="domain-title">Domain ontologies</h2>
+    <section class="catalog" id="domain-modules" aria-labelledby="domain-title">
+      <article class="module-card" id="delivery" aria-labelledby="delivery-title">
+        <div class="module-info">
+          <div class="card-heading">
+            <h3 id="delivery-title">Delivery</h3>
+            <p class="version">Draft 0.9.0</p>
+          </div>
+          <p class="description">Describe a delivery, its items and quantities, the participating actors and the transport context.</p>
+          <p class="namespace">Namespace<code>https://w3id.org/<wbr>constructx/<wbr>delivery#</code></p>
+        </div>
+        <div class="card-actions">
+          <a class="button" href="modules/domain/delivery/docs/delivery.html">Explore the Delivery Ontology</a>
+          <div class="downloads">
+            <a href="modules/domain/delivery/ontology/conx-del.ttl" download aria-label="Delivery ontology in Turtle">Turtle</a>
+            <a href="modules/domain/delivery/shapes/conx-del-core.shacl.ttl" download aria-label="Delivery SHACL validation rules">SHACL rules</a>
+            <a href="modules/domain/delivery/docs/delivery.pdf" download aria-label="Delivery reference as PDF">PDF</a>
           </div>
         </div>
       </article>

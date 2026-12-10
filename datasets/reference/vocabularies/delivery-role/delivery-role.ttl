@@ -1,0 +1,200 @@
+# baseURI: https://www.construct-x.org/vocab/delivery-role
+# prefix: del-role
+
+@prefix conx-part: <https://w3id.org/constructx/participation#> .
+@prefix del-role: <https://www.construct-x.org/vocab/delivery-role#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://www.construct-x.org/vocab/delivery-role>
+  a owl:Ontology, skos:ConceptScheme ;
+  dcterms:title "Construct-X Lieferungsrollen"@de, "Construct-X Delivery Roles"@en ;
+  dcterms:description "Acht aus dem 1Lieferschein-Katalog hergeleitete Akteursrollen und die fachlich ergänzte Fahrerrolle für das gemeinsame Participation-Modell."@de ;
+  dcterms:description "Eight agent roles derived from the 1Lieferschein catalogue and the explicitly added driver role for the shared Participation model."@en ;
+  dcterms:created "2026-10-06"^^xsd:date ;
+  dcterms:modified "2026-11-03"^^xsd:date ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcterms:publisher <https://www.construct-x.org/id/organization/ecbe8336-94ab-5c11-8220-94f260963eb2/revision/1> ;
+  dcterms:source "1Lieferschein Information Fields 1.02.xlsx; Catalogue 1LS PRO 1.0; Spalten A-E" ;
+  schema:version "0.1.0" ;
+  vann:preferredNamespacePrefix "del-role" ;
+  vann:preferredNamespaceUri "https://www.construct-x.org/vocab/delivery-role#" ;
+  owl:versionIRI <https://www.construct-x.org/vocab/delivery-role/0.1.0> ;
+  owl:versionInfo "0.1.0" ;
+  skos:hasTopConcept del-role:SellerRole,
+    del-role:ShipperRole,
+    del-role:BuyerRole,
+    del-role:ReceiverRole,
+    del-role:CarrierRole,
+    del-role:DriverRole,
+    del-role:PickupPartyRole,
+    del-role:ManufacturerRole,
+    del-role:IssuerRole .
+
+del-role:SellerRole
+  a conx-part:Role, skos:Concept ;
+  skos:prefLabel "Verkäufer"@de, "Seller"@en ;
+  skos:notation "seller" ;
+  skos:definition "Agent, der im Lieferungskontext die vertraglich gebundene Verkäuferseite der Lieferung vertritt."@de, "Agent representing the contractually bound seller side of the delivery in the delivery context."@en ;
+  skos:scopeNote "Verkäufer und Versender können derselbe Agent sein, bleiben aber getrennte Rollen. SupplierRole ist allgemeiner und wird nicht gleichgesetzt."@de, "Seller and shipper may be the same agent but remain distinct roles. SupplierRole is broader in wording and is not equated."@en ;
+  skos:inScheme <https://www.construct-x.org/vocab/delivery-role> ;
+  skos:topConceptOf <https://www.construct-x.org/vocab/delivery-role> ;
+  dcterms:source [
+    a dcterms:BibliographicResource ;
+    dcterms:title "1Lieferschein Information Fields 1.02.xlsx" ;
+    dcterms:identifier "'Catalogue 1LS PRO 1.0'!A63:E63" ;
+    rdfs:label "Verkäufer"@de, "Seller"@en ;
+    rdf:value "/*Advice/cac:SellerSupplierParty\n"
+  ] ;
+.
+
+del-role:ShipperRole
+  a conx-part:Role, skos:Concept ;
+  skos:prefLabel "Versender"@de, "Shipper"@en ;
+  skos:notation "shipper" ;
+  skos:definition "Agent, der im Lieferungskontext die Artikel zur Lieferung abgibt."@de, "Agent handing over the items for delivery in the delivery context."@en ;
+  skos:scopeNote "Die abgebende Organisation oder Organisationseinheit ist der Akteur; ihr Standort und ihr Fahrzeug sind keine Agenten dieser Rolle."@de, "The handing-over organization or organizational unit is the agent; its site and vehicle are not agents in this role."@en ;
+  skos:inScheme <https://www.construct-x.org/vocab/delivery-role> ;
+  skos:topConceptOf <https://www.construct-x.org/vocab/delivery-role> ;
+  dcterms:source [
+    a dcterms:BibliographicResource ;
+    dcterms:title "1Lieferschein Information Fields 1.02.xlsx" ;
+    dcterms:identifier "'Catalogue 1LS PRO 1.0'!A99:E99" ;
+    rdfs:label "Versender"@de, "Shipper"@en ;
+    rdf:value "/*Advice/cac:DespatchSupplierParty"
+  ] ;
+.
+
+del-role:BuyerRole
+  a conx-part:Role, skos:Concept ;
+  skos:prefLabel "Käufer"@de, "Buyer"@en ;
+  skos:notation "buyer" ;
+  skos:definition "Agent, der im Lieferungskontext auf Käuferseite die Lieferung in Auftrag gibt."@de, "Agent placing the delivery order on the buyer side in the delivery context."@en ;
+  skos:scopeNote "Käufer, Empfänger und allgemeiner Auftraggeber werden nicht automatisch gleichgesetzt. ClientRole allein belegt keine Käuferrolle."@de, "Buyer, recipient and general client are not automatically equated. ClientRole alone does not establish the buyer role."@en ;
+  skos:inScheme <https://www.construct-x.org/vocab/delivery-role> ;
+  skos:topConceptOf <https://www.construct-x.org/vocab/delivery-role> ;
+  dcterms:source [
+    a dcterms:BibliographicResource ;
+    dcterms:title "1Lieferschein Information Fields 1.02.xlsx" ;
+    dcterms:identifier "'Catalogue 1LS PRO 1.0'!A135:E135" ;
+    rdfs:label "Käufer"@de, "Buyer"@en ;
+    rdf:value "/*Advice/cac:BuyerCustomerParty"
+  ] ;
+.
+
+del-role:ReceiverRole
+  a conx-part:Role, skos:Concept ;
+  skos:prefLabel "Empfänger"@de, "Recipient"@en ;
+  skos:notation "receiver" ;
+  skos:definition "Agent, dem die Lieferung im Lieferungskontext als empfangender Partei zugeordnet ist."@de, "Agent to whom the delivery is assigned as the receiving party in the delivery context."@en ;
+  skos:scopeNote "Die Quelle mischt Akteur und Lieferort. Diese Rolle verlangt einen Agenten; eine reine Baustelle oder Ortsangabe wird als Lieferort behandelt."@de, "The source mixes agent and delivery location. This role requires an agent; a site or location-only entry is treated as a delivery location."@en ;
+  skos:inScheme <https://www.construct-x.org/vocab/delivery-role> ;
+  skos:topConceptOf <https://www.construct-x.org/vocab/delivery-role> ;
+  dcterms:source [
+    a dcterms:BibliographicResource ;
+    dcterms:title "1Lieferschein Information Fields 1.02.xlsx" ;
+    dcterms:identifier "'Catalogue 1LS PRO 1.0'!A170:E170" ;
+    rdfs:label "Empfänger "@de, "Recipient"@en ;
+    rdf:value "/*Advice/cac:DeliveryCustomerParty"
+  ] ;
+.
+
+del-role:CarrierRole
+  a conx-part:Role, skos:Concept ;
+  skos:prefLabel "Transporteur"@de, "Carrier"@en ;
+  skos:notation "carrier" ;
+  skos:definition "Agent, der für den Transport einer Sendung oder einer bestimmten Transportstufe zuständig ist."@de, "Agent responsible for transporting a shipment or a particular transport stage."@en ;
+  skos:scopeNote "Die Rolle wird je belegtem Kontext verwendet: Shipment für den Gesamttransport, Consignment für einen getrennten Transportkontext, TransportStage für einen Abschnitt. Sie behauptet keine bereits erfolgte Transportaktivität."@de, "The role uses the evidenced context: Shipment for overall transport, Consignment for a distinct transport context, TransportStage for a stage. It does not assert completed transport activity."@en ;
+  skos:inScheme <https://www.construct-x.org/vocab/delivery-role> ;
+  skos:topConceptOf <https://www.construct-x.org/vocab/delivery-role> ;
+  dcterms:source [
+    a dcterms:BibliographicResource ;
+    dcterms:title "1Lieferschein Information Fields 1.02.xlsx" ;
+    dcterms:identifier "'Catalogue 1LS PRO 1.0'!A19:E19" ;
+    rdfs:label "Transporteur"@de, "Carrier"@en ;
+    rdf:value "/*Advice/cac:Shipment/cac:ShipmentStage/cac:CarrierParty"
+  ] ;
+  dcterms:source [
+    a dcterms:BibliographicResource ;
+    dcterms:title "1Lieferschein Information Fields 1.02.xlsx" ;
+    dcterms:identifier "'Catalogue 1LS PRO 1.0'!A244:E244" ;
+    rdfs:label "Transporteur"@de, "Carrier"@en ;
+    rdf:value "/*Advice/cac:Shipment/cac:Consignment/cac:CarrierParty"
+  ] ;
+.
+
+del-role:DriverRole
+  a conx-part:Role, skos:Concept ;
+  skos:prefLabel "Fahrer"@de, "Driver"@en ;
+  skos:notation "driver" ;
+  skos:definition "Person, die in einer bestimmten Transportstufe ein Transportmittel führt. Die Rolle gehört zum Transportabschnitt, nicht dauerhaft zum Fahrzeug oder zum Transportunternehmen."@de, "Person operating a means of transport in a particular transport stage. The role belongs to that stage, not permanently to the vehicle or transport company."@en ;
+  skos:scopeNote "DriverRole ist weder PickupPartyRole noch CarrierRole. Dieselbe Person kann getrennte Beteiligungen in mehreren Rollen haben. Im Delivery-Vertrag muss der Teilnehmer eine Core Person und der Kontext eine TransportStage sein. Eine optionale Fahrzeugzuordnung muss auf ein Transportmittel dieser Stufe zeigen."@de, "DriverRole is neither PickupPartyRole nor CarrierRole. The same person may have separate participations in multiple roles. The Delivery contract requires a Core Person participant and a TransportStage context. An optional vehicle assignment must refer to a means of that stage."@en ;
+  skos:changeNote "Fachlich freigegebene Ergänzung vom 3. November 2026; keine Ableitung aus einer bestimmten Excelzeile und keine Umdeutung der Abholerrolle."@de, "Explicitly approved addition on 3 November 2026; not derived from a particular spreadsheet row and not a reinterpretation of the pickup-party role."@en ;
+  dcterms:created "2026-11-03"^^xsd:date ;
+  skos:inScheme <https://www.construct-x.org/vocab/delivery-role> ;
+  skos:topConceptOf <https://www.construct-x.org/vocab/delivery-role> ;
+.
+
+del-role:PickupPartyRole
+  a conx-part:Role, skos:Concept ;
+  skos:prefLabel "Abholer"@de, "Pickup Party"@en ;
+  skos:notation "pickup-party" ;
+  skos:definition "Agent, der im belegten Shipment-, Consignment- oder TransportStage-Kontext die Abholung der Artikel übernimmt."@de, "Agent undertaking collection of the items in the evidenced Shipment, Consignment or TransportStage context."@en ;
+  skos:scopeNote "Die Quelle erlaubt auch Fahrzeugbezeichnungen und verweist auf Contact. Daraus allein entsteht keine Participation; der abholende Agent muss bestimmbar sein."@de, "The source also allows vehicle descriptions and points to Contact. That alone does not create a Participation; the collecting agent must be identifiable."@en ;
+  skos:inScheme <https://www.construct-x.org/vocab/delivery-role> ;
+  skos:topConceptOf <https://www.construct-x.org/vocab/delivery-role> ;
+  dcterms:source [
+    a dcterms:BibliographicResource ;
+    dcterms:title "1Lieferschein Information Fields 1.02.xlsx" ;
+    dcterms:identifier "'Catalogue 1LS PRO 1.0'!A23:E23" ;
+    rdfs:label "Abholer"@de, "Pickup Party"@en ;
+    rdf:value "/*Advice/cac:Shipment/cac:ShipmentStage/cac:CarrierParty/cac:Contact"
+  ] ;
+  dcterms:source [
+    a dcterms:BibliographicResource ;
+    dcterms:title "1Lieferschein Information Fields 1.02.xlsx" ;
+    dcterms:identifier "'Catalogue 1LS PRO 1.0'!A247:E247" ;
+    rdfs:label "Abholer"@de, "Pickup Party"@en ;
+    rdf:value "/*Advice/cac:Shipment/cac:Consignment/cac:CarrierParty/cac:Contact"
+  ] ;
+.
+
+del-role:ManufacturerRole
+  a conx-part:Role, skos:Concept ;
+  skos:prefLabel "Hersteller"@de, "Manufacturer"@en ;
+  skos:notation "manufacturer" ;
+  skos:definition "Agent, der Hersteller des als Kontext referenzierten Artikels ist."@de, "Agent manufacturing the item referenced as the context."@en ;
+  skos:scopeNote "Kontext ist der Artikel. Die Rolle macht dessen Hersteller nicht automatisch zum Verkäufer oder Versender. Profilmarkierungen der Quelle werden nicht übernommen."@de, "The context is the item. Its manufacturer is not automatically the seller or shipper. Source profile markers are not adopted."@en ;
+  skos:inScheme <https://www.construct-x.org/vocab/delivery-role> ;
+  skos:topConceptOf <https://www.construct-x.org/vocab/delivery-role> ;
+  dcterms:source [
+    a dcterms:BibliographicResource ;
+    dcterms:title "1Lieferschein Information Fields 1.02.xlsx" ;
+    dcterms:identifier "'Catalogue 1LS PRO 1.0'!A355:E355" ;
+    rdfs:label "Hersteller"@de, "Manufacturer"@en ;
+    rdf:value "/*Advice/cac:*Line/cac:Item/cac:ManufacturerParty"
+  ] ;
+.
+
+del-role:IssuerRole
+  a conx-part:Role, skos:Concept ;
+  skos:prefLabel "Erstellerpartei"@de, "Issuing Party"@en ;
+  skos:notation "issuer" ;
+  skos:definition "Agent, der im Kontext des referenzierten Dokuments als verantwortliche Erstellerpartei bestimmt ist."@de, "Agent identified as the responsible issuing party in the referenced document context."@en ;
+  skos:scopeNote "Die Quelle nennt Erstellung und digitale Signatur. Die Rolle allein ist kein Signaturnachweis. SignatoryParty allein belegt nicht zwingend die Erstellerfunktion; diese muss fachlich bestätigt sein."@de, "The source mentions creation and digital signing. The role alone is not signature evidence. SignatoryParty alone does not necessarily establish the issuing function; that function must be confirmed."@en ;
+  skos:inScheme <https://www.construct-x.org/vocab/delivery-role> ;
+  skos:topConceptOf <https://www.construct-x.org/vocab/delivery-role> ;
+  dcterms:source [
+    a dcterms:BibliographicResource ;
+    dcterms:title "1Lieferschein Information Fields 1.02.xlsx" ;
+    dcterms:identifier "'Catalogue 1LS PRO 1.0'!A391:E391" ;
+    rdfs:label "Erstellerpartei"@de, "Issuing Party"@en ;
+    rdf:value "/*Advice/cac:Signature/cac:SignatoryParty"
+  ] ;
+.

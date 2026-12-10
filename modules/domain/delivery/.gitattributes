@@ -1,0 +1,3 @@
+# Preserve supplied source bytes, including their original line endings.
+examples/*.json -text -eol
+docs/decision-source-extract.json -text -eol

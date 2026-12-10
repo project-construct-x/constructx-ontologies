@@ -5,6 +5,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 VSO_MODULE_FILE = ROOT / "modules/core/vso/module.yaml"
+DELIVERY_NOTE_MODULE_FILE = ROOT / "modules/domain/delivery/module.yaml"
 
 
 def load_yaml(path: Path) -> dict:
@@ -24,8 +25,29 @@ def test_vso_module_yaml_can_be_read() -> None:
     assert metadata["artifacts"]["html_documentation"] == "docs/vso.html"
 
 
+def test_delivery_module_yaml_can_be_read() -> None:
+    metadata = load_yaml(DELIVERY_NOTE_MODULE_FILE)
+    assert metadata["id"] == "delivery"
+    assert metadata["type"] == "domain"
+    assert metadata["status"] == "draft"
+    assert metadata["version"] == "0.9.0"
+    assert metadata["ontology_iri"] == "https://w3id.org/constructx/delivery"
+    assert metadata["version_iri"] == "https://w3id.org/constructx/delivery/0.9.0"
+    assert metadata["namespace"] == "https://w3id.org/constructx/delivery#"
+    assert metadata["preferred_namespace_prefix"] == "conx-del"
+    assert metadata["artifacts"]["ontology"] == "ontology/conx-del.ttl"
+    assert metadata["artifacts"]["html_documentation"] == "docs/delivery.html"
 
 
+def test_delivery_import_dependencies_are_recorded() -> None:
+    metadata = load_yaml(DELIVERY_NOTE_MODULE_FILE)
+    imported_ids = {
+        dependency["id"]
+        for dependency in metadata["dependencies"]
+        if dependency["relation"] == "imported"
+    }
+    assert imported_ids == {"agent", "person", "organization", "participation",
+                            "contact", "address", "document", "identifier", "vso"}
 
 
 def test_address_module_yaml_can_be_read() -> None:

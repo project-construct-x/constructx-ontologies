@@ -1,0 +1,25 @@
+id: delivery-role
+title: Construct-X Delivery Roles
+type: reference-vocabulary
+status: draft
+version: 0.1.0
+
+vocabulary_iri: https://www.construct-x.org/vocab/delivery-role
+version_iri: https://www.construct-x.org/vocab/delivery-role/0.1.0
+namespace: https://www.construct-x.org/vocab/delivery-role#
+preferred_namespace_prefix: del-role
+created: 2026-10-06
+modified: 2026-12-08
+license: https://creativecommons.org/licenses/by/4.0/
+publisher: https://www.construct-x.org/id/organization/ecbe8336-94ab-5c11-8220-94f260963eb2/revision/1
+
+dependencies:
+  - id: participation
+    version: 0.3.1
+    ontology_iri: https://w3id.org/constructx/participation
+    version_iri: https://w3id.org/constructx/participation/0.3.1
+
+artifacts:
+  data: delivery-role.ttl
+  documentation: README.md
+  changelog: CHANGELOG.md

@@ -17,3 +17,4 @@ Do not treat it as manually maintained source documentation.
 | person | Construct-X Person Ontology | core | draft | ontology/conx-person.ttl | modules/core/person/docs/person.html |
 | status | Construct-X Status Ontology | core | draft | ontology/conx-status.ttl | modules/core/status/docs/status.html |
 | vso | Construct-X Value Semantics Ontology | core | draft | ontology/conx-vso.ttl | modules/core/vso/docs/vso.html |
+| delivery | Lieferung / Delivery Ontology | domain | draft | ontology/conx-del.ttl | modules/domain/delivery/docs/delivery.html |

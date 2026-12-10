@@ -44,6 +44,7 @@ def test_validation_succeeds_with_provided_ontology_files() -> None:
     result = validate_repository(ROOT)
     assert result.ok
     assert any("modules" in info and "conx-vso.ttl" in info for info in result.infos)
+    assert any("modules" in info and "conx-del.ttl" in info for info in result.infos)
     assert any("modules" in info and "conx-addr.ttl" in info and "parsed" in info for info in result.infos)
 
 

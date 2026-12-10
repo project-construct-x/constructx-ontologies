@@ -1,0 +1,389 @@
+{
+  "source": "../examples/LS Baresel.json",
+  "data": "../examples/LS Baresel.ttl",
+  "namespaces": {
+    "ex": "https://example.org/delivery-note/1630516/",
+    "ef": "https://example.org/delivery-note/1630516/feature/",
+    "dn": "https://w3id.org/constructx/delivery#",
+    "org": "https://w3id.org/constructx/organization#",
+    "person": "https://w3id.org/constructx/person#",
+    "part": "https://w3id.org/constructx/participation#",
+    "contact": "https://w3id.org/constructx/contact#",
+    "addr": "https://w3id.org/constructx/address#",
+    "doc": "https://w3id.org/constructx/document#",
+    "vso": "https://w3id.org/constructx/vso#",
+    "role": "https://www.construct-x.org/vocab/delivery-role#",
+    "part-role": "https://w3id.org/constructx/vocab/participation-role#",
+    "address-role": "https://w3id.org/constructx/vocab/address-role#",
+    "channel": "https://w3id.org/constructx/vocab/contact-channel#",
+    "document-type": "https://w3id.org/constructx/vocab/document-type#",
+    "schema": "https://schema.org/",
+    "adms": "http://www.w3.org/ns/adms#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "unit": "http://qudt.org/vocab/unit/"
+  },
+  "fields": [
+    {
+      "field": "lieferauftrag.dokumentart",
+      "subject": "document-type:deliveryNote",
+      "predicate": "skos:prefLabel",
+      "status": "direkt",
+      "transform": "identity"
+    },
+    {
+      "field": "lieferauftrag.lieferscheinnummer",
+      "subject": "ex:note-id",
+      "predicate": "skos:notation",
+      "status": "direkt",
+      "transform": "identity",
+      "path": [
+        "adms:identifier",
+        "skos:notation"
+      ]
+    },
+    {
+      "field": "lieferauftrag.lieferdatum",
+      "subject": "ex:note",
+      "predicate": "dn:issueDate",
+      "status": "direkt",
+      "transform": "date",
+      "note": "Fachliche Freigabe vom 8. Oktober 2026: Quellenangabe als Ausstellungsdatum/-uhrzeit dieses Lieferscheins übernommen; keine allgemeine Gleichsetzung mit Lieferereignissen."
+    },
+    {
+      "field": "lieferauftrag.lieferzeit",
+      "subject": "ex:note",
+      "predicate": "dn:issueTime",
+      "status": "direkt",
+      "transform": "minute-time",
+      "note": "Fachliche Freigabe vom 8. Oktober 2026: Quellenangabe als Ausstellungsdatum/-uhrzeit dieses Lieferscheins übernommen; keine allgemeine Gleichsetzung mit Lieferereignissen."
+    },
+    {
+      "field": "lieferant.name",
+      "subject": "ex:baresel",
+      "predicate": "org:name",
+      "status": "direkt",
+      "transform": "identity"
+    },
+    {
+      "field": "lieferant.geschaeftsbereich",
+      "subject": "ex:business-unit",
+      "predicate": "org:name",
+      "status": "annahme",
+      "transform": "identity"
+    },
+    {
+      "field": "lieferant.werk",
+      "subject": "ex:plant",
+      "predicate": "dn:locationName",
+      "status": "direkt",
+      "transform": "identity"
+    },
+    {
+      "field": "lieferant.adresse.strasse",
+      "subject": "ex:supplier-address",
+      "predicate": "addr:streetName",
+      "status": "direkt",
+      "transform": "street-with-house-number"
+    },
+    {
+      "field": "lieferant.adresse.plz",
+      "subject": "ex:supplier-address",
+      "predicate": "addr:postalCode",
+      "status": "direkt",
+      "transform": "identity"
+    },
+    {
+      "field": "lieferant.adresse.ort",
+      "subject": "ex:supplier-address",
+      "predicate": "addr:localityName",
+      "status": "direkt",
+      "transform": "identity"
+    },
+    {
+      "field": "lieferant.kontakt.telefon",
+      "subject": "ex:supplier-phone",
+      "predicate": "contact:contactValue",
+      "status": "direkt",
+      "transform": "identity"
+    },
+    {
+      "field": "lieferant.kontakt.fax",
+      "subject": "ex:supplier-fax",
+      "predicate": "contact:contactValue",
+      "status": "direkt",
+      "transform": "identity"
+    },
+    {
+      "field": "kunde.kundennummer",
+      "subject": "ex:customer-id",
+      "predicate": "skos:notation",
+      "status": "generisch",
+      "transform": "identity"
+    },
+    {
+      "field": "kunde.name",
+      "subject": "ex:eurovia",
+      "predicate": "org:name",
+      "status": "annahme",
+      "transform": "identity"
+    },
+    {
+      "field": "kunde.niederlassung",
+      "subject": "ex:branch",
+      "predicate": "org:name",
+      "status": "direkt",
+      "transform": "identity"
+    },
+    {
+      "field": "kunde.adresse.strasse",
+      "subject": "ex:buyer-address",
+      "predicate": "addr:streetName",
+      "status": "direkt",
+      "transform": "street-with-house-number"
+    },
+    {
+      "field": "kunde.adresse.plz",
+      "subject": "ex:buyer-address",
+      "predicate": "addr:postalCode",
+      "status": "direkt",
+      "transform": "identity"
+    },
+    {
+      "field": "kunde.adresse.ort",
+      "subject": "ex:buyer-address",
+      "predicate": "addr:localityName",
+      "status": "direkt",
+      "transform": "identity"
+    },
+    {
+      "field": "lieferort.empfaengernummer",
+      "subject": "ex:recipient-number-id",
+      "predicate": "skos:notation",
+      "status": "generisch",
+      "transform": "identity"
+    },
+    {
+      "field": "lieferort.empfangsort",
+      "subject": "ex:site",
+      "predicate": "dn:locationName",
+      "status": "direkt",
+      "transform": "identity"
+    },
+    {
+      "field": "lieferort.baumassnahme",
+      "subject": "ex:project-reference",
+      "predicate": "dn:referenceText",
+      "status": "generisch",
+      "transform": "identity"
+    },
+    {
+      "field": "lieferort.adresse.strasse",
+      "subject": "ex:site-address",
+      "predicate": "addr:streetName",
+      "status": "direkt",
+      "transform": "identity"
+    },
+    {
+      "field": "lieferort.adresse.plz",
+      "subject": "ex:site-address",
+      "predicate": "addr:postalCode",
+      "status": "direkt",
+      "transform": "identity"
+    },
+    {
+      "field": "lieferort.adresse.ort",
+      "subject": "ex:site-address",
+      "predicate": "addr:localityName",
+      "status": "direkt",
+      "transform": "identity"
+    },
+    {
+      "field": "transport.lieferart",
+      "subject": "ex:delivery",
+      "predicate": "dn:deliveryType",
+      "status": "direkt",
+      "transform": "identity",
+      "note": "Quelltext Zug unverändert als Lieferart; keine Ableitung von Bahn, LKW oder Anhänger."
+    },
+    {
+      "field": "transport.speditionsnummer",
+      "subject": "ex:carrier-id",
+      "predicate": "skos:notation",
+      "status": "generisch",
+      "transform": "identity"
+    },
+    {
+      "field": "transport.spedition",
+      "subject": "ex:baisch",
+      "predicate": "org:name",
+      "status": "direkt",
+      "transform": "identity"
+    },
+    {
+      "field": "transport.fahrzeugkennzeichen",
+      "subject": "ex:vehicle-id",
+      "predicate": "skos:notation",
+      "status": "direkt",
+      "transform": "identity"
+    },
+    {
+      "field": "transport.anhaengerkennzeichen",
+      "subject": null,
+      "predicate": null,
+      "status": "nicht-angegeben",
+      "transform": "omit-null"
+    },
+    {
+      "field": "material.materialnummer",
+      "subject": "ex:item-id",
+      "predicate": "skos:notation",
+      "status": "direkt",
+      "transform": "identity"
+    },
+    {
+      "field": "material.bezeichnung",
+      "subject": "ex:item",
+      "predicate": "dn:itemName",
+      "status": "direkt",
+      "transform": "identity"
+    },
+    {
+      "field": "material.materialgruppe",
+      "subject": "ex:material-group-value",
+      "predicate": "schema:value",
+      "status": "vso",
+      "transform": "identity"
+    },
+    {
+      "field": "verwiegung.brutto.gewicht",
+      "subject": "ex:gross-weight",
+      "predicate": "schema:value",
+      "status": "direkt",
+      "transform": "decimal"
+    },
+    {
+      "field": "verwiegung.brutto.einheit",
+      "subject": "ex:gross-weight",
+      "predicate": "qudt:hasUnit",
+      "status": "direkt",
+      "transform": "tonne-iri"
+    },
+    {
+      "field": "verwiegung.tara.gewicht",
+      "subject": "ex:tare-weight",
+      "predicate": "schema:value",
+      "status": "direkt",
+      "transform": "decimal"
+    },
+    {
+      "field": "verwiegung.tara.einheit",
+      "subject": "ex:tare-weight",
+      "predicate": "qudt:hasUnit",
+      "status": "direkt",
+      "transform": "tonne-iri"
+    },
+    {
+      "field": "verwiegung.netto.gewicht",
+      "subject": "ex:net-weight",
+      "predicate": "schema:value",
+      "status": "direkt",
+      "transform": "decimal"
+    },
+    {
+      "field": "verwiegung.netto.einheit",
+      "subject": "ex:net-weight",
+      "predicate": "qudt:hasUnit",
+      "status": "direkt",
+      "transform": "tonne-iri"
+    },
+    {
+      "field": "mengenfluss.liefermenge",
+      "subject": "ex:delivered-quantity",
+      "predicate": "schema:value",
+      "status": "direkt",
+      "transform": "decimal"
+    },
+    {
+      "field": "mengenfluss.einheit",
+      "subject": "ex:delivered-quantity",
+      "predicate": "qudt:hasUnit",
+      "status": "direkt",
+      "transform": "tonne-iri"
+    },
+    {
+      "field": "mengenfluss.stoffstromrichtung",
+      "subject": "ex:material-flow-value",
+      "predicate": "schema:value",
+      "status": "vso",
+      "transform": "identity"
+    },
+    {
+      "field": "lieferhinweise.abladehinweis",
+      "subject": "ex:site",
+      "predicate": "dn:note",
+      "status": "generisch",
+      "transform": "identity"
+    },
+    {
+      "field": "lieferhinweise.standzeit",
+      "subject": null,
+      "predicate": null,
+      "status": "nicht-angegeben",
+      "transform": "omit-null"
+    },
+    {
+      "field": "lieferhinweise.genehmigung_kunde",
+      "subject": null,
+      "predicate": null,
+      "status": "nicht-angegeben",
+      "transform": "omit-null"
+    },
+    {
+      "field": "bestaetigung.waeger",
+      "subject": "ex:weigher",
+      "predicate": "person:fullName",
+      "status": "vso",
+      "transform": "identity"
+    },
+    {
+      "field": "bestaetigung.unterschrift_waeger",
+      "subject": "ex:weigher-signature-value",
+      "predicate": "schema:value",
+      "status": "vso",
+      "transform": "boolean"
+    },
+    {
+      "field": "bestaetigung.unterschrift_abholer_fahrer",
+      "subject": "ex:driver-signature-value",
+      "predicate": "schema:value",
+      "status": "vso",
+      "transform": "boolean"
+    },
+    {
+      "field": "bestaetigung.unterschrift_empfaenger",
+      "subject": "ex:recipient-signature-value",
+      "predicate": "schema:value",
+      "status": "vso",
+      "transform": "boolean"
+    },
+    {
+      "field": "bestaetigung.name_abholer_fahrer_lesbar",
+      "subject": "ex:driver-name-readable-value",
+      "predicate": "schema:value",
+      "status": "vso",
+      "transform": "boolean"
+    },
+    {
+      "field": "bestaetigung.name_empfaenger_lesbar",
+      "subject": "ex:recipient-name-readable-value",
+      "predicate": "schema:value",
+      "status": "vso",
+      "transform": "boolean"
+    }
+  ],
+  "version": "0.9.0"
+}

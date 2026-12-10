@@ -1,4 +1,4 @@
-# Construct-X Core Documentation
+# Construct-X Ontology Documentation
 
 ## Module Documentation
 
@@ -20,6 +20,7 @@ RDF or SHACL experience.
 | Person | [Documentation](../modules/core/person/docs/00_index.md) | [German overview](../modules/core/person/docs/09_confluence-overview.md) |
 | Status | [Documentation](../modules/core/status/docs/00_index.md) | [German overview](../modules/core/status/docs/09_confluence-overview.md) |
 | VSO | [Documentation](../modules/core/vso/docs/00_index.md) | [German overview](../modules/core/vso/docs/09_confluence-overview.md) |
+| Delivery (Domain) | [Documentation](../modules/domain/delivery/docs/00_index.md) | [German overview](../modules/domain/delivery/docs/09_confluence-overview.md) |
 
 For example, start with Address to understand a postal address, then follow
 Organization to see how that address is assigned to a company. Participation

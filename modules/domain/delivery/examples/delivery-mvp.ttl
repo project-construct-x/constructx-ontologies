@@ -1,0 +1,218 @@
+# Migrated to Delivery 0.9.0. Source note remains a separate Core Document.
+# No actual delivery date or delivery number is inferred from document metadata.
+# Synthetic example, not a conversion of the supplied XML.
+
+@prefix address-role: <https://w3id.org/constructx/vocab/address-role#> .
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix channel: <https://w3id.org/constructx/vocab/contact-channel#> .
+@prefix conx-addr: <https://w3id.org/constructx/address#> .
+@prefix conx-contact: <https://w3id.org/constructx/contact#> .
+@prefix conx-org: <https://w3id.org/constructx/organization#> .
+@prefix conx-part: <https://w3id.org/constructx/participation#> .
+@prefix conx-person: <https://w3id.org/constructx/person#> .
+@prefix conx-vso: <https://w3id.org/constructx/vso#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix del: <https://w3id.org/constructx/delivery#> .
+@prefix del-feature: <https://www.construct-x.org/vocab/delivery-feature#> .
+@prefix del-role: <https://www.construct-x.org/vocab/delivery-role#> .
+@prefix doc: <https://w3id.org/constructx/document#> .
+@prefix document-type: <https://w3id.org/constructx/vocab/document-type#> .
+@prefix ex: <https://example.org/delivery-note-mvp/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix schema: <https://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix src: <https://www.construct-x.org/source/delivery-note/1ls-1.02#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+unit:KiloGM a qudt:Unit .
+
+unit:M3 a qudt:Unit .
+
+unit:MegaPA a qudt:Unit .
+
+ex:address a conx-addr:Address ;
+    conx-addr:houseNumber "12" ;
+    conx-addr:localityName "Bochum" ;
+    conx-addr:postalCode "44787" ;
+    conx-addr:streetName "Baustrasse" .
+
+ex:amount a schema:QuantitativeValue ;
+    qudt:hasUnit unit:M3 ;
+    schema:value 8.0 .
+
+ex:attachment a doc:DocumentDistribution ;
+    dcat:downloadURL <https://example.org/files/4711.pdf> ;
+    doc:fileName "pruefbericht.pdf" .
+
+ex:carrier1 a conx-part:Participation ;
+    conx-part:hasContext ex:consignment1 ;
+    conx-part:hasParticipant ex:carrier-company ;
+    conx-part:hasRole del-role:CarrierRole .
+
+ex:carrier2 a conx-part:Participation ;
+    conx-part:hasContext ex:consignment2 ;
+    conx-part:hasParticipant ex:carrier-company ;
+    conx-part:hasRole del-role:CarrierRole .
+
+ex:cost-centre a del:AccountingReference ;
+    adms:identifier [ a adms:Identifier ;
+            dcterms:source src:row-101 ;
+            skos:notation "0042" ] ;
+    del:referenceKind "Kostenstelle" .
+
+ex:delivery-document-reference a doc:DocumentReference ;
+    doc:referencesDocument ex:note .
+
+ex:note a doc:Document ;
+    adms:identifier [ a adms:Identifier ;
+            dcterms:source src:row-8 ;
+            skos:notation "LS-004711" ] ;
+    del:issueDate "2026-10-06"^^xsd:date ;
+    doc:hasDocumentType document-type:deliveryNote ;
+    doc:hasDocumentReference ex:report-reference .
+
+ex:order1 a del:OrderReference ;
+    adms:identifier [ a adms:Identifier ;
+            dcterms:source src:row-9 ;
+            skos:notation "004711" ] .
+
+ex:order2 a del:OrderReference ;
+    adms:identifier [ a adms:Identifier ;
+            dcterms:source src:row-10 ;
+            skos:notation "009922" ] .
+
+ex:person a conx-person:Person ;
+    conx-contact:hasContactPoint ex:person-contact ;
+    conx-person:familyName "Beispiel" ;
+    conx-person:fullName "Alex Beispiel" ;
+    conx-person:givenName "Alex" .
+
+ex:person-contact a conx-contact:ContactPoint ;
+    conx-contact:hasContactMethod ex:phone .
+
+ex:phone a conx-contact:ContactMethod ;
+    conx-contact:usesContactChannel channel:phone ;
+    conx-contact:contactValue "+49 234 000000" .
+
+ex:raw-weighing a del:Weighing ;
+    del:weighingNote "Waage 2: brutto 32,8 t laut Beleg"@de .
+
+ex:report-reference a doc:DocumentReference ;
+    dcterms:references <https://example.org/reports/4711> ;
+    doc:hasDistribution ex:attachment .
+
+ex:seller a conx-part:Participation ;
+    conx-part:hasContext ex:delivery ;
+    conx-part:hasParticipant ex:company ;
+    conx-part:hasRole del-role:SellerRole .
+
+ex:shipment a del:Shipment ;
+    del:hasConsignment ex:consignment1,
+        ex:consignment2 ;
+    del:transportsItem ex:item1,
+        ex:item2,
+        ex:item3 .
+
+ex:shipper a conx-part:Participation ;
+    del:hasAccountingReference ex:cost-centre ;
+    del:hasContactPerson ex:person ;
+    conx-part:hasContext ex:delivery ;
+    conx-part:hasParticipant ex:company ;
+    conx-part:hasRole del-role:ShipperRole .
+
+ex:site a del:DeliveryLocation ;
+    conx-addr:hasLocationAssignment ex:site-address ;
+    del:locationName "Baustelle Nord"@de .
+
+ex:site-address a conx-addr:LocationAssignment ;
+    conx-addr:hasLocationRole address-role:PostalAddressRole ;
+    conx-addr:hasAssignedAddress ex:address .
+
+ex:stage1 a del:TransportStage ;
+    # Synthetic text values; no measurements inferred from the source catalogue.
+    del:travelTime "geplant: ca. 30 min" ;
+    del:distance "geplant: 18 km" ;
+    del:transportCycle "Umlauf 001" ;
+    del:route "Werk - Zwischenlager" ;
+    del:transportStatus "geplant" ;
+    del:hasTransportMeans ex:vehicle .
+
+ex:stage2 a del:TransportStage .
+
+ex:strength a conx-vso:AssignedProperty ;
+    conx-vso:hasPropertyReference del-feature:CompressiveStrength ;
+    conx-vso:hasPropertyState ex:strength-value .
+
+ex:strength-value a conx-vso:PropertyState ;
+    schema:value 30.0 ;
+    conx-vso:hasUsedUnit unit:MegaPA .
+
+ex:unknown-reference a del:Reference ;
+    del:referenceText "Ungeklärte Referenz 0077"@de .
+
+ex:vehicle a del:TransportMeans ;
+    del:transportMeansType "LKW" ;
+    adms:identifier [ a adms:Identifier ;
+            skos:notation "BO-X 4711" ] .
+
+ex:weighing a del:Weighing ;
+    del:hasNetWeight ex:weight ;
+    del:weighingObject "Ladung"@de .
+
+ex:weight a schema:QuantitativeValue ;
+    qudt:hasUnit unit:KiloGM ;
+    schema:value 19200.0 .
+
+document-type:deliveryNote a skos:Concept .
+
+ex:carrier-company a conx-org:Organization ;
+    conx-org:name "Transport Beispiel" .
+
+ex:company a conx-org:Organization ;
+    conx-org:name "Werk West" .
+
+ex:consignment1 a del:Consignment ;
+    del:hasCarrierParticipation ex:carrier1 ;
+    del:hasDeliveryLocation ex:site ;
+    del:hasTransportStage ex:stage1 ;
+    del:hasWeighing ex:raw-weighing .
+
+ex:consignment2 a del:Consignment ;
+    del:hasCarrierParticipation ex:carrier2 ;
+    del:hasTransportStage ex:stage2 .
+
+ex:delivery a del:Delivery ;
+    del:hasItem ex:item1,
+        ex:item2,
+        ex:item3 ;
+    del:hasReference ex:unknown-reference ;
+    del:hasSellerParticipation ex:seller ;
+    del:hasShipment ex:shipment ;
+    del:hasShipperParticipation ex:shipper ;
+    doc:hasDocumentReference ex:delivery-document-reference .
+
+ex:item1 a del:Item ;
+    adms:identifier [ a adms:Identifier ;
+            dcterms:source src:row-282 ;
+            skos:notation "00123" ;
+            adms:schemaAgency "Werk West" ] ;
+    del:hasDeliveredQuantity ex:amount ;
+    del:hasOrderReference ex:order1 ;
+    del:hasWeighing ex:weighing ;
+    del:itemName "Transportbeton"@de ;
+    del:sourceLineNumber "001" ;
+    conx-vso:hasProperty ex:strength .
+
+ex:item2 a del:Item ;
+    del:hasOrderReference ex:order2 ;
+    del:itemName "Zusatzleistung"@de ;
+    del:sourceLineNumber "002" .
+
+ex:item3 a del:Item ;
+    del:hasOrderLineReference [ a del:OrderLineReference ;
+            del:orderLineNumber "020" ] ;
+    del:itemName "Baustoff"@de ;
+    del:sourceLineNumber "003" .
+
